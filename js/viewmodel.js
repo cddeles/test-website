@@ -16,6 +16,8 @@ const NAMES = new Map([
   ["BTC-USD", "Bitcoin"],
 ]);
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
 function displaySymbol(symbol) {
   return NAMES.get(symbol) ?? symbol.replace(/^\^/, "");
 }
@@ -26,18 +28,26 @@ function formatSigned(value, formatter) {
   return formatter(0);
 }
 
-function clockLabel(isoString) {
+function clockLabel(isoString, now) {
   const when = new Date(isoString);
   if (Number.isNaN(when.getTime())) return "unknown time";
+
   const hh = String(when.getUTCHours()).padStart(2, "0");
   const mm = String(when.getUTCMinutes()).padStart(2, "0");
-  return `${hh}:${mm} UTC`;
+  const time = `${hh}:${mm} UTC`;
+
+  // A fallback snapshot can be days old; a bare clock time would read as today's.
+  const sameDay =
+    when.getUTCFullYear() === now.getUTCFullYear() &&
+    when.getUTCMonth() === now.getUTCMonth() &&
+    when.getUTCDate() === now.getUTCDate();
+  return sameDay ? time : `${when.getUTCDate()} ${MONTHS[when.getUTCMonth()]} ${time}`;
 }
 
 function freshness(fetchedAt, now) {
   return {
     fetchedAt,
-    fetchedLabel: clockLabel(fetchedAt),
+    fetchedLabel: clockLabel(fetchedAt, now),
     stale: isStale(fetchedAt, now),
   };
 }

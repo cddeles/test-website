@@ -31,9 +31,14 @@ export async function loadSnapshot({
   localUrl = LOCAL_URL,
   now = new Date(),
 } = {}) {
-  for (const source of ["remote", "local"]) {
+  const sources = [
+    ["remote", remoteUrl],
+    ["local", localUrl],
+  ];
+
+  for (const [source, url] of sources) {
     try {
-      const snapshot = await readSnapshot(fetchImpl, source === "remote" ? remoteUrl : localUrl);
+      const snapshot = await readSnapshot(fetchImpl, url);
       return { snapshot, source, stale: isStale(snapshot.fetchedAt, now) };
     } catch {
       // Unreachable or invalid: the next source is the whole point of this loop.

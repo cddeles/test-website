@@ -120,3 +120,10 @@ test("the fetch time is shown as UTC clock time", () => {
 
   assert.equal(meta.fetchedLabel, "18:40 UTC");
 });
+
+test("a snapshot fetched on an earlier day carries its date", () => {
+  // The checked-in fallback can be days old; "18:40 UTC" alone would read as today.
+  const { meta } = buildViewModel(snapshot, prefs, new Date("2026-12-13T09:00:00Z"));
+
+  assert.equal(meta.fetchedLabel, "11 Dec 18:40 UTC");
+});

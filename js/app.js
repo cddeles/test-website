@@ -1,5 +1,6 @@
 // Wiring only: load a snapshot, build the view model, render it, report status.
 
+import { isStale } from "./freshness.js";
 import { loadSnapshot } from "./snapshot.js";
 import { buildViewModel } from "./viewmodel.js";
 import { renderQuotes, renderStatus } from "./render.js";
@@ -12,24 +13,44 @@ const DEFAULT_PREFERENCES = {
 
 const SOURCE_LABELS = { remote: "live snapshot", local: "offline copy" };
 
+// A tab can outlive the 45-minute mark, so Stale is re-derived from the
+// snapshot's fetch time instead of being frozen at load.
+const STALE_CHECK_MS = 60 * 1000;
+
 const quotesList = document.querySelector("#quotes");
+const quotesEmpty = document.querySelector("#quotes-empty");
 const status = document.querySelector("#status");
 
 async function start() {
   renderStatus(status, "Loading snapshot…");
+  quotesEmpty.hidden = true;
 
-  const { snapshot, source, stale } = await loadSnapshot();
+  // One clock for the loader and the view model, so their freshness cannot disagree.
+  const now = new Date();
+  const { snapshot, source, stale } = await loadSnapshot({ now });
+
   if (!snapshot) {
     quotesList.replaceChildren();
+    quotesEmpty.textContent = "No quotes yet — no snapshot could be loaded.";
+    quotesEmpty.hidden = false;
     renderStatus(status, "No data yet — no snapshot could be loaded.", { error: true });
     return;
   }
 
-  const viewModel = buildViewModel(snapshot, DEFAULT_PREFERENCES);
+  const viewModel = buildViewModel(snapshot, DEFAULT_PREFERENCES, now);
   renderQuotes(viewModel.quotes, quotesList);
-  renderStatus(status, `Snapshot fetched ${viewModel.meta.fetchedLabel} (${SOURCE_LABELS[source]})`, {
-    stale,
-  });
+  quotesEmpty.textContent = "No quotes in this snapshot.";
+  quotesEmpty.hidden = viewModel.quotes.length > 0;
+
+  const showStatus = (staleNow) => {
+    const label =
+      `Snapshot fetched ${viewModel.meta.fetchedLabel} (${SOURCE_LABELS[source]})` +
+      (staleNow ? " · Stale" : "");
+    renderStatus(status, label, { stale: staleNow });
+  };
+  showStatus(stale);
+
+  setInterval(() => showStatus(isStale(snapshot.fetchedAt, new Date())), STALE_CHECK_MS);
 }
 
 start();

@@ -94,6 +94,20 @@ def main() -> int:
                 readme.write_text(fixed, encoding="utf-8")
                 step("README clone URL: set to this repo")
 
+    # The snapshot loader reads the `data` branch from raw.githubusercontent.com
+    # (ADR-0002); a copy still names the template's repo until this runs.
+    loader = ROOT / "js" / "snapshot.js"
+    if loader.exists():
+        text = loader.read_text(encoding="utf-8")
+        fixed = re.sub(
+            r"https://raw\.githubusercontent\.com/[\w.-]+/[\w.-]+/data/data",
+            f"https://raw.githubusercontent.com/{owner_repo}/data/data",
+            text,
+        )
+        if fixed != text:
+            loader.write_text(fixed, encoding="utf-8")
+            step(f"snapshot URL: set to {owner_repo}")
+
     # A freshly created repo has no git identity; without one the first commit
     # fails. Set a repo-local identity from the authenticated GitHub user.
     if not run(["git", "config", "user.email"], check=False).stdout.strip():

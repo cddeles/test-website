@@ -1,0 +1,141 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { refresh } from "../scripts/refresh.js";
+
+const QUOTE_BODY =
+  '{"chart":{"result":[{"meta":{"symbol":"^GSPC","regularMarketPrice":7093.15,' +
+  '"chartPreviousClose":7046.57,"currency":"USD"}}],"error":null}}';
+
+function rss(items) {
+  const body = items
+    .map(
+      (item, index) =>
+        `<item><title>Story ${index}</title><link>https://example.com/${index}</link>` +
+        `<pubDate>Fri, 11 Dec 2026 ${String(index).padStart(2, "0")}:00:00 GMT</pubDate>` +
+        `${item.image ? `<media:thumbnail url="${item.image}"/>` : ""}</item>`,
+    )
+    .join("");
+  return `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>${body}</channel></rss>`;
+}
+
+const goodFeed = rss([{ image: "https://example.com/a.jpg" }]);
+
+// A stand-in for curl: `routes` maps a URL predicate to a response, anything
+// else is a 200 with the good feed or the good quote.
+function fakeFetch({ feedFailures = [], quoteStatus = 200, cnbcStatus = 200 } = {}) {
+  return async (url) => {
+    const failed = feedFailures.find((fragment) => url.includes(fragment));
+    if (failed) return { status: 500, body: "" };
+    if (url.includes("finance.yahoo.com")) {
+      return quoteStatus === 200
+        ? { status: 200, body: QUOTE_BODY }
+        : { status: quoteStatus, body: "" };
+    }
+    if (url.includes("quote.cnbc.com")) {
+      return cnbcStatus === 200
+        ? {
+            status: 200,
+            body: JSON.stringify({
+              FormattedQuoteResult: {
+                FormattedQuote: [
+                  { symbol: ".SPX", last: "7,093.09", change: "+45.52", currencyCode: "USD" },
+                  { symbol: ".IXIC", last: "23,619.74", change: "+285.40", currencyCode: "USD" },
+                  { symbol: ".DJI", last: "49,216.59", change: "+68.00", currencyCode: "USD" },
+                  { symbol: "AAPL", last: "340.80", change: "-0.63", currencyCode: "USD" },
+                ],
+              },
+            }),
+          }
+        : { status: cnbcStatus, body: "" };
+    }
+    if (url.includes("api.coingecko.com")) {
+      return cnbcStatus === 200
+        ? { status: 200, body: '{"bitcoin":{"usd":46813.57,"usd_24h_change":-1.3}}' }
+        : { status: cnbcStatus, body: "" };
+    }
+    return { status: 200, body: goodFeed };
+  };
+}
+
+const fixedNow = () => new Date("2026-12-11T19:20:00Z");
+const fast = { retryDelayMs: 0, now: fixedNow };
+
+test("a run publishes everything it fetched when one Feed fails", async () => {
+  const result = await refresh({ ...fast, fetchText: fakeFetch({ feedFailures: ["bbci.co.uk/news/world"] }) });
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.feedFailures, ["BBC world"]);
+  // Seven feeds still deliver one headline each.
+  assert.equal(result.snapshot.headlines.length, 7);
+});
+
+test("a Feed whose items all lack images counts as failed, not published blank", async () => {
+  const noImages = rss([{}, {}]);
+  const fetchText = async (url) => {
+    if (url.includes("feeds.skynews.com")) return { status: 200, body: noImages };
+    return fakeFetch()(url);
+  };
+
+  const result = await refresh({ ...fast, fetchText });
+
+  assert.equal(result.ok, true);
+  assert.ok(result.feedFailures.includes("Sky News world"));
+  assert.ok(result.snapshot.headlines.every((h) => h.outlet !== "Sky News"));
+});
+
+test("a 403 from the first Yahoo host fails over to the second, and is reported", async () => {
+  const seen = [];
+  const fetchText = async (url) => {
+    if (url.includes("query1.finance.yahoo.com")) {
+      seen.push("query1");
+      return { status: 403, body: "" };
+    }
+    if (url.includes("query2.finance.yahoo.com")) {
+      seen.push("query2");
+      return { status: 200, body: QUOTE_BODY };
+    }
+    return fakeFetch()(url);
+  };
+
+  const result = await refresh({ ...fast, fetchText });
+
+  assert.equal(result.ok, true);
+  assert.equal(seen.includes("query2"), true);
+  assert.equal(result.forbidden.length, 5); // one refusal per symbol, query2 still answered
+  assert.equal(result.quoteFailures.length, 0);
+});
+
+test("quotes fall back to CNBC and CoinGecko when Yahoo refuses", async () => {
+  const result = await refresh({ ...fast, fetchText: fakeFetch({ quoteStatus: 403 }) });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.snapshot.quotes.length, 5);
+  assert.equal(result.snapshot.quotes.find((q) => q.symbol === "^DJI").price, 49216.59);
+  assert.equal(result.snapshot.quotes.find((q) => q.symbol === "BTC-USD").price, 46813.57);
+  // Both hosts refused for each of the five symbols.
+  assert.equal(result.forbidden.length, 10);
+});
+
+test("a run with no quotes at all refuses to publish", async () => {
+  const result = await refresh({ ...fast, fetchText: fakeFetch({ quoteStatus: 503, cnbcStatus: 503 }) });
+
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /no quotes/);
+});
+
+test("the snapshot is newest-first, capped per feed, and valid by the snapshot contract", async () => {
+  const many = rss(Array.from({ length: 20 }, (_, index) => ({ image: "https://example.com/x.jpg" })));
+  const fetchText = async (url) => {
+    if (url.includes("finance.yahoo.com")) return { status: 200, body: QUOTE_BODY };
+    return { status: 200, body: many };
+  };
+
+  const result = await refresh({ ...fast, fetchText });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.snapshot.headlines.length, 8 * 12);
+  const times = result.snapshot.headlines.map((h) => Date.parse(h.publishedAt));
+  assert.deepEqual(times, [...times].sort((a, b) => b - a));
+  assert.equal(result.snapshot.fetchedAt, "2026-12-11T19:20:00Z");
+});

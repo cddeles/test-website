@@ -34,6 +34,14 @@ function tag(block, name) {
   return match ? textOf(match[1]) : "";
 }
 
+function linkOf(block) {
+  const text = tag(block, "link");
+  if (text) return text;
+  // Atom puts the URL in an attribute rather than in the element's text.
+  const match = block.match(/<link\b[^>]*\bhref\s*=\s*"([^"]+)"/i);
+  return match ? decodeEntities(match[1]) : "";
+}
+
 function attribute(fragment, name) {
   const match = fragment.match(new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i"));
   return match ? decodeEntities(match[1]) : "";
@@ -134,7 +142,7 @@ export function parseFeed(xml, { outlet, topic }) {
 
   for (const block of blocks) {
     const title = tag(block, "title");
-    const link = tag(block, "link");
+    const link = linkOf(block);
     const publishedAt = isoTimestamp(tag(block, "pubDate") || tag(block, "published") || tag(block, "dc:date"));
     const imageUrl = imageOf(block);
 
@@ -148,6 +156,7 @@ export function parseFeed(xml, { outlet, topic }) {
 
   return { ok: true, headlines, skipped };
 }
+
 // Quote payload shapes: Yahoo's chart endpoint, CNBC's quote service (fallback
 // for equities and indices), CoinGecko's simple price (crypto only).
 
@@ -159,6 +168,10 @@ const CNBC_SYMBOLS = new Map([
 ]);
 
 const COINGECKO_IDS = new Map([["BTC-USD", "bitcoin"]]);
+
+function roundCents(value) {
+  return Math.round(value * 100) / 100;
+}
 
 function numeric(value) {
   if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
@@ -192,7 +205,7 @@ function cnbcQuote(payload, symbol) {
   return {
     symbol,
     price,
-    previousClose: Math.round((price - change) * 100) / 100,
+    previousClose: roundCents(price - change),
     currency: row.currencyCode ?? "USD",
   };
 }
@@ -209,7 +222,7 @@ function coingeckoQuote(payload, symbol) {
   const factor = 1 + changePercent / 100;
   if (factor <= 0) return null;
 
-  return { symbol, price, previousClose: Math.round((price / factor) * 100) / 100, currency: "USD" };
+  return { symbol, price, previousClose: roundCents(price / factor), currency: "USD" };
 }
 
 export function parseQuote(text, symbol) {

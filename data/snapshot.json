@@ -1,33 +1,33 @@
 {
- "fetchedAt": "2026-12-11T19:12:58Z",
+ "fetchedAt": "2026-12-11T19:15:28Z",
  "quotes": [
   {
    "symbol": "^GSPC",
-   "price": 7093.15,
+   "price": 7092.61,
    "previousClose": 7046.57,
    "currency": "USD"
   },
   {
    "symbol": "^IXIC",
-   "price": 23619.74,
+   "price": 23617.389,
    "previousClose": 23334.34,
    "currency": "USD"
   },
   {
    "symbol": "^DJI",
-   "price": 49216.59,
+   "price": 49206.39,
    "previousClose": 49148.59,
    "currency": "USD"
   },
   {
    "symbol": "AAPL",
-   "price": 340.795,
+   "price": 340.725,
    "previousClose": 341.43,
    "currency": "USD"
   },
   {
    "symbol": "BTC-USD",
-   "price": 46808.03,
+   "price": 46786.24,
    "previousClose": 46875.61,
    "currency": "USD"
   }

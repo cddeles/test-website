@@ -1,12 +1,12 @@
 // Wiring only: load a snapshot and the stored preferences, build the view
-// model, render it, and let the watchlist editor change preferences and
-// re-render the quotes panel.
+// model, render it, and let the watchlist editor and the Topic selector change
+// preferences and re-render only the panel they own.
 
 import { loadPreferences, savePreferences } from "./preferences.js";
 import { loadSnapshot } from "./snapshot.js";
 import { addSymbol, removeSymbol } from "./watchlist.js";
 import { buildViewModel } from "./viewmodel.js";
-import { renderNews, renderNewsTimes, renderQuotes, renderStatus } from "./render.js";
+import { renderNews, renderNewsTimes, renderQuotes, renderStatus, renderTopics } from "./render.js";
 
 const SOURCE_LABELS = { remote: "live snapshot", local: "offline copy" };
 
@@ -18,6 +18,7 @@ const quotesList = document.querySelector("#quotes");
 const quotesEmpty = document.querySelector("#quotes-empty");
 const newsList = document.querySelector("#news");
 const newsEmpty = document.querySelector("#news-empty");
+const topicChooser = document.querySelector("#topic-chooser");
 const status = document.querySelector("#status");
 const watchlistForm = document.querySelector("#watchlist-form");
 const symbolInput = document.querySelector("#symbol-input");
@@ -81,6 +82,23 @@ function applyWatchlist(watchlist, describeFeedback) {
   showFeedback(`${message}${saveNote(persisted)}`, state);
 }
 
+// A topic change redraws the news panel only: the quote panel keeps its DOM (and
+// any in-flight images), so nothing there is rebuilt or refocused.
+function applyTopic(topic) {
+  if (!snapshot || topic === viewModel.topic) return;
+
+  preferences = { ...preferences, topic };
+  savePreferences(preferences);
+
+  viewModel = buildViewModel(snapshot, preferences, new Date());
+  renderTopics(viewModel.topics, topicChooser);
+  renderNews(viewModel.headlines, newsList);
+  newsEmpty.hidden = viewModel.headlines.length > 0;
+
+  // The click destroyed the pill it landed on, so focus moves to the fresh one.
+  topicChooser.querySelector(`[data-topic="${topic}"]`)?.focus();
+}
+
 async function start() {
   renderStatus(status, "Loading snapshot…");
   quotesEmpty.hidden = true;
@@ -102,6 +120,7 @@ async function start() {
   }
 
   viewModel = renderQuotesPanel(now);
+  renderTopics(viewModel.topics, topicChooser);
   renderNews(viewModel.headlines, newsList);
   newsEmpty.textContent = "No headlines for this topic.";
   newsEmpty.hidden = viewModel.headlines.length > 0;
@@ -150,6 +169,13 @@ quotesList.addEventListener("click", (event) => {
     message: `Removed ${symbol}.`,
     state: "info",
   }));
+});
+
+// Delegated so the listener outlives every re-render of the pills.
+topicChooser.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-topic]");
+  if (!button) return;
+  applyTopic(button.dataset.topic);
 });
 
 start();

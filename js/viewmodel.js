@@ -18,9 +18,24 @@ const NAMES = new Map([
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// Topic normalisation is preference hardening (#10); until then a missing or
-// unknown topic still has to render the default panel.
+// The four Topics, in the order the selector shows them (GLOSSARY). The labels
+// live here rather than in the renderer so the renderer only prints strings.
+export const TOPICS = [
+  { slug: "business", label: "Business" },
+  { slug: "world", label: "World" },
+  { slug: "technology", label: "Technology" },
+  { slug: "politics", label: "Politics" },
+];
+
 const DEFAULT_TOPIC = "business";
+const TOPIC_SLUGS = new Set(TOPICS.map((topic) => topic.slug));
+
+// A stored topic the selector doesn't know (or none at all) reads as the
+// default. This is a render-time fallback only: healing the stored value is
+// preference hardening (#10), not the selector's job.
+function activeTopic(preferences) {
+  return TOPIC_SLUGS.has(preferences.topic) ? preferences.topic : DEFAULT_TOPIC;
+}
 
 // Two lines at the panel's comfortable width. The stylesheet clamps to two
 // lines as a backstop, but shortening here gives the behaviour a seam to test.
@@ -157,7 +172,7 @@ export function buildViewModel(snapshot, preferences, now = new Date()) {
   // must not become two identical rows.
   const quotes = [...new Set(watchlist)].map((symbol) => quoteView(symbol, bySymbol.get(symbol)));
 
-  const topic = preferences.topic || DEFAULT_TOPIC;
+  const topic = activeTopic(preferences);
   const headlines = (snapshot.headlines ?? [])
     .filter((headline) => headline.topic === topic)
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
@@ -165,6 +180,8 @@ export function buildViewModel(snapshot, preferences, now = new Date()) {
 
   return {
     meta: freshness(snapshot.fetchedAt, now),
+    topic,
+    topics: TOPICS.map((entry) => ({ ...entry, active: entry.slug === topic })),
     quotes,
     headlines,
   };

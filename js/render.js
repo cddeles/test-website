@@ -22,6 +22,23 @@ function newsMeta(headline) {
   return `${headline.outlet} · ${headline.timeLabel}`;
 }
 
+// One pill per Topic. `active` is a view-model decision, so the renderer never
+// looks at stored preferences or a raw snapshot here.
+export function renderTopics(topics, list) {
+  list.replaceChildren(
+    ...topics.map((topic) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "topic";
+      button.dataset.topic = topic.slug;
+      button.textContent = topic.label;
+      button.setAttribute("aria-pressed", String(topic.active));
+      if (topic.active) button.classList.add("active-button");
+      return button;
+    }),
+  );
+}
+
 export function renderQuotes(quotes, list) {
   list.replaceChildren(
     ...quotes.map((quote) => {

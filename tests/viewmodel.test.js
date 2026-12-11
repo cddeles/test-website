@@ -296,6 +296,80 @@ test("an empty topic yields no headlines", () => {
   assert.deepEqual(headlines, []);
 });
 
+// --- Topic selector ------------------------------------------------------
+
+// Four fixed topics (GLOSSARY: Business, World, Technology, Politics). The
+// selector is a single control; its labels and the default are decided here so
+// the renderer only prints them.
+const topicSnapshot = {
+  fetchedAt: snapshot.fetchedAt,
+  quotes: snapshot.quotes,
+  headlines: [
+    headline({ title: "Business story", topic: "business", publishedAt: "2026-12-11T18:20:00Z" }),
+    headline({
+      title: "World story",
+      topic: "world",
+      link: "https://example.com/world-story",
+      publishedAt: "2026-12-11T18:25:00Z",
+    }),
+    headline({
+      title: "Technology story",
+      topic: "technology",
+      link: "https://example.com/tech-story",
+      publishedAt: "2026-12-11T18:30:00Z",
+    }),
+    headline({
+      title: "Politics story",
+      topic: "politics",
+      link: "https://example.com/politics-story",
+      publishedAt: "2026-12-11T18:10:00Z",
+    }),
+  ],
+};
+
+test("the topic control offers exactly the four topics in a fixed order", () => {
+  const { topics } = buildViewModel(topicSnapshot, prefs, now);
+
+  assert.deepEqual(
+    topics.map((topic) => topic.slug),
+    ["business", "world", "technology", "politics"],
+  );
+  assert.deepEqual(
+    topics.map((topic) => topic.label),
+    ["Business", "World", "Technology", "Politics"],
+  );
+});
+
+test("exactly one topic is active and business is the default", () => {
+  const { topics } = buildViewModel(topicSnapshot, { watchlist: [] }, now);
+  const active = topics.filter((topic) => topic.active);
+
+  assert.equal(active.length, 1);
+  assert.equal(active[0].slug, "business");
+});
+
+test("the selected topic is the only active one and filters the headline list", () => {
+  const { topics, headlines } = buildViewModel(topicSnapshot, { ...prefs, topic: "world" }, now);
+
+  assert.deepEqual(topics.filter((topic) => topic.active).map((topic) => topic.slug), ["world"]);
+  assert.deepEqual(headlines.map((headline) => headline.fullTitle), ["World story"]);
+});
+
+test("an unknown stored topic falls back to business in the selector and the list", () => {
+  // Rendering-time fallback only; healing the stored value belongs to #10.
+  const { topics, headlines } = buildViewModel(topicSnapshot, { ...prefs, topic: "sports" }, now);
+
+  assert.deepEqual(topics.filter((topic) => topic.active).map((topic) => topic.slug), ["business"]);
+  assert.deepEqual(headlines.map((headline) => headline.fullTitle), ["Business story"]);
+});
+
+test("changing topic leaves the quote rows untouched", () => {
+  const business = buildViewModel(snapshot, { ...prefs, topic: "business" }, now);
+  const world = buildViewModel(snapshot, { ...prefs, topic: "world" }, now);
+
+  assert.deepEqual(world.quotes, business.quotes);
+});
+
 test("the checked-in snapshot filters to business and orders newest first", () => {
   // The fixture is real captured data (BBC + Sky, Guardian 403s), so this also
   // catches topic casing or date-format drift that a literal would miss.

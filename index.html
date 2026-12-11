@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Market &amp; News</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Market &amp; News</h1>
+      <p class="topbar__meta" id="status" role="status" aria-live="polite">
+        Loading snapshot…
+      </p>
+    </header>
+
+    <main class="panels">
+      <section class="panel" aria-labelledby="quotes-heading">
+        <h2 class="panel__title" id="quotes-heading">Markets</h2>
+        <ul class="quotes" id="quotes" aria-live="polite"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="news-heading">
+        <h2 class="panel__title" id="news-heading">News</h2>
+        <ul class="news" id="news"></ul>
+        <p class="empty" id="news-empty">News panel arrives in ticket #4.</p>
+      </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

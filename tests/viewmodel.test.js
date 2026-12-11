@@ -86,8 +86,21 @@ test("quotes follow the watchlist order, not the snapshot order", () => {
   assert.deepEqual(quotes.map((q) => q.symbol), ["^DJI", "AAPL", "^GSPC"]);
 });
 
-test("a watched symbol missing from the snapshot is skipped, not rendered blank", () => {
+test("a watched symbol with no quote still gets a row, so it can be removed", () => {
+  // The editor has to show every entry: a row that is filtered out here could
+  // never be removed. "not in this snapshot" is the price column's story.
   const { quotes } = buildViewModel(snapshot, { ...prefs, watchlist: ["AAPL", "TSLA", "^GSPC"] }, now);
+
+  assert.deepEqual(quotes.map((q) => q.symbol), ["AAPL", "TSLA", "^GSPC"]);
+  const missing = quotes[1];
+  assert.equal(missing.hasQuote, false);
+  assert.equal(missing.displaySymbol, "TSLA");
+  assert.equal(missing.priceLabel, "—");
+  assert.ok(quotes[0].hasQuote && quotes[2].hasQuote);
+});
+
+test("a watchlist stored with duplicates renders one row per symbol", () => {
+  const { quotes } = buildViewModel(snapshot, { ...prefs, watchlist: ["AAPL", "^GSPC", "AAPL"] }, now);
 
   assert.deepEqual(quotes.map((q) => q.symbol), ["AAPL", "^GSPC"]);
 });

@@ -17,6 +17,22 @@
     <main class="panels">
       <section class="panel" aria-labelledby="quotes-heading">
         <h2 class="panel__title" id="quotes-heading">Markets</h2>
+        <form class="watchlist" id="watchlist-form" novalidate>
+          <label class="watchlist__label" for="symbol-input">Add a symbol</label>
+          <input
+            class="watchlist__input"
+            id="symbol-input"
+            name="symbol"
+            type="text"
+            placeholder="AAPL"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            aria-describedby="watchlist-feedback"
+          />
+          <button class="watchlist__add" type="submit">Add</button>
+        </form>
+        <p class="watchlist__feedback" id="watchlist-feedback" role="status" aria-live="polite"></p>
         <ul class="quotes" id="quotes" aria-live="polite"></ul>
         <p class="empty" id="quotes-empty" hidden></p>
       </section>

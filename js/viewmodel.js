@@ -113,19 +113,39 @@ function headlineView(headline, now) {
   };
 }
 
+// One row per watchlist entry. A symbol the snapshot has no Quote for still
+// needs a row: the editor removes from the panel, and a filtered-out entry
+// could never be removed. The price column says so instead of rendering blank.
+function quoteView(symbol, quote) {
+  if (!quote) {
+    return {
+      symbol,
+      displaySymbol: displaySymbol(symbol),
+      hasQuote: false,
+      priceLabel: "—",
+      delta: null,
+      deltaLabel: "",
+      deltaPercentLabel: "",
+      direction: "none",
+    };
+  }
+
+  return {
+    symbol: quote.symbol,
+    displaySymbol: displaySymbol(quote.symbol),
+    hasQuote: true,
+    priceLabel: money.format(quote.price),
+    ...quoteDelta(quote),
+  };
+}
+
 export function buildViewModel(snapshot, preferences, now = new Date()) {
   const bySymbol = new Map(snapshot.quotes.map((quote) => [quote.symbol, quote]));
   const watchlist = preferences.watchlist ?? [];
 
-  const quotes = watchlist
-    .map((symbol) => bySymbol.get(symbol))
-    .filter(Boolean)
-    .map((quote) => ({
-      symbol: quote.symbol,
-      displaySymbol: displaySymbol(quote.symbol),
-      priceLabel: money.format(quote.price),
-      ...quoteDelta(quote),
-    }));
+  // Entry order is display order, and a duplicate left in stored preferences
+  // must not become two identical rows.
+  const quotes = [...new Set(watchlist)].map((symbol) => quoteView(symbol, bySymbol.get(symbol)));
 
   const topic = preferences.topic || DEFAULT_TOPIC;
   const headlines = (snapshot.headlines ?? [])

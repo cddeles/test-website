@@ -5,6 +5,7 @@ const QUOTE_ROW = `
   <span class="quote__symbol"></span>
   <span class="quote__price"></span>
   <span class="quote__delta"></span>
+  <button class="quote__remove" type="button">×</button>
 `;
 
 const NEWS_ROW = `
@@ -26,16 +27,32 @@ export function renderQuotes(quotes, list) {
     ...quotes.map((quote) => {
       const row = document.createElement("li");
       row.className = "quote";
+      row.dataset.symbol = quote.symbol;
       row.innerHTML = QUOTE_ROW;
+
       row.querySelector(".quote__symbol").textContent = quote.displaySymbol;
       row.querySelector(".quote__price").textContent = quote.priceLabel;
+
       const delta = row.querySelector(".quote__delta");
-      delta.textContent = `${quote.deltaLabel} (${quote.deltaPercentLabel})`;
       delta.dataset.direction = quote.direction;
-      row.setAttribute(
-        "aria-label",
-        `${quote.displaySymbol} ${quote.priceLabel}, ${quote.direction} ${quote.deltaLabel}, ${quote.deltaPercentLabel}`,
-      );
+
+      const remove = row.querySelector(".quote__remove");
+      remove.dataset.symbol = quote.symbol;
+      remove.setAttribute("aria-label", `Remove ${quote.displaySymbol}`);
+
+      // hasQuote is the view model's call; a row without one still needs to be
+      // removable, so it says why the price column is empty.
+      if (quote.hasQuote) {
+        delta.textContent = `${quote.deltaLabel} (${quote.deltaPercentLabel})`;
+        row.setAttribute(
+          "aria-label",
+          `${quote.displaySymbol} ${quote.priceLabel}, ${quote.direction} ${quote.deltaLabel}, ${quote.deltaPercentLabel}`,
+        );
+      } else {
+        delta.textContent = "not in this snapshot";
+        row.setAttribute("aria-label", `${quote.displaySymbol}, no quote in this snapshot`);
+      }
+
       return row;
     }),
   );

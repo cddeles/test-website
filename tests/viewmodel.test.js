@@ -96,3 +96,27 @@ test("an empty watchlist yields no quotes", () => {
 
   assert.deepEqual(quotes, []);
 });
+
+test("a snapshot 44 minutes old is not stale", () => {
+  const { meta } = buildViewModel(snapshot, prefs, new Date("2026-12-11T19:24:00Z"));
+
+  assert.equal(meta.stale, false);
+});
+
+test("exactly 45 minutes old is not yet stale", () => {
+  const { meta } = buildViewModel(snapshot, prefs, new Date("2026-12-11T19:25:00Z"));
+
+  assert.equal(meta.stale, false);
+});
+
+test("a snapshot 46 minutes old is stale", () => {
+  const { meta } = buildViewModel(snapshot, prefs, new Date("2026-12-11T19:26:00Z"));
+
+  assert.equal(meta.stale, true);
+});
+
+test("the fetch time is shown as UTC clock time", () => {
+  const { meta } = buildViewModel(snapshot, prefs, now);
+
+  assert.equal(meta.fetchedLabel, "18:40 UTC");
+});

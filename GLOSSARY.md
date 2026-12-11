@@ -6,7 +6,7 @@ This glossary defines the language the code, specs, and tickets use.
 ## Market data
 
 **Symbol**:
-An identifier the quote provider recognises, e.g. `^GSPC` or `BTC-USD`. Displayed with its caret suffix stripped.
+An identifier the quote provider recognises, e.g. `^GSPC` or `BTC-USD`. Displayed by its friendly name where one is known (S&P 500, Nasdaq, Dow, Bitcoin), otherwise with its caret prefix stripped.
 _Avoid_: Ticker, ticker symbol
 
 **Quote**:

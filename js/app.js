@@ -14,13 +14,7 @@ const SNAPSHOT_URL = "data/snapshot.json";
 const quotesList = document.querySelector("#quotes");
 const status = document.querySelector("#status");
 
-function fetchedLabel(isoString) {
-  const when = new Date(isoString);
-  if (Number.isNaN(when.getTime())) return "unknown time";
-  return when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-}
-
-export async function load(url = SNAPSHOT_URL) {
+async function load(url = SNAPSHOT_URL) {
   renderStatus(status, "Loading snapshot…");
   try {
     const response = await fetch(url, { cache: "no-store" });
@@ -40,7 +34,9 @@ async function start() {
   }
   const viewModel = buildViewModel(snapshot, DEFAULT_PREFERENCES);
   renderQuotes(viewModel.quotes, quotesList);
-  renderStatus(status, `Snapshot fetched ${fetchedLabel(snapshot.fetchedAt)}`);
+  renderStatus(status, `Snapshot fetched ${viewModel.meta.fetchedLabel}`, {
+    stale: viewModel.meta.stale,
+  });
 }
 
 start();

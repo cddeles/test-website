@@ -121,6 +121,10 @@ body {
   color: var(--down);
 }
 
+.quote__delta[data-direction="flat"] {
+  color: var(--flat);
+}
+
 .empty {
   color: var(--muted);
   font-size: 0.85rem;

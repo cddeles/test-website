@@ -99,12 +99,26 @@ test("a snapshot missing fetchedAt is invalid", () => {
   assert.ok(result.errors.some((e) => e.includes("fetchedAt")));
 });
 
-test("a headline with no image is invalid", () => {
+test("a headline with no image is a valid snapshot with an empty imageUrl", () => {
+  // #6 decision: story 15's placeholder wins, so an image-less headline is
+  // published with "" rather than rejecting the whole snapshot.
   const snapshot = JSON.parse(checkedIn());
   delete snapshot.headlines[0].imageUrl;
 
   const result = parseSnapshot(JSON.stringify(snapshot));
 
+  assert.equal(result.ok, true);
+  assert.equal(result.snapshot.headlines[0].imageUrl, "");
+});
+
+test("an empty imageUrl is valid, but a non-string one is not", () => {
+  const empty = JSON.parse(checkedIn());
+  empty.headlines[0].imageUrl = "";
+  assert.equal(parseSnapshot(JSON.stringify(empty)).ok, true);
+
+  const wrongType = JSON.parse(checkedIn());
+  wrongType.headlines[0].imageUrl = 42;
+  const result = parseSnapshot(JSON.stringify(wrongType));
   assert.equal(result.ok, false);
   assert.ok(result.errors.some((e) => e.includes("imageUrl")));
 });

@@ -107,12 +107,24 @@ export function parseSnapshot(text) {
 
   if (Array.isArray(snapshot.headlines)) {
     snapshot.headlines.forEach((headline, index) => {
-      for (const field of ["title", "outlet", "topic", "link", "imageUrl"]) {
-        if (typeof headline?.[field] !== "string" || !headline[field]) {
+      if (headline === null || typeof headline !== "object") {
+        errors.push(`headlines[${index}] is not an object`);
+        return;
+      }
+      for (const field of ["title", "outlet", "topic", "link"]) {
+        if (typeof headline[field] !== "string" || !headline[field]) {
           errors.push(`headlines[${index}].${field} is missing`);
         }
       }
-      if (typeof headline?.publishedAt !== "string" || Number.isNaN(Date.parse(headline.publishedAt))) {
+      // An image is optional (#6): a Feed can supply none, and the renderer
+      // draws a placeholder. An absent image is normalised to "" so every
+      // accepted headline carries a string; a non-string is still invalid.
+      if (headline.imageUrl === undefined || headline.imageUrl === null) {
+        headline.imageUrl = "";
+      } else if (typeof headline.imageUrl !== "string") {
+        errors.push(`headlines[${index}].imageUrl is not a string`);
+      }
+      if (typeof headline.publishedAt !== "string" || Number.isNaN(Date.parse(headline.publishedAt))) {
         errors.push(`headlines[${index}].publishedAt is missing or unparsable`);
       }
     });

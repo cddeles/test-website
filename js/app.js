@@ -3,7 +3,7 @@
 import { isStale } from "./freshness.js";
 import { loadSnapshot } from "./snapshot.js";
 import { buildViewModel } from "./viewmodel.js";
-import { renderQuotes, renderStatus } from "./render.js";
+import { renderNews, renderQuotes, renderStatus } from "./render.js";
 
 const DEFAULT_PREFERENCES = {
   watchlist: ["^GSPC", "^IXIC", "^DJI", "AAPL", "BTC-USD"],
@@ -19,11 +19,14 @@ const STALE_CHECK_MS = 60 * 1000;
 
 const quotesList = document.querySelector("#quotes");
 const quotesEmpty = document.querySelector("#quotes-empty");
+const newsList = document.querySelector("#news");
+const newsEmpty = document.querySelector("#news-empty");
 const status = document.querySelector("#status");
 
 async function start() {
   renderStatus(status, "Loading snapshot…");
   quotesEmpty.hidden = true;
+  newsEmpty.hidden = true;
 
   // One clock for the loader and the view model, so their freshness cannot disagree.
   const now = new Date();
@@ -33,6 +36,9 @@ async function start() {
     quotesList.replaceChildren();
     quotesEmpty.textContent = "No quotes yet — no snapshot could be loaded.";
     quotesEmpty.hidden = false;
+    newsList.replaceChildren();
+    newsEmpty.textContent = "No headlines yet — no snapshot could be loaded.";
+    newsEmpty.hidden = false;
     renderStatus(status, "No data yet — no snapshot could be loaded.", { error: true });
     return;
   }
@@ -41,6 +47,10 @@ async function start() {
   renderQuotes(viewModel.quotes, quotesList);
   quotesEmpty.textContent = "No quotes in this snapshot.";
   quotesEmpty.hidden = viewModel.quotes.length > 0;
+
+  renderNews(viewModel.headlines, newsList);
+  newsEmpty.textContent = "No headlines in this snapshot.";
+  newsEmpty.hidden = viewModel.headlines.length > 0;
 
   const showStatus = (staleNow) => {
     const label =

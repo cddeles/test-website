@@ -125,6 +125,69 @@ body {
   color: var(--flat);
 }
 
+.news__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.news__link {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.news__link:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+
+.news__link:hover .news__title {
+  text-decoration: underline;
+}
+
+.news__media {
+  display: block;
+}
+
+.news__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+/* A neutral block keeps every row's text column aligned when a Feed has no image. */
+.news__image--placeholder {
+  border: 1px solid var(--line);
+  background: repeating-linear-gradient(135deg, var(--panel) 0 6px, #161d26 6px 12px);
+}
+
+.news__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.news__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 600;
+}
+
+.news__meta {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
 .empty {
   color: var(--muted);
   font-size: 0.85rem;

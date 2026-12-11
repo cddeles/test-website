@@ -127,3 +127,145 @@ test("a snapshot fetched on an earlier day carries its date", () => {
 
   assert.equal(meta.fetchedLabel, "11 Dec 18:40 UTC");
 });
+
+// --- Headlines -----------------------------------------------------------
+
+const headline = (overrides) => ({
+  title: "A headline",
+  outlet: "BBC",
+  topic: "business",
+  link: "https://example.com/story",
+  imageUrl: "https://example.com/story.jpg",
+  publishedAt: "2026-12-11T18:20:00Z",
+  ...overrides,
+});
+
+const newsSnapshot = {
+  fetchedAt: snapshot.fetchedAt,
+  quotes: [],
+  headlines: [
+    headline({ title: "Markets rally on rate-cut hopes", publishedAt: "2026-12-11T18:20:00Z" }),
+    headline({
+      title: "Older business story",
+      outlet: "Sky News",
+      link: "https://example.com/older",
+      imageUrl: "https://example.com/older.jpg",
+      publishedAt: "2026-12-10T09:00:00Z",
+    }),
+    headline({
+      title: "World story",
+      topic: "world",
+      link: "https://example.com/world",
+      publishedAt: "2026-12-11T18:30:00Z",
+    }),
+    headline({
+      title: "Business story with no picture",
+      link: "https://example.com/no-picture",
+      imageUrl: "",
+      publishedAt: "2026-12-11T17:00:00Z",
+    }),
+  ],
+};
+
+test("headlines are filtered to the selected topic", () => {
+  const { headlines } = buildViewModel(newsSnapshot, prefs, now);
+
+  assert.deepEqual(headlines.map((h) => h.title), [
+    "Markets rally on rate-cut hopes",
+    "Business story with no picture",
+    "Older business story",
+  ]);
+});
+
+test("headlines are ordered newest first regardless of snapshot order", () => {
+  const { headlines } = buildViewModel(newsSnapshot, prefs, now);
+  const times = headlines.map((h) => Date.parse(h.publishedAt));
+
+  assert.deepEqual(times, [...times].sort((a, b) => b - a));
+});
+
+test("the topic defaults to business when none is selected", () => {
+  const { headlines } = buildViewModel(newsSnapshot, { watchlist: [] }, now);
+
+  assert.ok(headlines.length > 0);
+  assert.ok(headlines.every((h) => h.title !== "World story"));
+});
+
+test("each headline carries its outlet, link and image", () => {
+  const { headlines } = buildViewModel(newsSnapshot, prefs, now);
+  const rally = headlines.find((h) => h.title === "Markets rally on rate-cut hopes");
+
+  assert.equal(rally.outlet, "BBC");
+  assert.equal(rally.link, "https://example.com/story");
+  assert.equal(rally.imageUrl, "https://example.com/story.jpg");
+  assert.equal(rally.hasImage, true);
+});
+
+test("a headline with no image is marked for a placeholder, not dropped", () => {
+  const { headlines } = buildViewModel(newsSnapshot, prefs, now);
+  const noPicture = headlines.find((h) => h.link === "https://example.com/no-picture");
+
+  assert.ok(noPicture, "the image-less story is still rendered");
+  assert.equal(noPicture.hasImage, false);
+  assert.equal(noPicture.imageUrl, "");
+});
+
+test("relative publication time scales from minutes to days", () => {
+  const cases = [
+    ["2026-12-11T18:44:30Z", "just now"],
+    ["2026-12-11T18:05:00Z", "40 min ago"],
+    ["2026-12-11T17:00:00Z", "1 hr ago"],
+    ["2026-12-11T09:00:00Z", "9 hr ago"],
+    ["2026-12-10T09:00:00Z", "1 day ago"],
+    ["2026-12-09T09:00:00Z", "2 days ago"],
+  ];
+  const headings = cases.map(([publishedAt], index) =>
+    headline({ title: `Story ${index}`, publishedAt }),
+  );
+  const { headlines } = buildViewModel(
+    { fetchedAt: snapshot.fetchedAt, quotes: [], headlines: headings },
+    prefs,
+    now,
+  );
+
+  const labels = new Map(headlines.map((h) => [h.publishedAt, h.timeLabel]));
+  for (const [publishedAt, expected] of cases) {
+    assert.equal(labels.get(publishedAt), expected, `for ${publishedAt}`);
+  }
+});
+
+test("a very long title is truncated with an ellipsis and keeps its full text", () => {
+  const fullTitle = "A".repeat(300);
+  const { headlines } = buildViewModel(
+    { fetchedAt: snapshot.fetchedAt, quotes: [], headlines: [headline({ title: fullTitle })] },
+    prefs,
+    now,
+  );
+  const [story] = headlines;
+
+  assert.ok(story.title.length < fullTitle.length, "the rendered title is shortened");
+  assert.ok(story.title.endsWith("…"), "the shortened title ends in an ellipsis");
+  assert.equal(story.fullTitle, fullTitle);
+});
+
+test("a title that already fits is shown unchanged", () => {
+  const title = "A short headline";
+  const { headlines } = buildViewModel(
+    { fetchedAt: snapshot.fetchedAt, quotes: [], headlines: [headline({ title })] },
+    prefs,
+    now,
+  );
+
+  assert.equal(headlines[0].title, title);
+  assert.equal(headlines[0].fullTitle, title);
+});
+
+test("an empty topic yields no headlines", () => {
+  const { headlines } = buildViewModel(
+    { fetchedAt: snapshot.fetchedAt, quotes: [], headlines: [] },
+    prefs,
+    now,
+  );
+
+  assert.deepEqual(headlines, []);
+});

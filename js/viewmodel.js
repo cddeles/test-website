@@ -18,6 +18,14 @@ const NAMES = new Map([
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+// The preferences store (#8) normalises an unknown topic; until then a missing
+// one still has to render the default panel.
+const DEFAULT_TOPIC = "business";
+
+// Two lines at the panel's comfortable width. The stylesheet clamps to two
+// lines as a backstop, but shortening here gives the behaviour a seam to test.
+const MAX_TITLE_LENGTH = 120;
+
 function displaySymbol(symbol) {
   return NAMES.get(symbol) ?? symbol.replace(/^\^/, "");
 }
@@ -44,6 +52,29 @@ function clockLabel(isoString, now) {
   return sameDay ? time : `${when.getUTCDate()} ${MONTHS[when.getUTCMonth()]} ${time}`;
 }
 
+// A Snapshot older than its first hours reads as days; sub-minute times (and
+// clock skew that puts a headline slightly in the future) read as now.
+function relativeTimeLabel(isoString, now) {
+  const when = new Date(isoString);
+  if (Number.isNaN(when.getTime())) return "unknown time";
+
+  const seconds = Math.floor((now.getTime() - when.getTime()) / 1000);
+  if (seconds < 60) return "just now";
+
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} min ago`;
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} hr ago`;
+
+  const days = Math.floor(hours / 24);
+  return days === 1 ? "1 day ago" : `${days} days ago`;
+}
+
+function truncateTitle(title) {
+  return title.length <= MAX_TITLE_LENGTH ? title : `${title.slice(0, MAX_TITLE_LENGTH).trimEnd()}…`;
+}
+
 function freshness(fetchedAt, now) {
   return {
     fetchedAt,
@@ -66,6 +97,22 @@ function quoteDelta(quote) {
   };
 }
 
+function headlineView(headline, now) {
+  const imageUrl = typeof headline.imageUrl === "string" ? headline.imageUrl : "";
+
+  return {
+    title: truncateTitle(headline.title),
+    fullTitle: headline.title,
+    outlet: headline.outlet,
+    link: headline.link,
+    imageUrl,
+    // Decided here, not in the renderer: no image means a placeholder row.
+    hasImage: imageUrl !== "",
+    publishedAt: headline.publishedAt,
+    timeLabel: relativeTimeLabel(headline.publishedAt, now),
+  };
+}
+
 export function buildViewModel(snapshot, preferences, now = new Date()) {
   const bySymbol = new Map(snapshot.quotes.map((quote) => [quote.symbol, quote]));
   const watchlist = preferences.watchlist ?? [];
@@ -80,9 +127,15 @@ export function buildViewModel(snapshot, preferences, now = new Date()) {
       ...quoteDelta(quote),
     }));
 
+  const topic = preferences.topic || DEFAULT_TOPIC;
+  const headlines = (snapshot.headlines ?? [])
+    .filter((headline) => headline.topic === topic)
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .map((headline) => headlineView(headline, now));
+
   return {
     meta: freshness(snapshot.fetchedAt, now),
     quotes,
-    headlines: [],
+    headlines,
   };
 }

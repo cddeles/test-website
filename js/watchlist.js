@@ -6,9 +6,9 @@
 // Rejection is a message, never a silent drop.
 
 export const MAX_SYMBOL_LENGTH = 12;
-export const SYMBOL_RULE = "1–12 characters: A–Z, 0–9, . - ^ =";
+export const SYMBOL_RULE = `1–${MAX_SYMBOL_LENGTH} characters: A–Z, 0–9, . - ^ =`;
 
-const SYMBOL_PATTERN = /^[A-Z0-9.^=-]{1,12}$/;
+const SYMBOL_PATTERN = new RegExp(`^[A-Z0-9.^=-]{1,${MAX_SYMBOL_LENGTH}}$`);
 
 // Echoing the rejected input verbatim would let a paste of a novel push the
 // message off the panel.

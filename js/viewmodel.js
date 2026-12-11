@@ -18,8 +18,8 @@ const NAMES = new Map([
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// The preferences store (#8) normalises an unknown topic; until then a missing
-// one still has to render the default panel.
+// Topic normalisation is preference hardening (#10); until then a missing or
+// unknown topic still has to render the default panel.
 const DEFAULT_TOPIC = "business";
 
 // Two lines at the panel's comfortable width. The stylesheet clamps to two
@@ -115,27 +115,37 @@ function headlineView(headline, now) {
 
 // One row per watchlist entry. A symbol the snapshot has no Quote for still
 // needs a row: the editor removes from the panel, and a filtered-out entry
-// could never be removed. The price column says so instead of rendering blank.
+// could never be removed. Every string the row shows is composed here, so the
+// renderer has nothing to branch on.
 function quoteView(symbol, quote) {
+  const name = displaySymbol(symbol);
+
   if (!quote) {
     return {
       symbol,
-      displaySymbol: displaySymbol(symbol),
+      displaySymbol: name,
       hasQuote: false,
       priceLabel: "—",
       delta: null,
       deltaLabel: "",
       deltaPercentLabel: "",
       direction: "none",
+      changeText: "not in this snapshot",
+      rowLabel: `${name}, no quote in this snapshot`,
     };
   }
 
+  const priceLabel = money.format(quote.price);
+  const delta = quoteDelta(quote);
+
   return {
     symbol: quote.symbol,
-    displaySymbol: displaySymbol(quote.symbol),
+    displaySymbol: name,
     hasQuote: true,
-    priceLabel: money.format(quote.price),
-    ...quoteDelta(quote),
+    priceLabel,
+    ...delta,
+    changeText: `${delta.deltaLabel} (${delta.deltaPercentLabel})`,
+    rowLabel: `${name} ${priceLabel}, ${delta.direction} ${delta.deltaLabel}, ${delta.deltaPercentLabel}`,
   };
 }
 

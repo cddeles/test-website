@@ -34,24 +34,14 @@ export function renderQuotes(quotes, list) {
       row.querySelector(".quote__price").textContent = quote.priceLabel;
 
       const delta = row.querySelector(".quote__delta");
+      delta.textContent = quote.changeText;
       delta.dataset.direction = quote.direction;
 
       const remove = row.querySelector(".quote__remove");
       remove.dataset.symbol = quote.symbol;
       remove.setAttribute("aria-label", `Remove ${quote.displaySymbol}`);
 
-      // hasQuote is the view model's call; a row without one still needs to be
-      // removable, so it says why the price column is empty.
-      if (quote.hasQuote) {
-        delta.textContent = `${quote.deltaLabel} (${quote.deltaPercentLabel})`;
-        row.setAttribute(
-          "aria-label",
-          `${quote.displaySymbol} ${quote.priceLabel}, ${quote.direction} ${quote.deltaLabel}, ${quote.deltaPercentLabel}`,
-        );
-      } else {
-        delta.textContent = "not in this snapshot";
-        row.setAttribute("aria-label", `${quote.displaySymbol}, no quote in this snapshot`);
-      }
+      row.setAttribute("aria-label", quote.rowLabel);
 
       return row;
     }),

@@ -2,7 +2,6 @@
 // model, render it, and let the watchlist editor change preferences and
 // re-render the quotes panel.
 
-import { isStale } from "./freshness.js";
 import { loadPreferences, savePreferences } from "./preferences.js";
 import { loadSnapshot } from "./snapshot.js";
 import { addSymbol, removeSymbol } from "./watchlist.js";
@@ -56,14 +55,30 @@ function renderQuotesPanel(now = new Date()) {
   } else {
     quotesEmpty.hidden = true;
   }
+
+  return viewModel;
 }
 
-function renderStatusLine(now) {
-  const staleNow = isStale(snapshot.fetchedAt, now);
+// Stale comes from the view model, which was built with this same `now`, so the
+// loader and the panel cannot end up using two different clocks.
+function renderStatusLine() {
+  const { fetchedLabel, stale } = viewModel.meta;
   const label =
-    `Snapshot fetched ${viewModel.meta.fetchedLabel} (${SOURCE_LABELS[source]})` +
-    (staleNow ? " · Stale" : "");
-  renderStatus(status, label, { stale: staleNow });
+    `Snapshot fetched ${fetchedLabel} (${SOURCE_LABELS[source]})` + (stale ? " · Stale" : "");
+  renderStatus(status, label, { stale });
+}
+
+// One path for every watchlist edit: persist, redraw, and say what happened. The
+// feedback text is built after the redraw so it can read the new panel.
+function applyWatchlist(watchlist, describeFeedback) {
+  preferences = { ...preferences, watchlist };
+  const persisted = savePreferences(preferences);
+  if (snapshot) renderQuotesPanel();
+
+  const { message, state } = describeFeedback();
+  // A clicked remove button leaves with its row; focus goes somewhere sensible.
+  symbolInput.focus();
+  showFeedback(`${message}${saveNote(persisted)}`, state);
 }
 
 async function start() {
@@ -86,17 +101,16 @@ async function start() {
     return;
   }
 
-  renderQuotesPanel(now);
+  viewModel = renderQuotesPanel(now);
   renderNews(viewModel.headlines, newsList);
   newsEmpty.textContent = "No headlines for this topic.";
   newsEmpty.hidden = viewModel.headlines.length > 0;
 
-  renderStatusLine(now);
+  renderStatusLine();
 
   setInterval(() => {
-    const tickNow = new Date();
-    viewModel = buildViewModel(snapshot, preferences, tickNow);
-    renderStatusLine(tickNow);
+    viewModel = buildViewModel(snapshot, preferences, new Date());
+    renderStatusLine();
     renderNewsTimes(viewModel.headlines, newsList);
   }, STALE_CHECK_MS);
 }
@@ -106,27 +120,24 @@ watchlistForm.addEventListener("submit", (event) => {
 
   const result = addSymbol(preferences.watchlist, symbolInput.value);
   if (result.status !== "added") {
-    showFeedback(result.message, "error");
+    // A duplicate is feedback, not a failure; junk is the error.
+    showFeedback(result.message, result.status === "invalid" ? "error" : "info");
     symbolInput.select();
     return;
   }
 
-  preferences = { ...preferences, watchlist: result.watchlist };
-  const persisted = savePreferences(preferences);
   symbolInput.value = "";
-  symbolInput.focus();
+  applyWatchlist(result.watchlist, () => {
+    if (!snapshot) return { message: result.message, state: "info" };
 
-  if (!snapshot) {
-    showFeedback(`${result.message}${saveNote(persisted)}`, "info");
-    return;
-  }
-
-  renderQuotesPanel();
-  const row = viewModel.quotes.find((quote) => quote.symbol === result.symbol);
-  const message = row?.hasQuote
-    ? result.message
-    : `${result.symbol} was added, but this snapshot has no quote for it yet.`;
-  showFeedback(`${message}${saveNote(persisted)}`, "info");
+    const row = viewModel.quotes.find((quote) => quote.symbol === result.symbol);
+    return {
+      message: row?.hasQuote
+        ? result.message
+        : `${result.symbol} was added, but this snapshot has no quote for it yet.`,
+      state: "info",
+    };
+  });
 });
 
 // Delegated so the listener outlives every re-render of the list.
@@ -135,13 +146,10 @@ quotesList.addEventListener("click", (event) => {
   if (!button) return;
 
   const { symbol } = button.dataset;
-  preferences = { ...preferences, watchlist: removeSymbol(preferences.watchlist, symbol) };
-  const persisted = savePreferences(preferences);
-
-  renderQuotesPanel();
-  // The clicked button is gone with its row; send focus somewhere sensible.
-  symbolInput.focus();
-  showFeedback(`Removed ${symbol}.${saveNote(persisted)}`, "info");
+  applyWatchlist(removeSymbol(preferences.watchlist, symbol), () => ({
+    message: `Removed ${symbol}.`,
+    state: "info",
+  }));
 });
 
 start();

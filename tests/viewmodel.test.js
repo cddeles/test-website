@@ -96,7 +96,19 @@ test("a watched symbol with no quote still gets a row, so it can be removed", ()
   assert.equal(missing.hasQuote, false);
   assert.equal(missing.displaySymbol, "TSLA");
   assert.equal(missing.priceLabel, "—");
+  assert.equal(missing.changeText, "not in this snapshot");
+  assert.equal(missing.rowLabel, "TSLA, no quote in this snapshot");
   assert.ok(quotes[0].hasQuote && quotes[2].hasQuote);
+});
+
+test("a quoted row carries the composed change text and label, not parts", () => {
+  // The renderer prints these strings as-is: composing them here is what keeps
+  // it free of branches.
+  const { quotes } = buildViewModel(snapshot, { ...prefs, watchlist: ["^GSPC"] }, now);
+  const [sp500] = quotes;
+
+  assert.equal(sp500.changeText, "+62.40 (+0.89%)");
+  assert.equal(sp500.rowLabel, "S&P 500 7,108.97, up +62.40, +0.89%");
 });
 
 test("a watchlist stored with duplicates renders one row per symbol", () => {

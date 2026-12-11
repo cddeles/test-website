@@ -1,0 +1,26 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+      - name: Compile scripts
+        run: python3 -m py_compile scripts/*.py
+      - name: Check HTML, doc links, and workflow references
+        run: python3 scripts/check_repo.py
+      - name: Bootstrap dry-run (repo plumbing)
+        run: |
+          git remote -v
+          gh --version || echo "gh not installed on runner (bootstrap is local-only)"
+        env:
+          GH_TOKEN: ${{ github.token }}

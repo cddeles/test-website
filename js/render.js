@@ -39,6 +39,23 @@ export function renderTopics(topics, container) {
   );
 }
 
+// The Density control mirrors the Topic pills: one native button per mode, so
+// it is keyboard operable for free and `aria-pressed` announces the state.
+export function renderDensities(densities, container) {
+  container.replaceChildren(
+    ...densities.map((density) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "density";
+      button.dataset.density = density.slug;
+      button.textContent = density.label;
+      button.setAttribute("aria-pressed", String(density.active));
+      if (density.active) button.classList.add("active-button");
+      return button;
+    }),
+  );
+}
+
 export function renderQuotes(quotes, list) {
   list.replaceChildren(
     ...quotes.map((quote) => {
@@ -80,7 +97,10 @@ export function renderNews(headlines, list) {
       link.setAttribute("aria-label", `${headline.fullTitle}. ${headline.outlet}, ${headline.timeLabel}`);
 
       const media = row.querySelector(".news__media");
-      if (headline.hasImage) {
+      if (!headline.showMedia) {
+        // Compact hides the whole media column; nothing is fetched for it.
+        media.hidden = true;
+      } else if (headline.hasImage) {
         const image = document.createElement("img");
         image.className = "news__image";
         image.src = headline.imageUrl;

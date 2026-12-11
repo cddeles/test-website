@@ -47,6 +47,31 @@ export function topicOptions(preferences) {
   };
 }
 
+// The two Density modes (GLOSSARY), comfortable first so the default leads.
+const DENSITIES = [
+  { slug: "comfortable", label: "Comfortable" },
+  { slug: "compact", label: "Compact" },
+];
+
+const DEFAULT_DENSITY = DENSITIES[0].slug;
+const DENSITY_SLUGS = new Set(DENSITIES.map((density) => density.slug));
+
+// Same fallback rule as Topic: unknown reads as the default here, and the
+// stored value is left for #10 to heal.
+function activeDensity(preferences) {
+  return DENSITY_SLUGS.has(preferences.density) ? preferences.density : DEFAULT_DENSITY;
+}
+
+// Density has no data dependency either, so the control renders before a
+// snapshot arrives and keeps working when none does.
+export function densityOptions(preferences) {
+  const density = activeDensity(preferences);
+  return {
+    density,
+    densities: DENSITIES.map((entry) => ({ ...entry, active: entry.slug === density })),
+  };
+}
+
 // Two lines at the panel's comfortable width. The stylesheet clamps to two
 // lines as a backstop, but shortening here gives the behaviour a seam to test.
 const MAX_TITLE_LENGTH = 120;
@@ -122,7 +147,7 @@ function quoteDelta(quote) {
   };
 }
 
-function headlineView(headline, now) {
+function headlineView(headline, now, density) {
   const imageUrl = typeof headline.imageUrl === "string" ? headline.imageUrl : "";
 
   return {
@@ -131,8 +156,10 @@ function headlineView(headline, now) {
     outlet: headline.outlet,
     link: headline.link,
     imageUrl,
-    // Decided here, not in the renderer: no image means a placeholder row.
+    // Decided here, not in the renderer: no image means a placeholder row, and
+    // Compact drops the media column outright rather than showing placeholders.
     hasImage: imageUrl !== "",
+    showMedia: density !== "compact",
     publishedAt: headline.publishedAt,
     timeLabel: relativeTimeLabel(headline.publishedAt, now),
   };
@@ -183,15 +210,18 @@ export function buildViewModel(snapshot, preferences, now = new Date()) {
   const quotes = [...new Set(watchlist)].map((symbol) => quoteView(symbol, bySymbol.get(symbol)));
 
   const { topic, topics } = topicOptions(preferences);
+  const { density, densities } = densityOptions(preferences);
   const headlines = (snapshot.headlines ?? [])
     .filter((headline) => headline.topic === topic)
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-    .map((headline) => headlineView(headline, now));
+    .map((headline) => headlineView(headline, now, density));
 
   return {
     meta: freshness(snapshot.fetchedAt, now),
     topic,
     topics,
+    density,
+    densities,
     quotes,
     headlines,
   };

@@ -370,6 +370,80 @@ test("changing topic leaves the quote rows untouched", () => {
   assert.deepEqual(world.quotes, business.quotes);
 });
 
+// --- Density toggle ------------------------------------------------------
+
+// Density is the layout mode (GLOSSARY): comfortable by default, compact on
+// request. Like the topic control it is a fixed option list; unlike topic it
+// changes both panels, so its per-row media decision lives in the view model.
+
+test("the density control offers comfortable and compact, comfortable first", () => {
+  const { density, densities } = buildViewModel(newsSnapshot, prefs, now);
+
+  assert.equal(density, "comfortable");
+  assert.deepEqual(
+    densities.map((entry) => entry.slug),
+    ["comfortable", "compact"],
+  );
+  assert.deepEqual(
+    densities.map((entry) => entry.label),
+    ["Comfortable", "Compact"],
+  );
+});
+
+test("comfortable is active by default and compact when selected", () => {
+  const byDefault = buildViewModel(newsSnapshot, { watchlist: [] }, now);
+  assert.deepEqual(byDefault.densities.filter((entry) => entry.active).map((entry) => entry.slug), [
+    "comfortable",
+  ]);
+
+  const compact = buildViewModel(newsSnapshot, { ...prefs, density: "compact" }, now);
+  assert.deepEqual(compact.densities.filter((entry) => entry.active).map((entry) => entry.slug), [
+    "compact",
+  ]);
+});
+
+test("an unknown stored density falls back to comfortable in the selector", () => {
+  // Rendering-time fallback only; healing the stored value belongs to #10.
+  const { density, densities } = buildViewModel(newsSnapshot, { ...prefs, density: "roomy" }, now);
+
+  assert.equal(density, "comfortable");
+  assert.deepEqual(densities.filter((entry) => entry.active).map((entry) => entry.slug), [
+    "comfortable",
+  ]);
+});
+
+test("compact hides the news media column and comfortable shows it", () => {
+  const comfortable = buildViewModel(newsSnapshot, { ...prefs }, now);
+  const compact = buildViewModel(newsSnapshot, { ...prefs, density: "compact" }, now);
+
+  // Hiding media, not rows: the same headlines stay in the same order.
+  assert.deepEqual(
+    compact.headlines.map((headline) => headline.fullTitle),
+    comfortable.headlines.map((headline) => headline.fullTitle),
+  );
+  assert.ok(compact.headlines.every((headline) => headline.showMedia === false));
+  assert.ok(comfortable.headlines.every((headline) => headline.showMedia === true));
+});
+
+test("in comfortable an image-less headline still reserves the media slot", () => {
+  const { headlines } = buildViewModel(newsSnapshot, prefs, now);
+  const noPicture = headlines.find((headline) => headline.link === "https://example.com/no-picture");
+
+  assert.equal(noPicture.showMedia, true);
+  assert.equal(noPicture.hasImage, false);
+});
+
+test("density changes layout only: quote rows and headline text are untouched", () => {
+  const comfortable = buildViewModel(topicSnapshot, { ...prefs }, now);
+  const compact = buildViewModel(topicSnapshot, { ...prefs, density: "compact" }, now);
+
+  assert.deepEqual(compact.quotes, comfortable.quotes);
+  assert.deepEqual(
+    compact.headlines.map(({ showMedia, ...rest }) => rest),
+    comfortable.headlines.map(({ showMedia, ...rest }) => rest),
+  );
+});
+
 test("the checked-in snapshot filters to business and orders newest first", () => {
   // The fixture is real captured data (BBC + Sky, Guardian 403s), so this also
   // catches topic casing or date-format drift that a literal would miss.

@@ -5,8 +5,15 @@
 import { loadPreferences, savePreferences } from "./preferences.js";
 import { loadSnapshot } from "./snapshot.js";
 import { addSymbol, removeSymbol } from "./watchlist.js";
-import { buildViewModel, topicOptions } from "./viewmodel.js";
-import { renderNews, renderNewsTimes, renderQuotes, renderStatus, renderTopics } from "./render.js";
+import { buildViewModel, densityOptions, topicOptions } from "./viewmodel.js";
+import {
+  renderDensities,
+  renderNews,
+  renderNewsTimes,
+  renderQuotes,
+  renderStatus,
+  renderTopics,
+} from "./render.js";
 
 const SOURCE_LABELS = { remote: "live snapshot", local: "offline copy" };
 
@@ -19,6 +26,7 @@ const quotesEmpty = document.querySelector("#quotes-empty");
 const newsList = document.querySelector("#news");
 const newsEmpty = document.querySelector("#news-empty");
 const topicChooser = document.querySelector("#topic-chooser");
+const densityChooser = document.querySelector("#density-chooser");
 const status = document.querySelector("#status");
 const watchlistForm = document.querySelector("#watchlist-form");
 const symbolInput = document.querySelector("#symbol-input");
@@ -30,6 +38,11 @@ let preferences = loadPreferences();
 let snapshot = null;
 let source = "none";
 let viewModel = null;
+
+// The density control has no data dependency, so it paints before the snapshot
+// resolves; body carries the mode so the stylesheet can scope its rules to it.
+document.body.dataset.density = densityOptions(preferences).density;
+renderDensities(densityOptions(preferences).densities, densityChooser);
 
 function showEmpty(element, message) {
   element.textContent = message;
@@ -111,6 +124,31 @@ function applyTopic(topic) {
   topicChooser.querySelector(`[data-topic="${topic}"]`)?.focus();
 }
 
+// Density changes both panels (Compact tightens quote rows too), so unlike a
+// topic change this redraws everything. The view model decides which rows keep
+// their media; the body attribute scopes the spacing rules in the stylesheet.
+function applyDensity(density) {
+  if (density === (viewModel?.density ?? densityOptions(preferences).density)) return;
+
+  preferences = { ...preferences, density };
+  // A refused write costs persistence, not the session: the change still shows.
+  savePreferences(preferences);
+
+  if (snapshot) {
+    renderQuotesPanel();
+    renderNewsPanel();
+    document.body.dataset.density = viewModel.density;
+    renderDensities(viewModel.densities, densityChooser);
+  } else {
+    const options = densityOptions(preferences);
+    document.body.dataset.density = options.density;
+    renderDensities(options.densities, densityChooser);
+  }
+
+  // Re-rendering replaced the button that was clicked; focus follows the mode.
+  densityChooser.querySelector(`[data-density="${density}"]`)?.focus();
+}
+
 async function start() {
   renderStatus(status, "Loading snapshot…");
   quotesEmpty.hidden = true;
@@ -188,6 +226,13 @@ topicChooser.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-topic]");
   if (!button) return;
   applyTopic(button.dataset.topic);
+});
+
+// Same delegation for Density, which re-renders its own buttons on every change.
+densityChooser.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-density]");
+  if (!button) return;
+  applyDensity(button.dataset.density);
 });
 
 start();

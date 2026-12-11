@@ -247,7 +247,7 @@ body {
   gap: 0.35rem;
 }
 
-.density-chooser__label {
+.density-control__label {
   color: var(--muted);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -367,10 +367,6 @@ body {
 
 /* Compact: the same rows at a tighter rhythm. Media is already dropped by the
    view model, so the news link collapses to one column here. */
-body[data-density="compact"] .panel {
-  padding: 0.75rem 1.1rem 1.25rem;
-}
-
 body[data-density="compact"] .quote {
   padding: 0.22rem 0;
 }

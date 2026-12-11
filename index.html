@@ -10,8 +10,13 @@
     <header class="topbar">
       <h1>Market &amp; News</h1>
       <div class="density-control">
-        <span class="density-chooser__label" aria-hidden="true">Density</span>
-        <nav class="density-chooser" id="density-chooser" aria-label="Density"></nav>
+        <span class="density-control__label" id="density-label">Density</span>
+        <div
+          class="density-chooser"
+          id="density-chooser"
+          role="group"
+          aria-labelledby="density-label"
+        ></div>
       </div>
       <p class="topbar__meta" id="status" role="status" aria-live="polite">
         Loading snapshot…

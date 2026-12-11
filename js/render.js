@@ -23,37 +23,37 @@ function newsMeta(headline) {
 }
 
 // One pill per Topic. `active` is a view-model decision, so the renderer never
-// looks at stored preferences or a raw snapshot here.
-export function renderTopics(topics, container) {
+// looks at stored preferences or a raw snapshot here. Topic and Density share
+// the shape: a labelled group of pressed buttons, so the loop lives once.
+function renderToggle(options, container, { className, dataKey }) {
   container.replaceChildren(
-    ...topics.map((topic) => {
+    ...options.map((option) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "topic";
-      button.dataset.topic = topic.slug;
-      button.textContent = topic.label;
-      button.setAttribute("aria-pressed", String(topic.active));
-      if (topic.active) button.classList.add("active-button");
+      button.className = className;
+      button.dataset[dataKey] = option.slug;
+      button.textContent = option.label;
+      button.setAttribute("aria-pressed", String(option.active));
+      if (option.active) button.classList.add("active-button");
       return button;
     }),
   );
 }
 
+export function renderTopics(topics, container) {
+  renderToggle(topics, container, { className: "topic", dataKey: "topic" });
+}
+
 // The Density control mirrors the Topic pills: one native button per mode, so
 // it is keyboard operable for free and `aria-pressed` announces the state.
 export function renderDensities(densities, container) {
-  container.replaceChildren(
-    ...densities.map((density) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "density";
-      button.dataset.density = density.slug;
-      button.textContent = density.label;
-      button.setAttribute("aria-pressed", String(density.active));
-      if (density.active) button.classList.add("active-button");
-      return button;
-    }),
-  );
+  renderToggle(densities, container, { className: "density", dataKey: "density" });
+}
+
+// The mode rides on <body> so the stylesheet can scope its spacing rules to it.
+// Kept here so the wiring layer mutates no presentation state of its own.
+export function renderDensityMode(density) {
+  document.body.dataset.density = density;
 }
 
 export function renderQuotes(quotes, list) {

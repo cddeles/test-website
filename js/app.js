@@ -8,6 +8,7 @@ import { addSymbol, removeSymbol } from "./watchlist.js";
 import { buildViewModel, densityOptions, topicOptions } from "./viewmodel.js";
 import {
   renderDensities,
+  renderDensityMode,
   renderNews,
   renderNewsTimes,
   renderQuotes,
@@ -41,8 +42,9 @@ let viewModel = null;
 
 // The density control has no data dependency, so it paints before the snapshot
 // resolves; body carries the mode so the stylesheet can scope its rules to it.
-document.body.dataset.density = densityOptions(preferences).density;
-renderDensities(densityOptions(preferences).densities, densityChooser);
+const initialDensity = densityOptions(preferences);
+renderDensityMode(initialDensity.density);
+renderDensities(initialDensity.densities, densityChooser);
 
 function showEmpty(element, message) {
   element.textContent = message;
@@ -131,19 +133,20 @@ function applyDensity(density) {
   if (density === (viewModel?.density ?? densityOptions(preferences).density)) return;
 
   preferences = { ...preferences, density };
-  // A refused write costs persistence, not the session: the change still shows.
+  // No feedback line for Density, so a refused write costs persistence only:
+  // the mode still switches for this session.
   savePreferences(preferences);
 
   if (snapshot) {
     renderQuotesPanel();
     renderNewsPanel();
-    document.body.dataset.density = viewModel.density;
-    renderDensities(viewModel.densities, densityChooser);
-  } else {
-    const options = densityOptions(preferences);
-    document.body.dataset.density = options.density;
-    renderDensities(options.densities, densityChooser);
   }
+
+  // One paint either way: the fresh view model when a snapshot exists, the
+  // preferences-only options when it does not.
+  const options = viewModel ?? densityOptions(preferences);
+  renderDensityMode(options.density);
+  renderDensities(options.densities, densityChooser);
 
   // Re-rendering replaced the button that was clicked; focus follows the mode.
   densityChooser.querySelector(`[data-density="${density}"]`)?.focus();

@@ -17,6 +17,10 @@ const NEWS_ROW = `
   </a>
 `;
 
+function newsMeta(headline) {
+  return `${headline.outlet} · ${headline.timeLabel}`;
+}
+
 export function renderQuotes(quotes, list) {
   list.replaceChildren(
     ...quotes.map((quote) => {
@@ -39,23 +43,23 @@ export function renderQuotes(quotes, list) {
 
 export function renderNews(headlines, list) {
   list.replaceChildren(
-    ...headlines.map((story) => {
+    ...headlines.map((headline) => {
       const row = document.createElement("li");
       row.className = "news__item";
       row.innerHTML = NEWS_ROW;
 
       const link = row.querySelector(".news__link");
-      link.href = story.link;
+      link.href = headline.link;
       link.target = "_blank";
       link.rel = "noopener";
-      link.title = story.fullTitle;
-      link.setAttribute("aria-label", `${story.fullTitle}. ${story.outlet}, ${story.timeLabel}`);
+      link.title = headline.fullTitle;
+      link.setAttribute("aria-label", `${headline.fullTitle}. ${headline.outlet}, ${headline.timeLabel}`);
 
       const media = row.querySelector(".news__media");
-      if (story.hasImage) {
+      if (headline.hasImage) {
         const image = document.createElement("img");
         image.className = "news__image";
-        image.src = story.imageUrl;
+        image.src = headline.imageUrl;
         image.alt = "";
         image.loading = "lazy";
         image.decoding = "async";
@@ -67,11 +71,20 @@ export function renderNews(headlines, list) {
         media.append(placeholder);
       }
 
-      row.querySelector(".news__title").textContent = story.title;
-      row.querySelector(".news__meta").textContent = `${story.outlet} · ${story.timeLabel}`;
+      row.querySelector(".news__title").textContent = headline.title;
+      row.querySelector(".news__meta").textContent = newsMeta(headline);
       return row;
     }),
   );
+}
+
+// Relative times drift while a tab stays open, so the wiring refreshes just the
+// meta line from a view model rebuilt against the current clock.
+export function renderNewsTimes(headlines, list) {
+  [...list.children].forEach((row, index) => {
+    const headline = headlines[index];
+    if (headline) row.querySelector(".news__meta").textContent = newsMeta(headline);
+  });
 }
 
 export function renderStatus(status, text, { stale = false, error = false } = {}) {

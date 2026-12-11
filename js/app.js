@@ -3,7 +3,7 @@
 import { isStale } from "./freshness.js";
 import { loadSnapshot } from "./snapshot.js";
 import { buildViewModel } from "./viewmodel.js";
-import { renderNews, renderQuotes, renderStatus } from "./render.js";
+import { renderNews, renderNewsTimes, renderQuotes, renderStatus } from "./render.js";
 
 const DEFAULT_PREFERENCES = {
   watchlist: ["^GSPC", "^IXIC", "^DJI", "AAPL", "BTC-USD"],
@@ -13,8 +13,8 @@ const DEFAULT_PREFERENCES = {
 
 const SOURCE_LABELS = { remote: "live snapshot", local: "offline copy" };
 
-// A tab can outlive the 45-minute mark, so Stale is re-derived from the
-// snapshot's fetch time instead of being frozen at load.
+// A tab can outlive the 45-minute mark, so Stale and the relative headline
+// times are re-derived every minute instead of being frozen at load.
 const STALE_CHECK_MS = 60 * 1000;
 
 const quotesList = document.querySelector("#quotes");
@@ -22,6 +22,11 @@ const quotesEmpty = document.querySelector("#quotes-empty");
 const newsList = document.querySelector("#news");
 const newsEmpty = document.querySelector("#news-empty");
 const status = document.querySelector("#status");
+
+function showEmpty(element, message) {
+  element.textContent = message;
+  element.hidden = false;
+}
 
 async function start() {
   renderStatus(status, "Loading snapshot…");
@@ -34,11 +39,9 @@ async function start() {
 
   if (!snapshot) {
     quotesList.replaceChildren();
-    quotesEmpty.textContent = "No quotes yet — no snapshot could be loaded.";
-    quotesEmpty.hidden = false;
+    showEmpty(quotesEmpty, "No quotes yet — no snapshot could be loaded.");
     newsList.replaceChildren();
-    newsEmpty.textContent = "No headlines yet — no snapshot could be loaded.";
-    newsEmpty.hidden = false;
+    showEmpty(newsEmpty, "No headlines yet — no snapshot could be loaded.");
     renderStatus(status, "No data yet — no snapshot could be loaded.", { error: true });
     return;
   }
@@ -49,7 +52,7 @@ async function start() {
   quotesEmpty.hidden = viewModel.quotes.length > 0;
 
   renderNews(viewModel.headlines, newsList);
-  newsEmpty.textContent = "No headlines in this snapshot.";
+  newsEmpty.textContent = "No headlines for this topic.";
   newsEmpty.hidden = viewModel.headlines.length > 0;
 
   const showStatus = (staleNow) => {
@@ -60,7 +63,11 @@ async function start() {
   };
   showStatus(stale);
 
-  setInterval(() => showStatus(isStale(snapshot.fetchedAt, new Date())), STALE_CHECK_MS);
+  setInterval(() => {
+    const tickNow = new Date();
+    showStatus(isStale(snapshot.fetchedAt, tickNow));
+    renderNewsTimes(buildViewModel(snapshot, DEFAULT_PREFERENCES, tickNow).headlines, newsList);
+  }, STALE_CHECK_MS);
 }
 
 start();

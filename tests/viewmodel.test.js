@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { buildViewModel } from "../js/viewmodel.js";
 
@@ -146,20 +147,20 @@ const newsSnapshot = {
   headlines: [
     headline({ title: "Markets rally on rate-cut hopes", publishedAt: "2026-12-11T18:20:00Z" }),
     headline({
-      title: "Older business story",
+      title: "Older business headline",
       outlet: "Sky News",
       link: "https://example.com/older",
       imageUrl: "https://example.com/older.jpg",
       publishedAt: "2026-12-10T09:00:00Z",
     }),
     headline({
-      title: "World story",
+      title: "World headline",
       topic: "world",
       link: "https://example.com/world",
       publishedAt: "2026-12-11T18:30:00Z",
     }),
     headline({
-      title: "Business story with no picture",
+      title: "Business headline with no picture",
       link: "https://example.com/no-picture",
       imageUrl: "",
       publishedAt: "2026-12-11T17:00:00Z",
@@ -172,8 +173,8 @@ test("headlines are filtered to the selected topic", () => {
 
   assert.deepEqual(headlines.map((h) => h.title), [
     "Markets rally on rate-cut hopes",
-    "Business story with no picture",
-    "Older business story",
+    "Business headline with no picture",
+    "Older business headline",
   ]);
 });
 
@@ -188,7 +189,7 @@ test("the topic defaults to business when none is selected", () => {
   const { headlines } = buildViewModel(newsSnapshot, { watchlist: [] }, now);
 
   assert.ok(headlines.length > 0);
-  assert.ok(headlines.every((h) => h.title !== "World story"));
+  assert.ok(headlines.every((h) => h.title !== "World headline"));
 });
 
 test("each headline carries its outlet, link and image", () => {
@@ -205,7 +206,7 @@ test("a headline with no image is marked for a placeholder, not dropped", () => 
   const { headlines } = buildViewModel(newsSnapshot, prefs, now);
   const noPicture = headlines.find((h) => h.link === "https://example.com/no-picture");
 
-  assert.ok(noPicture, "the image-less story is still rendered");
+  assert.ok(noPicture, "the image-less headline is still rendered");
   assert.equal(noPicture.hasImage, false);
   assert.equal(noPicture.imageUrl, "");
 });
@@ -220,7 +221,7 @@ test("relative publication time scales from minutes to days", () => {
     ["2026-12-09T09:00:00Z", "2 days ago"],
   ];
   const headings = cases.map(([publishedAt], index) =>
-    headline({ title: `Story ${index}`, publishedAt }),
+    headline({ title: `Headline ${index}`, publishedAt }),
   );
   const { headlines } = buildViewModel(
     { fetchedAt: snapshot.fetchedAt, quotes: [], headlines: headings },
@@ -241,11 +242,11 @@ test("a very long title is truncated with an ellipsis and keeps its full text", 
     prefs,
     now,
   );
-  const [story] = headlines;
+  const [headlineView] = headlines;
 
-  assert.ok(story.title.length < fullTitle.length, "the rendered title is shortened");
-  assert.ok(story.title.endsWith("…"), "the shortened title ends in an ellipsis");
-  assert.equal(story.fullTitle, fullTitle);
+  assert.ok(headlineView.title.length < fullTitle.length, "the rendered title is shortened");
+  assert.ok(headlineView.title.endsWith("…"), "the shortened title ends in an ellipsis");
+  assert.equal(headlineView.fullTitle, fullTitle);
 });
 
 test("a title that already fits is shown unchanged", () => {
@@ -268,4 +269,21 @@ test("an empty topic yields no headlines", () => {
   );
 
   assert.deepEqual(headlines, []);
+});
+
+test("the checked-in snapshot filters to business and orders newest first", () => {
+  // The fixture is real captured data (BBC + Sky, Guardian 403s), so this also
+  // catches topic casing or date-format drift that a literal would miss.
+  const fixture = JSON.parse(readFileSync(new URL("../data/snapshot.json", import.meta.url), "utf8"));
+  const { headlines } = buildViewModel(fixture, { ...prefs, watchlist: [] }, new Date(fixture.fetchedAt));
+  const business = fixture.headlines.filter((headline) => headline.topic === "business");
+  const expected = [...business]
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .map((headline) => headline.title);
+
+  assert.ok(business.length > 0, "the checked-in snapshot still has business headlines");
+  assert.deepEqual(headlines.map((headline) => headline.fullTitle), expected);
+  assert.ok(
+    headlines.every((headline) => headline.outlet && headline.timeLabel && typeof headline.hasImage === "boolean"),
+  );
 });

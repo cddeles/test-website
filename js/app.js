@@ -5,7 +5,7 @@
 import { loadPreferences, savePreferences } from "./preferences.js";
 import { loadSnapshot } from "./snapshot.js";
 import { addSymbol, removeSymbol } from "./watchlist.js";
-import { buildViewModel } from "./viewmodel.js";
+import { buildViewModel, topicOptions } from "./viewmodel.js";
 import { renderNews, renderNewsTimes, renderQuotes, renderStatus, renderTopics } from "./render.js";
 
 const SOURCE_LABELS = { remote: "live snapshot", local: "offline copy" };
@@ -82,18 +82,30 @@ function applyWatchlist(watchlist, describeFeedback) {
   showFeedback(`${message}${saveNote(persisted)}`, state);
 }
 
+// The news half of the panel: pills plus list. Both the first paint and a topic
+// change draw it, so the empty-state rule lives in one place.
+function renderNewsPanel() {
+  renderTopics(viewModel.topics, topicChooser);
+  renderNews(viewModel.headlines, newsList);
+  newsEmpty.textContent = "No headlines for this topic.";
+  newsEmpty.hidden = viewModel.headlines.length > 0;
+}
+
 // A topic change redraws the news panel only: the quote panel keeps its DOM (and
 // any in-flight images), so nothing there is rebuilt or refocused.
 function applyTopic(topic) {
-  if (!snapshot || topic === viewModel.topic) return;
+  if (topic === (viewModel?.topic ?? topicOptions(preferences).topic)) return;
 
   preferences = { ...preferences, topic };
   savePreferences(preferences);
 
-  viewModel = buildViewModel(snapshot, preferences, new Date());
-  renderTopics(viewModel.topics, topicChooser);
-  renderNews(viewModel.headlines, newsList);
-  newsEmpty.hidden = viewModel.headlines.length > 0;
+  if (snapshot) {
+    viewModel = buildViewModel(snapshot, preferences, new Date());
+    renderNewsPanel();
+  } else {
+    // No snapshot means no list to redraw, but the control still works.
+    renderTopics(topicOptions(preferences).topics, topicChooser);
+  }
 
   // The click destroyed the pill it landed on, so focus moves to the fresh one.
   topicChooser.querySelector(`[data-topic="${topic}"]`)?.focus();
@@ -115,15 +127,15 @@ async function start() {
     showEmpty(quotesEmpty, "No quotes yet — no snapshot could be loaded.");
     newsList.replaceChildren();
     showEmpty(newsEmpty, "No headlines yet — no snapshot could be loaded.");
+    // The selector has no data dependency, so it still renders and still stores
+    // a choice even when neither panel has anything to show.
+    renderTopics(topicOptions(preferences).topics, topicChooser);
     renderStatus(status, "No data yet — no snapshot could be loaded.", { error: true });
     return;
   }
 
   viewModel = renderQuotesPanel(now);
-  renderTopics(viewModel.topics, topicChooser);
-  renderNews(viewModel.headlines, newsList);
-  newsEmpty.textContent = "No headlines for this topic.";
-  newsEmpty.hidden = viewModel.headlines.length > 0;
+  renderNewsPanel();
 
   renderStatusLine();
 

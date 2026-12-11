@@ -20,14 +20,14 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 
 // The four Topics, in the order the selector shows them (GLOSSARY). The labels
 // live here rather than in the renderer so the renderer only prints strings.
-export const TOPICS = [
+const TOPICS = [
   { slug: "business", label: "Business" },
   { slug: "world", label: "World" },
   { slug: "technology", label: "Technology" },
   { slug: "politics", label: "Politics" },
 ];
 
-const DEFAULT_TOPIC = "business";
+const DEFAULT_TOPIC = TOPICS[0].slug;
 const TOPIC_SLUGS = new Set(TOPICS.map((topic) => topic.slug));
 
 // A stored topic the selector doesn't know (or none at all) reads as the
@@ -35,6 +35,16 @@ const TOPIC_SLUGS = new Set(TOPICS.map((topic) => topic.slug));
 // preference hardening (#10), not the selector's job.
 function activeTopic(preferences) {
   return TOPIC_SLUGS.has(preferences.topic) ? preferences.topic : DEFAULT_TOPIC;
+}
+
+// The selector's contents, whether or not a snapshot loaded: the control has no
+// data dependency, and the active flag stays a single decision either way.
+export function topicOptions(preferences) {
+  const topic = activeTopic(preferences);
+  return {
+    topic,
+    topics: TOPICS.map((entry) => ({ ...entry, active: entry.slug === topic })),
+  };
 }
 
 // Two lines at the panel's comfortable width. The stylesheet clamps to two
@@ -172,7 +182,7 @@ export function buildViewModel(snapshot, preferences, now = new Date()) {
   // must not become two identical rows.
   const quotes = [...new Set(watchlist)].map((symbol) => quoteView(symbol, bySymbol.get(symbol)));
 
-  const topic = activeTopic(preferences);
+  const { topic, topics } = topicOptions(preferences);
   const headlines = (snapshot.headlines ?? [])
     .filter((headline) => headline.topic === topic)
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
@@ -181,7 +191,7 @@ export function buildViewModel(snapshot, preferences, now = new Date()) {
   return {
     meta: freshness(snapshot.fetchedAt, now),
     topic,
-    topics: TOPICS.map((entry) => ({ ...entry, active: entry.slug === topic })),
+    topics,
     quotes,
     headlines,
   };

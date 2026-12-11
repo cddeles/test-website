@@ -24,8 +24,8 @@ function newsMeta(headline) {
 
 // One pill per Topic. `active` is a view-model decision, so the renderer never
 // looks at stored preferences or a raw snapshot here.
-export function renderTopics(topics, list) {
-  list.replaceChildren(
+export function renderTopics(topics, container) {
+  container.replaceChildren(
     ...topics.map((topic) => {
       const button = document.createElement("button");
       button.type = "button";

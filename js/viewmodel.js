@@ -1,6 +1,8 @@
 // The single front-end seam: a snapshot plus preferences becomes everything the
 // two panels render. Pure — no DOM, no fetch, and no clock reads beyond `now`.
 
+import { isStale } from "./freshness.js";
+
 const money = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
@@ -13,8 +15,6 @@ const NAMES = new Map([
   ["^DJI", "Dow"],
   ["BTC-USD", "Bitcoin"],
 ]);
-
-const STALE_AFTER_MINUTES = 45;
 
 function displaySymbol(symbol) {
   return NAMES.get(symbol) ?? symbol.replace(/^\^/, "");
@@ -35,12 +35,10 @@ function clockLabel(isoString) {
 }
 
 function freshness(fetchedAt, now) {
-  const ageMs = now.getTime() - new Date(fetchedAt).getTime();
-  const ageMinutes = Math.round(ageMs / 60000);
   return {
     fetchedAt,
     fetchedLabel: clockLabel(fetchedAt),
-    stale: ageMinutes > STALE_AFTER_MINUTES,
+    stale: isStale(fetchedAt, now),
   };
 }
 

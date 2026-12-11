@@ -1,34 +1,34 @@
 {
- "fetchedAt": "2026-12-11T19:03:53Z",
+ "fetchedAt": "2026-12-11T19:12:58Z",
  "quotes": [
   {
    "symbol": "^GSPC",
-   "price": 7097.96,
+   "price": 7093.15,
    "previousClose": 7046.57,
    "currency": "USD"
   },
   {
    "symbol": "^IXIC",
-   "price": 23639.8,
+   "price": 23619.74,
    "previousClose": 23334.34,
    "currency": "USD"
   },
   {
    "symbol": "^DJI",
-   "price": 49230.52,
+   "price": 49216.59,
    "previousClose": 49148.59,
    "currency": "USD"
   },
   {
    "symbol": "AAPL",
-   "price": 340.87,
+   "price": 340.795,
    "previousClose": 341.43,
    "currency": "USD"
   },
   {
    "symbol": "BTC-USD",
-   "price": 46807,
-   "previousClose": 47367.3,
+   "price": 46808.03,
+   "previousClose": 46875.61,
    "currency": "USD"
   }
  ],
@@ -39,7 +39,7 @@
    "topic": "politics",
    "link": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o?at_medium=RSS&at_campaign=rss",
    "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ab10/live/2153d320-f487-11f1-82ed-d7a9ea026b70.jpg",
-   "publishedAt": "2026-12-11T19:03:28Z"
+   "publishedAt": "2026-12-11T19:10:01Z"
   },
   {
    "title": "Eritreans flee to the mountains as military call-up intensifies",
@@ -106,12 +106,20 @@
    "publishedAt": "2026-12-11T15:39:59Z"
   },
   {
-   "title": "Children allowed to keep gold jewellery worth \u20ac28,000 found in German woods",
+   "title": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
    "outlet": "BBC",
    "topic": "world",
    "link": "https://www.bbc.co.uk/news/articles/c6z745dg4q7go?at_medium=RSS&at_campaign=rss",
    "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e8f6/live/7e670ce0-f544-11f1-9603-853cf5de6bc0.png",
    "publishedAt": "2026-12-11T15:11:21Z"
+  },
+  {
+   "title": "Reform UK council would fight 'tooth and nail' against 'BBC tax'",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cmy5xvz6yzp6o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e9ff/live/aad89f50-f553-11f1-a3b0-edb0cfb0b68a.jpg",
+   "publishedAt": "2026-12-11T14:44:36Z"
   },
   {
    "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
@@ -136,6 +144,14 @@
    "link": "https://www.bbc.co.uk/news/articles/cky97rvwd9eyo?at_medium=RSS&at_campaign=rss",
    "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/082c/live/c0151830-f576-11f1-a177-cdd300155b36.jpg",
    "publishedAt": "2026-12-11T13:47:05Z"
+  },
+  {
+   "title": "NHS contract with Palantir to cost three times original estimate",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/c8vg2eyxppw9o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6459/live/b936a460-f554-11f1-a3b0-edb0cfb0b68a.png",
+   "publishedAt": "2026-12-11T13:44:53Z"
   },
   {
    "title": "NHS contract with Palantir to cost three times original estimate",
@@ -172,6 +188,14 @@
   {
    "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
    "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b6f5/live/64cd4970-f4d6-11f1-9160-45f9eb3457b6.jpg",
+   "publishedAt": "2026-12-11T11:15:53Z"
+  },
+  {
+   "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
+   "outlet": "BBC",
    "topic": "technology",
    "link": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
    "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b6f5/live/64cd4970-f4d6-11f1-9160-45f9eb3457b6.jpg",
@@ -186,12 +210,44 @@
    "publishedAt": "2026-12-11T10:07:51Z"
   },
   {
+   "title": "UK economy stalls in October but overall growth robust",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/56f5/live/e70b9530-f554-11f1-a177-cdd300155b36.jpg",
+   "publishedAt": "2026-12-11T10:07:51Z"
+  },
+  {
    "title": "I've stockpiled a lot of water in case of emergency, says Badenoch",
    "outlet": "BBC",
    "topic": "politics",
    "link": "https://www.bbc.co.uk/news/articles/cxzd9e06vmvqo?at_medium=RSS&at_campaign=rss",
    "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e27b/live/605a6f70-f559-11f1-a3b0-edb0cfb0b68a.jpg",
    "publishedAt": "2026-12-11T08:48:47Z"
+  },
+  {
+   "title": "What GWR renationalisation means for passengers",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cm62pr935z04o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2e47/live/8a20ce30-f49b-11f1-95e4-7551c3b45a6e.jpg",
+   "publishedAt": "2026-12-11T06:20:05Z"
+  },
+  {
+   "title": "RAF enlists AI and lasers in £3.85bn Typhoon fighter jet maintenance deal",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/c5m2lj1e89pwo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8225/live/4fcd0050-f4e1-11f1-8195-9b194497d3ab.jpg",
+   "publishedAt": "2026-12-11T06:17:49Z"
+  },
+  {
+   "title": "Who is Time Person of The Year Dario Amodei?",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6f21/live/e87a72a0-f500-11f1-9150-619ae925e2e7.jpg",
+   "publishedAt": "2026-12-11T04:44:15Z"
   },
   {
    "title": "Who is Time Person of The Year Dario Amodei?",
@@ -210,7 +266,15 @@
    "publishedAt": "2026-12-11T04:06:00Z"
   },
   {
-   "title": "More than \u00a39bn lost to Covid fraud still to be recovered, MPs warn",
+   "title": "More than £9bn lost to Covid fraud still to be recovered, MPs warn",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cw8dv2r19ev3o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5102/live/ed295970-f2f7-11f1-9563-dd8fe5256796.png",
+   "publishedAt": "2026-12-11T01:34:21Z"
+  },
+  {
+   "title": "More than £9bn lost to Covid fraud still to be recovered, MPs warn",
    "outlet": "BBC",
    "topic": "politics",
    "link": "https://www.bbc.co.uk/news/articles/cw8dv2r19ev3o?at_medium=RSS&at_campaign=rss",
@@ -218,9 +282,25 @@
    "publishedAt": "2026-12-11T01:34:21Z"
   },
   {
+   "title": "India-Bangladesh water treaty set to expire with no deal in sight",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cm62p1xjx365o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c841/live/ac944c20-f51e-11f1-9171-8bc9b93f0ad4.jpg",
+   "publishedAt": "2026-12-11T00:42:04Z"
+  },
+  {
    "title": "Why packaging is becoming collectable",
    "outlet": "BBC",
    "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cv4g171z0e99o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a81c/live/84c90310-c234-11f1-bc2e-018d645d8d21.jpg",
+   "publishedAt": "2026-12-11T00:02:31Z"
+  },
+  {
+   "title": "Why packaging is becoming collectable",
+   "outlet": "BBC",
+   "topic": "technology",
    "link": "https://www.bbc.co.uk/news/articles/cv4g171z0e99o?at_medium=RSS&at_campaign=rss",
    "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a81c/live/84c90310-c234-11f1-bc2e-018d645d8d21.jpg",
    "publishedAt": "2026-12-11T00:02:31Z"
@@ -232,6 +312,118 @@
    "link": "https://www.bbc.co.uk/news/articles/cm62y945g52wo?at_medium=RSS&at_campaign=rss",
    "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c4e3/live/16008720-f4b4-11f1-adce-d13ac0b54061.jpg",
    "publishedAt": "2026-12-11T00:01:36Z"
+  },
+  {
+   "title": "'We don't need cowardly public figures': China celebrities urged to condemn killing of New York chef",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/c8vg2e9znv1go?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cd17/live/b8a09d70-f479-11f1-a84a-317f12e8f123.jpg",
+   "publishedAt": "2026-12-10T23:43:05Z"
+  },
+  {
+   "title": "Men posing as hockey players for US visas admit never playing hockey, Pakistan police say",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmwy50qyqydzo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9cff/live/a420b900-f4b2-11f1-adce-d13ac0b54061.jpg",
+   "publishedAt": "2026-12-10T22:23:13Z"
+  },
+  {
+   "title": "Buyer of Princess Diana's $5.8m 'revenge dress' revealed",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/c3x29kng1j7vo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/86c9/live/9b7fed60-f4e0-11f1-8195-9b194497d3ab.jpg",
+   "publishedAt": "2026-12-10T21:05:53Z"
+  },
+  {
+   "title": "Construction jobs shielded as visa rules tightened further",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cw143yg8x843o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d6a6/live/83ee98f0-f4c6-11f1-9328-4b2948afd13d.png",
+   "publishedAt": "2026-12-10T19:49:11Z"
+  },
+  {
+   "title": "Construction jobs shielded as visa rules tightened further",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cw143yg8x843o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d6a6/live/83ee98f0-f4c6-11f1-9328-4b2948afd13d.png",
+   "publishedAt": "2026-12-10T19:49:11Z"
+  },
+  {
+   "title": "AI firms want Australia to change copyright laws - artists are crying foul",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cq9vwjr4mrgko?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a0ef/live/5d6d3eb0-f3a5-11f1-b64c-832f19e17473.jpg",
+   "publishedAt": "2026-12-10T19:28:58Z"
+  },
+  {
+   "title": "Canada has been quietly building its first ever foreign spy service, Carney says",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmqj51yddq10o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/127b/live/d3143f90-f4ba-11f1-adce-d13ac0b54061.jpg",
+   "publishedAt": "2026-12-10T18:01:01Z"
+  },
+  {
+   "title": "ChatGPT spots man is having stroke in chat about tech support",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/ckpdw3zzvg26o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/42b9/live/4c941d10-f48c-11f1-8195-9b194497d3ab.jpg",
+   "publishedAt": "2026-12-10T16:09:02Z"
+  },
+  {
+   "title": "Tory anger over Reform attack on MP who missed vote for mother's funeral",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/ck9q82xw3ge7o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c591/live/430df750-f4b6-11f1-adce-d13ac0b54061.jpg",
+   "publishedAt": "2026-12-10T16:08:25Z"
+  },
+  {
+   "title": "Burnham says BBC funding leaks were unfortunate but could help shape plans",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/ckqx51e1prvgo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0d99/live/7fa8e020-f49e-11f1-9cf6-916ee17e48f6.png",
+   "publishedAt": "2026-12-10T15:20:47Z"
+  },
+  {
+   "title": "Iceland supermarket bought jet before boss was made UK cost-of-living champion",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cwly4e14vxxzo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d31e/live/e363a8a0-f4a0-11f1-8195-9b194497d3ab.jpg",
+   "publishedAt": "2026-12-10T14:17:21Z"
+  },
+  {
+   "title": "Hargreaves Lansdown customers struggle to access checking service after cyber-attack",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c8lydr5k9wryo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f3a9/live/b75a9070-f49b-11f1-9cf6-916ee17e48f6.jpg",
+   "publishedAt": "2026-12-10T13:26:22Z"
+  },
+  {
+   "title": "Data of 1.7 million passengers stolen in Singapore Changi airport hack",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cmde1j27l2r8o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3e63/live/2f511dc0-f48c-11f1-82ed-d7a9ea026b70.jpg",
+   "publishedAt": "2026-12-10T11:25:53Z"
+  },
+  {
+   "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/320f/live/d064dfd0-f432-11f1-a177-cdd300155b36.jpg",
+   "publishedAt": "2026-12-10T10:10:25Z"
   },
   {
    "title": "Infamous Fyre Festival to return - a decade after disastrous event",
@@ -250,6 +442,14 @@
    "publishedAt": "2026-12-10T02:04:00Z"
   },
   {
+   "title": "MPs call on UK government to sanction Israeli non-profit accused of promoting illegal settlement activities",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/mps-call-on-uk-government-to-sanction-israeli-non-profit-accused-of-promoting-illegal-settlement-activities-13621957",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-shivat-zion-israel_7429201.jpg?20261209211757",
+   "publishedAt": "2026-12-09T15:43:00Z"
+  },
+  {
    "title": "Australian bank and supermarket hit in AI-fuelled cyber attacks",
    "outlet": "Sky News",
    "topic": "world",
@@ -266,12 +466,36 @@
    "publishedAt": "2026-12-09T08:58:00Z"
   },
   {
+   "title": "Donald Trump's net worth falls to its lowest level this year",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/trumps-net-worth-falls-to-lowest-level-this-year-after-dropping-more-than-100m-in-a-single-day-13621761",
+   "imageUrl": "https://e3.365dm.com/25/05/1920x1080/skynews-trump-meme-coin-crypto_6924709.jpg?20250523033958",
+   "publishedAt": "2026-12-09T03:03:00Z"
+  },
+  {
    "title": "British troops dig trenches on Estonia's border to counter possible Russian attacks",
    "outlet": "Sky News",
    "topic": "world",
    "link": "https://news.sky.com/story/uk-troops-dig-trenches-on-estonias-border-to-counter-possible-russian-attacks-13621621",
    "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-estonia-russia-border_7421125.jpg?20261201093922",
    "publishedAt": "2026-12-08T17:26:00Z"
+  },
+  {
+   "title": "Three charged with conspiring to divert Nvidia technology to China",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/three-people-charged-with-conspiring-to-divert-nvidia-technology-to-china-13621512",
+   "imageUrl": "https://e3.365dm.com/26/11/1920x1080/skynews-taiwan-nvidia-taipei_7404808.jpg?20261112101611",
+   "publishedAt": "2026-12-08T12:08:00Z"
+  },
+  {
+   "title": "Far-right party to govern German state for first time since Second World War",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/far-right-party-to-govern-german-state-for-first-time-since-second-world-war-13621391",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-ulrich-siegmund-afd_7427973.jpg?20261208150950",
+   "publishedAt": "2026-12-08T06:10:00Z"
   }
  ]
 }

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <atom:link href="https://news-api.cf.sky.com/feeds/rss/world.xml" rel="self" type="application/rss+xml"/>
+    <title>World News - Breaking international news and headlines | Sky News</title>
+    <link>https://news.sky.com/world</link>
+    <image>
+      <title>World News - Breaking international news and headlines | Sky News</title>
+      <url>https://e3.365dm.com/skynews/logo.png</url>
+      <link>https://news.sky.com/world</link>
+    </image>
+    <description>The latest international news from Sky, featuring top stories from around the world and breaking news, as it happens.</description>
+    <language>en-GB</language>
+    <copyright>Copyright 2026, Sky UK. All Rights Reserved.</copyright>
+    <lastBuildDate>Fri, 11 Dec 2026 04:06:00 +0000</lastBuildDate>
+    <category>Sky News</category>
+    <ttl>1</ttl>
+    <item>
+      <title>Passport hack has &apos;implications for British security&apos;, Andy Burnham says</title>
+      <link>https://news.sky.com/story/uk-urgently-investigating-breach-appearing-to-expose-passports-of-royals-and-world-leaders-13622572</link>
+      <description>The UK government has said it is &quot;urgently investigating&quot; claims by a security researcher that he accessed the passport details of several high-profile figures, including the Duke and Duchess of Sussex.</description>
+      <pubDate>Fri, 11 Dec 2026 04:06:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/uk-urgently-investigating-breach-appearing-to-expose-passports-of-royals-and-world-leaders-13622572</guid>
+      <enclosure url="https://e3.365dm.com/26/12/1920x1080/skynews-meghan-markle-prince-harry_7430396.jpg?20261211112840" length="0" type="image/jpeg"/>
+      <media:description type="html">Angelina Jolie,  Prince Harry and Meghan, and Bill Gates were among the high-profile figures whose passport details appeared to have been accessed. Pics: Reuters</media:description>
+      <media:thumbnail url="https://e3.365dm.com/26/12/1920x1080/skynews-meghan-markle-prince-harry_7430396.jpg?20261211112840" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/26/12/1920x1080/skynews-meghan-markle-prince-harry_7430396.jpg?20261211112840"/>
+    </item>
+    <item>
+      <title>Nvidia cuts Jensen Huang&apos;s salary by 99.9999%</title>
+      <link>https://news.sky.com/story/nvidia-cuts-jensen-huangs-salary-to-1-and-admits-it-could-face-large-penalties-13622153</link>
+      <description>Nvidia has cut the annual base salary of its reinstated CEO Jensen Huang to $1 (77p) - with the company warning it could face large penalties for potential breaches of US export laws. </description>
+      <pubDate>Thu, 10 Dec 2026 02:04:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/nvidia-cuts-jensen-huangs-salary-to-1-and-admits-it-could-face-large-penalties-13622153</guid>
+      <enclosure url="https://e3.365dm.com/26/12/1920x1080/skynews-nvidia-ceo-jensen-huang_7429364.jpg?20261210071610" length="0" type="image/jpeg"/>
+      <media:description type="html">Jensen Huang. Pic: Reuters</media:description>
+      <media:thumbnail url="https://e3.365dm.com/26/12/1920x1080/skynews-nvidia-ceo-jensen-huang_7429364.jpg?20261210071610" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/26/12/1920x1080/skynews-nvidia-ceo-jensen-huang_7429364.jpg?20261210071610"/>
+    </item>
+    <item>
+      <title>Infamous Fyre Festival to return - a decade after disastrous event </title>
+      <link>https://news.sky.com/story/infamous-fyre-festival-to-return-a-decade-after-disastrous-event-13622156</link>
+      <description>Fyre Festival is making a comeback next year - almost a decade after the disastrous event left attendees stranded in The Bahamas in extreme weather.</description>
+      <pubDate>Thu, 10 Dec 2026 04:01:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/infamous-fyre-festival-to-return-a-decade-after-disastrous-event-13622156</guid>
+      <enclosure url="https://e3.365dm.com/17/04/1920x1080/d95c0406f7d8b83b97de7ddb1a4ef45e91c70f4c1a951485e4d55e9bd674ba06_3940513.jpg?20170428125119" length="0" type="image/jpeg"/>
+      <media:description type="html">Models had helped promote the original Fyre Festival on social media</media:description>
+      <media:thumbnail url="https://e3.365dm.com/17/04/1920x1080/d95c0406f7d8b83b97de7ddb1a4ef45e91c70f4c1a951485e4d55e9bd674ba06_3940513.jpg?20170428125119" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/17/04/1920x1080/d95c0406f7d8b83b97de7ddb1a4ef45e91c70f4c1a951485e4d55e9bd674ba06_3940513.jpg?20170428125119"/>
+    </item>
+    <item>
+      <title>British troops dig trenches on Estonia&apos;s border to counter possible Russian attacks</title>
+      <link>https://news.sky.com/story/uk-troops-dig-trenches-on-estonias-border-to-counter-possible-russian-attacks-13621621</link>
+      <description>British troops are digging trenches along Estonia&apos;s border with Russia that would be used to slow a Russian attack in the event of war, the Estonian defence minister has said.</description>
+      <pubDate>Tue, 08 Dec 2026 17:26:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/uk-troops-dig-trenches-on-estonias-border-to-counter-possible-russian-attacks-13621621</guid>
+      <enclosure url="https://e3.365dm.com/26/12/1920x1080/skynews-estonia-russia-border_7421125.jpg?20261201093922" length="0" type="image/jpeg"/>
+      <media:description type="html">Estonian army servicemen install wire at border with Russia. Pic: Reuters</media:description>
+      <media:thumbnail url="https://e3.365dm.com/26/12/1920x1080/skynews-estonia-russia-border_7421125.jpg?20261201093922" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/26/12/1920x1080/skynews-estonia-russia-border_7421125.jpg?20261201093922"/>
+    </item>
+    <item>
+      <title>Iran government shutdown over &apos;gas shortage and flu outbreak&apos;</title>
+      <link>https://news.sky.com/story/iran-government-and-schools-shutdown-over-gas-shortage-and-flu-outbreak-13621810</link>
+      <description>Iran closed all its government buildings and schools over what officials said was due to a flu outbreak and heating gas shortages.</description>
+      <pubDate>Wed, 09 Dec 2026 08:58:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/iran-government-and-schools-shutdown-over-gas-shortage-and-flu-outbreak-13621810</guid>
+      <enclosure url="https://e3.365dm.com/26/12/1920x1080/skynews-tehran-iran_7428533.jpg?20261209091951" length="0" type="image/jpeg"/>
+      <media:description type="html">Workers warm themselves at a construction site in Tehran in November. Pic: Reuters/WANA</media:description>
+      <media:thumbnail url="https://e3.365dm.com/26/12/1920x1080/skynews-tehran-iran_7428533.jpg?20261209091951" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/26/12/1920x1080/skynews-tehran-iran_7428533.jpg?20261209091951"/>
+    </item>
+    <item>
+      <title>Australian bank and supermarket hit in AI-fuelled cyber attacks</title>
+      <link>https://news.sky.com/story/australian-bank-and-supermarket-latest-to-be-hit-in-ai-fuelled-cyber-attacks-13621856</link>
+      <description>One of Australia&apos;s major banks and the country&apos;s largest supermarket have been targeted by hackers using Artificial Intelligence to disrupt their services.</description>
+      <pubDate>Wed, 09 Dec 2026 11:06:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/australian-bank-and-supermarket-latest-to-be-hit-in-ai-fuelled-cyber-attacks-13621856</guid>
+      <enclosure url="https://e3.365dm.com/26/12/1920x1080/skynews-australia-bank_7428641.jpg?20261209111834" length="0" type="image/jpeg"/>
+      <media:description type="html">File pic: Reuters</media:description>
+      <media:thumbnail url="https://e3.365dm.com/26/12/1920x1080/skynews-australia-bank_7428641.jpg?20261209111834" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/26/12/1920x1080/skynews-australia-bank_7428641.jpg?20261209111834"/>
+    </item>
+    <item>
+      <title>MPs call on UK government to sanction Israeli non-profit accused of promoting illegal settlement activities</title>
+      <link>https://news.sky.com/story/mps-call-on-uk-government-to-sanction-israeli-non-profit-accused-of-promoting-illegal-settlement-activities-13621957</link>
+      <description>MPs from three parties have joined two major organisations in calling on the British government to translate the promised sanctions against illegal Israeli settlements into &quot;meaningful action&quot; against a non-profit organisation accused of promoting activities in such settlements.</description>
+      <pubDate>Wed, 09 Dec 2026 15:43:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/mps-call-on-uk-government-to-sanction-israeli-non-profit-accused-of-promoting-illegal-settlement-activities-13621957</guid>
+      <enclosure url="https://e3.365dm.com/26/12/1920x1080/skynews-shivat-zion-israel_7429201.jpg?20261209211757" length="0" type="image/jpeg"/>
+      <media:description type="html">A slide displayed on the Shivat Zion tour discussing the additional rent subsidy available in &quot;national priority&quot; areas in Israel</media:description>
+      <media:thumbnail url="https://e3.365dm.com/26/12/1920x1080/skynews-shivat-zion-israel_7429201.jpg?20261209211757" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/26/12/1920x1080/skynews-shivat-zion-israel_7429201.jpg?20261209211757"/>
+    </item>
+    <item>
+      <title>Far-right party to govern German state for first time since Second World War</title>
+      <link>https://news.sky.com/story/far-right-party-to-govern-german-state-for-first-time-since-second-world-war-13621391</link>
+      <description>A far-right party has taken charge of a German state for the first time since 1945 and the collapse of the Nazis.</description>
+      <pubDate>Tue, 08 Dec 2026 06:10:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/far-right-party-to-govern-german-state-for-first-time-since-second-world-war-13621391</guid>
+      <enclosure url="https://e3.365dm.com/26/12/1920x1080/skynews-ulrich-siegmund-afd_7427973.jpg?20261208150950" length="0" type="image/jpeg"/>
+      <media:description type="html">Mr Siegmund was hailed by fellow party members as he was elected. Pic: Reuters</media:description>
+      <media:thumbnail url="https://e3.365dm.com/26/12/1920x1080/skynews-ulrich-siegmund-afd_7427973.jpg?20261208150950" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/26/12/1920x1080/skynews-ulrich-siegmund-afd_7427973.jpg?20261208150950"/>
+    </item>
+    <item>
+      <title>Donald Trump&apos;s net worth falls to its lowest level this year</title>
+      <link>https://news.sky.com/story/trumps-net-worth-falls-to-lowest-level-this-year-after-dropping-more-than-100m-in-a-single-day-13621761</link>
+      <description>Donald Trump&apos;s net worth has fallen to its lowest level this year following a sell-off in cryptocurrency and a drop in the value of his investments. </description>
+      <pubDate>Wed, 09 Dec 2026 03:03:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/trumps-net-worth-falls-to-lowest-level-this-year-after-dropping-more-than-100m-in-a-single-day-13621761</guid>
+      <enclosure url="https://e3.365dm.com/25/05/1920x1080/skynews-trump-meme-coin-crypto_6924709.jpg?20250523033958" length="0" type="image/jpeg"/>
+      <media:description type="html">AP file pic</media:description>
+      <media:thumbnail url="https://e3.365dm.com/25/05/1920x1080/skynews-trump-meme-coin-crypto_6924709.jpg?20250523033958" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/25/05/1920x1080/skynews-trump-meme-coin-crypto_6924709.jpg?20250523033958"/>
+    </item>
+    <item>
+      <title>Three charged with conspiring to divert Nvidia technology to China</title>
+      <link>https://news.sky.com/story/three-people-charged-with-conspiring-to-divert-nvidia-technology-to-china-13621512</link>
+      <description>Three people, including one believed to have business links to the Chinese military, have been charged with ​conspiring ⁠to ⁠divert Nvidia chips to China, the US justice department has said.</description>
+      <pubDate>Tue, 08 Dec 2026 12:08:00 +0000</pubDate>
+      <guid>https://news.sky.com/story/three-people-charged-with-conspiring-to-divert-nvidia-technology-to-china-13621512</guid>
+      <enclosure url="https://e3.365dm.com/26/11/1920x1080/skynews-taiwan-nvidia-taipei_7404808.jpg?20261112101611" length="0" type="image/jpeg"/>
+      <media:description type="html">Nvidia&apos;s logo is seen at the company&apos;s Taipei office. Pic: Reuters
+
+</media:description>
+      <media:thumbnail url="https://e3.365dm.com/26/11/1920x1080/skynews-taiwan-nvidia-taipei_7404808.jpg?20261112101611" width="1920" height="1080"/>
+      <media:content type="image/jpeg" url="https://e3.365dm.com/26/11/1920x1080/skynews-taiwan-nvidia-taipei_7404808.jpg?20261112101611"/>
+    </item>
+  </channel>
+</rss>

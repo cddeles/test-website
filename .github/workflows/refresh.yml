@@ -1,0 +1,50 @@
+name: refresh
+
+on:
+  schedule:
+    # Every 15 minutes. GitHub's scheduler is best-effort; a late run is why the
+    # page shows a Stale indicator past 45 minutes (ADR-0002).
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Refresh the snapshot
+        run: node scripts/refresh.js
+
+      # The snapshot lives on an orphan `data` branch; `main` is never touched.
+      - name: Publish to the data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          publish="$(mktemp -d)"
+          mkdir -p "$publish/data"
+          cp data/snapshot.json "$publish/data/snapshot.json"
+          cd "$publish"
+          git init --quiet
+          git checkout --quiet --orphan data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json
+          git commit --quiet --message "Publish snapshot $(date --utc +%Y-%m-%dT%H:%M:%SZ)"
+          git push --force \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            data:data

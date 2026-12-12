@@ -57,7 +57,6 @@ test("unparsable storage falls back to the defaults rather than throwing", () =>
   assert.deepEqual(loadPreferences(fakeStorage("{not json")), DEFAULT_PREFERENCES);
 });
 
-// Valid JSON of the wrong type — `[]`, `"x"`, `3` — is the same story.
 test("JSON that is not an object falls back to the defaults", () => {
   // Arrays, strings and numbers are valid JSON but not a preferences document.
   for (const value of ["[]", '"world"', "42", "null"]) {
@@ -65,7 +64,6 @@ test("JSON that is not an object falls back to the defaults", () => {
   }
 });
 
-// A whole field of the wrong type is corruption, so the default replaces it.
 test("a stored watchlist that is not a list of strings falls back to the default watchlist", () => {
   // Per-field recovery: the corrupt field falls back, the readable ones stand.
   const storage = fakeStorage(JSON.stringify({ watchlist: "AAPL", topic: "world" }));
@@ -84,7 +82,6 @@ test("a partially valid watchlist keeps its readable entries and drops the rest"
   assert.equal(loaded.density, DEFAULT_PREFERENCES.density);
 });
 
-// All-junk is a corrupt field, not a decision, so it falls back whole.
 test("a watchlist with no readable entries falls back to the default watchlist", () => {
   // An all-garbage list is a corrupt field, not the user emptying the list.
   const loaded = loadPreferences(stored({ watchlist: [3, null, {}] }));
@@ -92,7 +89,6 @@ test("a watchlist with no readable entries falls back to the default watchlist",
   assert.deepEqual(loaded.watchlist, DEFAULT_PREFERENCES.watchlist);
 });
 
-// An empty list IS a decision, and healing must not undo it.
 test("a stored empty watchlist stays empty", () => {
   // Removing every symbol is a deliberate choice; it must not resurrect defaults.
   assert.deepEqual(loadPreferences(stored({ watchlist: [] })).watchlist, []);
@@ -118,8 +114,6 @@ test("an unknown stored density heals to the default and keeps the other fields"
   assert.deepEqual(loaded.watchlist, ["AAPL"]);
 });
 
-// Guards the join between the vocabulary and the store: a value the selector
-// can render must not be healed away.
 test("every topic and density the selectors offer survives a round trip", () => {
   // The store and the selectors must share one vocabulary: the whole point of
   // healing is that a value the store accepts is a value the selector can show.
@@ -168,8 +162,6 @@ test("storage that refuses reads and writes degrades to in-memory defaults", () 
   assert.equal(savePreferences(PREFERENCES, blocked), false);
 });
 
-// The in-memory shim is not just a fallback for reading; edits still take
-// effect for the session, which is the promise the README makes.
 test("blocked browser storage still round-trips within the session", () => {
   // Private mode: touching window.localStorage throws, so the default storage
   // resolves to the module's memory store and the page keeps working.
@@ -190,8 +182,6 @@ test("blocked browser storage still round-trips within the session", () => {
   }
 });
 
-// The awkward middle case, and the reason defaultStorage() probes a write
-// rather than trusting a successful read.
 test("storage that reads but refuses writes still round-trips in memory", () => {
   // The Safari private-mode shape: getItem answers, setItem raises a quota
   // error. The probe must reject it up front rather than strand every save.

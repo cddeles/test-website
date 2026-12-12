@@ -34,8 +34,11 @@ test("a BBC feed yields headlines with title, link, outlet, topic, image and an 
   assert.equal(first.publishedAt, "2026-12-11T10:07:51Z");
 });
 
-// Feeds offer several <media:content> sizes; taking the first would publish a
-// 60px thumbnail next to a headline.
+// Guardian offers each image at three widths (140, 460 and 700) and the parser
+// takes the widest. Caveat worth knowing: this test checks that the URL is
+// Guardian's and that its entities are decoded, and never looks at the width —
+// so a parser returning the 140px copy would still pass. The width rule is
+// untested.
 test("a Guardian feed takes the widest media:content image per item", () => {
   const result = parseFeed(fixture("guardian-business.xml"), { outlet: "Guardian", topic: "business" });
 
@@ -48,8 +51,9 @@ test("a Guardian feed takes the widest media:content image per item", () => {
   }
 });
 
-// "AT&amp;T" and &#8217; must come out as text, not as the raw entity — otherwise
-// the panel shows markup.
+// Sky encodes apostrophes as &apos; and quotes as &quot;. Undecoded, the panel
+// prints `&apos;` where a quote mark belongs. This covers the named-entity table
+// only: nothing in the fixtures exercises the numeric `&#…;` branch.
 test("a Sky feed decodes entities in titles and keeps its thumbnail", () => {
   const result = parseFeed(fixture("sky-world.xml"), { outlet: "Sky News", topic: "world" });
 
@@ -151,8 +155,9 @@ test("an empty imageUrl is valid, but a non-string one is not", () => {
   assert.ok(result.errors.some((e) => e.includes("imageUrl")));
 });
 
-// Number.isFinite, not typeof: NaN and Infinity are numbers, and a row with
-// either would render as garbage arithmetic.
+// A numeric-looking string is not a number, so the row fails on the `typeof`
+// half of the guard. The `Number.isFinite` half (NaN, Infinity) is untested,
+// because JSON turns both into null before they reach here.
 test("a quote without a numeric price is invalid", () => {
   const snapshot = JSON.parse(checkedIn());
   snapshot.quotes[2].price = "49148.59";

@@ -114,8 +114,6 @@ test("quotes follow the watchlist order, not the snapshot order", () => {
   assert.deepEqual(quotes.map((q) => q.symbol), ["^DJI", "AAPL", "^GSPC"]);
 });
 
-// The row exists so the editor can remove the entry. Dropping it here would
-// strand a symbol the user could no longer delete.
 test("a watched symbol with no quote still gets a row, so it can be removed", () => {
   // The editor has to show every entry: a row that is filtered out here could
   // never be removed. "not in this snapshot" is the price column's story.
@@ -131,8 +129,6 @@ test("a watched symbol with no quote still gets a row, so it can be removed", ()
   assert.ok(quotes[0].hasQuote && quotes[2].hasQuote);
 });
 
-// Every string is composed in the view model so the renderer has no branches;
-// this pins the two composed strings the row actually prints.
 test("a quoted row carries the composed change text and label, not parts", () => {
   // The renderer prints these strings as-is: composing them here is what keeps
   // it free of branches.
@@ -186,8 +182,6 @@ test("the fetch time is shown as UTC clock time", () => {
   assert.equal(meta.fetchedLabel, "18:40 UTC");
 });
 
-// A bare clock time on day-old data would read as today's — and the fallback
-// snapshot can legitimately be days old.
 test("a snapshot fetched on an earlier day carries its date", () => {
   // The checked-in fallback can be days old; "18:40 UTC" alone would read as today.
   const { meta } = buildViewModel(snapshot, prefs, new Date("2026-12-13T09:00:00Z"));
@@ -412,8 +406,6 @@ test("the selected topic is the only active one and filters the headline list", 
   assert.deepEqual(headlines.map((headline) => headline.fullTitle), ["World story"]);
 });
 
-// A stored value from an older version must not blank the panel: the selector
-// falls back even for an object the store did not heal.
 test("an unknown stored topic falls back to business in the selector and the list", () => {
   // Rendering-time fallback only; healing the stored value belongs to #10.
   const { topics, headlines } = buildViewModel(topicSnapshot, { ...prefs, topic: "sports" }, now);
@@ -464,7 +456,6 @@ test("comfortable is active by default and compact when selected", () => {
   ]);
 });
 
-// A made-up mode name must not hide the control.
 test("an unknown stored density falls back to comfortable in the selector", () => {
   // Rendering-time fallback only; healing the stored value belongs to #10.
   const { density, densities } = buildViewModel(newsSnapshot, { ...prefs, density: "roomy" }, now);
@@ -475,7 +466,6 @@ test("an unknown stored density falls back to comfortable in the selector", () =
   ]);
 });
 
-// Compact hides media, not rows: the same headlines stay in the same order.
 test("compact hides the news media column and comfortable shows it", () => {
   const comfortable = buildViewModel(newsSnapshot, { ...prefs }, now);
   const compact = buildViewModel(newsSnapshot, { ...prefs, density: "compact" }, now);
@@ -512,8 +502,6 @@ test("density changes layout only: quote rows and headline text are untouched", 
   );
 });
 
-// Runs against the real checked-in snapshot rather than a literal, so a change
-// in the refresh job's output shape fails here too.
 test("the checked-in snapshot filters to business and orders newest first", () => {
   // The fixture is real captured data (BBC + Sky, Guardian 403s), so this also
   // catches topic casing or date-format drift that a literal would miss.

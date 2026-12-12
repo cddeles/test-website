@@ -165,8 +165,9 @@ test("46 minutes old is stale", async () => {
   assert.equal(stale, true);
 });
 
-// A day-old offline copy must read as Stale, which is the whole point of the
-// flag: the page never claims to be current when it is not.
+// An offline copy older than the threshold must read as Stale — 1 h 44 min in
+// this case, so the ordinary past-45-minutes state, not a day-old one. That is
+// the state the flag has to catch: same day, not current.
 test("the fallback snapshot's own age drives the stale flag", async () => {
   const { stale } = await loadSnapshot({
     fetch: fakeFetch({

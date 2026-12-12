@@ -30,8 +30,10 @@ function rss(items) {
 
 const goodFeed = rss([{ image: "https://example.com/a.jpg" }]);
 
-// A stand-in for curl: `routes` maps a URL predicate to a response, anything
-// else is a 200 with the good feed or the good quote.
+// A stand-in for curl. Its knobs: `feedFailures` is a list of URL substrings
+// that answer HTTP 500, `quoteStatus` is Yahoo's status, `cnbcStatus` is the
+// status for CNBC and CoinGecko, and every other URL gets a 200 with the good
+// feed or the good quote.
 function fakeFetch({ feedFailures = [], quoteStatus = 200, cnbcStatus = 200 } = {}) {
   return async (url) => {
     const failed = feedFailures.find((fragment) => url.includes(fragment));
@@ -96,8 +98,9 @@ test("a Feed whose items all lack images counts as failed, not published blank",
   assert.ok(result.snapshot.headlines.every((h) => h.outlet !== "Sky News"));
 });
 
-// A refusal is not throttling: the other host is still tried, and the 403 is
-// reported loudly enough to notice in the run log.
+// A refusal is not throttling: the other host is still tried. Each refusal is
+// recorded in `forbidden`, which is what the run prints — this test asserts the
+// record and the failover, not the printing.
 test("a 403 from the first Yahoo host fails over to the second, and is reported", async () => {
   const seen = [];
   const fetchText = async (url) => {

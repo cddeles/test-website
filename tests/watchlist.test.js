@@ -11,8 +11,9 @@ import assert from "node:assert/strict";
 import { addSymbol, removeSymbol, validateSymbol } from "../js/watchlist.js";
 
 // Every Yahoo form the spec names must pass, plus the 12-character boundary.
-// All five characters in the pattern are exercised by a real symbol, which is
-// what stops someone tightening the regex and breaking futures.
+// Between them these symbols exercise every element of the character class
+// (A-Z, 0-9, dot, dash, caret, equals) — `=` by the FX symbol EURUSD=X, since
+// the list carries no futures symbol. Tightening the class breaks one of these.
 test("valid symbols are accepted, including index, crypto, class and exchange forms", () => {
   for (const symbol of ["^GSPC", "BTC-USD", "BRK-B", "7203.T", "AAPL", "^FTSE", "EURUSD=X", "A".repeat(12)]) {
     const result = validateSymbol(symbol);
@@ -22,8 +23,8 @@ test("valid symbols are accepted, including index, crypto, class and exchange fo
   }
 });
 
-// People type " aapl "; that is the same symbol, and trimming is also what
-// keeps the `$` anchor honest against a trailing newline.
+// People type " aapl "; that is the same symbol. Trimming also protects the `$`
+// anchor from a trailing newline, though this test only covers spaces.
 test("input is trimmed and upper-cased before validation", () => {
   const result = validateSymbol("  brk-b ");
 

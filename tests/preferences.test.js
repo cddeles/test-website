@@ -1,3 +1,13 @@
+// preferences.test.js — the tests for js/preferences.js, the storage layer.
+//
+// WHAT IT DEFENDS: "heal, never crash". Nearly every case here is a corrupted or
+// hostile storage state — malformed JSON, a value of the wrong type, a storage
+// that throws on access, a quota refusal on write — and the assertion is always
+// that the page gets something renderable rather than an exception.
+//
+// A fake storage object (`{getItem, setItem, removeItem}`) stands in for
+// localStorage, which is why these run in Node with no browser.
+
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -29,6 +39,7 @@ function stored(value) {
   return fakeStorage(JSON.stringify(value));
 }
 
+// Round-trip, the baseline the healing cases are deviations from.
 test("preferences saved under the shared key read back unchanged", () => {
   const storage = fakeStorage();
 
@@ -36,10 +47,12 @@ test("preferences saved under the shared key read back unchanged", () => {
   assert.deepEqual(loadPreferences(storage), PREFERENCES);
 });
 
+// First visit: no key at all is the common case, not an error.
 test("an absent key yields the defaults", () => {
   assert.deepEqual(loadPreferences(fakeStorage()), DEFAULT_PREFERENCES);
 });
 
+// A corrupt value must not take the page down on load.
 test("unparsable storage falls back to the defaults rather than throwing", () => {
   assert.deepEqual(loadPreferences(fakeStorage("{not json")), DEFAULT_PREFERENCES);
 });
@@ -60,6 +73,7 @@ test("a stored watchlist that is not a list of strings falls back to the default
   assert.equal(loaded.topic, "world");
 });
 
+// Partial damage loses only the bad entries: the user's other symbols survive.
 test("a partially valid watchlist keeps its readable entries and drops the rest", () => {
   const loaded = loadPreferences(stored({ watchlist: ["AAPL", 3, null, "^DJI"], topic: "world" }));
 
@@ -80,6 +94,7 @@ test("a stored empty watchlist stays empty", () => {
   assert.deepEqual(loadPreferences(stored({ watchlist: [] })).watchlist, []);
 });
 
+// Per-field recovery: one bad field must not discard the good ones.
 test("an unknown stored topic heals to the default and keeps the other fields", () => {
   const loaded = loadPreferences(
     stored({ watchlist: ["AAPL"], topic: "sports", density: "compact" }),
@@ -90,6 +105,7 @@ test("an unknown stored topic heals to the default and keeps the other fields", 
   assert.deepEqual(loaded.watchlist, ["AAPL"]);
 });
 
+// Same rule for Density.
 test("an unknown stored density heals to the default and keeps the other fields", () => {
   const loaded = loadPreferences(stored({ watchlist: ["AAPL"], topic: "world", density: "roomy" }));
 
@@ -110,6 +126,7 @@ test("every topic and density the selectors offer survives a round trip", () => 
   }
 });
 
+// Healing on write is what stops a bad value surviving forever.
 test("a save after a heal writes a clean document", () => {
   const storage = stored({ watchlist: ["AAPL", 3], topic: "sports", density: "roomy" });
   const healed = loadPreferences(storage);
@@ -122,6 +139,7 @@ test("a save after a heal writes a clean document", () => {
   });
 });
 
+// Entry order is display order, so storage must not reorder it.
 test("a watched list round-trips in entry order", () => {
   const storage = fakeStorage();
   savePreferences({ ...PREFERENCES, watchlist: ["BTC-USD", "^DJI", "AAPL"] }, storage);
@@ -129,6 +147,7 @@ test("a watched list round-trips in entry order", () => {
   assert.deepEqual(loadPreferences(storage).watchlist, ["BTC-USD", "^DJI", "AAPL"]);
 });
 
+// Private mode / file:// / a full quota: the page still loads with defaults.
 test("storage that refuses reads and writes degrades to in-memory defaults", () => {
   const blocked = {
     getItem() {
@@ -188,6 +207,7 @@ test("storage that reads but refuses writes still round-trips in memory", () => 
   }
 });
 
+// One key is what makes the three preferences save atomically.
 test("the store keeps one key, not one per preference", () => {
   const storage = fakeStorage();
   savePreferences(PREFERENCES, storage);

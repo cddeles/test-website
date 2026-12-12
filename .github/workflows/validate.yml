@@ -1,31 +1,66 @@
+# validate.yml — the check that runs on every push to `main` and on every PR.
+#
+# WHAT IT DOES: compiles the Python scripts, runs the JavaScript unit tests, runs
+# the repo checks (HTML nesting, doc links, workflow references), and prints what
+# repo plumbing is available on the runner.
+#
+# WHY IT MATTERS: this is the file that makes "the checks pass" mean something.
+# scripts/check_repo.py runs here and locally, so a green local run is a good
+# predictor of a green CI run.
+#
+# BEGINNER NOTE — `on:` lists the events that trigger the workflow. `push` with
+# `branches: [main]` means pushes to other branches do not run it; `pull_request`
+# with no filter means every PR does, which is what gives you a check on a branch
+# before it merges.
+
 name: validate
 
 on:
   push:
     branches: [main]
   pull_request:
+  # Manual trigger from the Actions tab.
   workflow_dispatch:
 
 jobs:
   check:
+    # One Ubuntu VM per run. Every step below runs on it in order, and a failing
+    # step fails the job and stops the rest.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      # The Python version is "3.x", meaning the newest 3 the runner can resolve.
       - uses: actions/setup-python@v6
         with:
           python-version: "3.x"
+
+      # `py_compile` parses each script without running it, so a syntax error is
+      # caught before check_repo.py tries to execute anything.
       - name: Compile scripts
         run: python3 -m py_compile scripts/*.py
+
+      # Node 22 is what the tests are written and run against. `node --test` is
+      # the built-in test runner: no dependencies, no jest, no install step.
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+
       - name: Unit tests
         run: node --test tests/*.test.js
+
       - name: Check HTML, doc links, and workflow references
         run: python3 scripts/check_repo.py
+
+      # Not a check — a smoke test. It prints the remotes and confirms `gh` is
+      # available, which is what a later bootstrap step would need. The `||`
+      # keeps the step green when `gh` is absent, since bootstrap is local-only.
       - name: Bootstrap dry-run (repo plumbing)
         run: |
           git remote -v
           gh --version || echo "gh not installed on runner (bootstrap is local-only)"
         env:
+          # `github.token` is the same per-run token as `secrets.GITHUB_TOKEN`,
+          # exposed under the shorter name. It is read-only here because this
+          # workflow declares no `permissions:` block.
           GH_TOKEN: ${{ github.token }}

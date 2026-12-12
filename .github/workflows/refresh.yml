@@ -1,37 +1,91 @@
+# refresh.yml — the scheduled Refresh (ADR-0002).
+#
+# WHAT IT DOES: every 15 minutes it checks out the repo, runs scripts/refresh.js
+# to fetch quotes and headlines, and force-pushes the resulting snapshot to an
+# orphan `data` branch. The page reads that branch from raw.githubusercontent.com
+# and never sees this workflow at all.
+#
+# WHY A SEPARATE BRANCH: committing a snapshot to `main` every 15 minutes would
+# be ~96 bot commits a day. See ADR-0002 for the alternatives that were rejected.
+#
+# BEGINNER NOTE — a workflow file is YAML: two-space indentation, `:` between a
+# key and its value, `-` for a list item. Indentation is significant, and a
+# mis-indented line is the most common way a workflow fails to load.
+#
+# BEGINNER NOTE — the `${{ ... }}` syntax is GitHub's expression language, not
+# shell. `${{ secrets.GITHUB_TOKEN }}` is filled in by the runner before the step
+# runs; plain `$GITHUB_TOKEN` would be a shell variable that does not exist.
+
 name: refresh
 
+# WHEN it runs. `schedule` is cron syntax: five fields — minute, hour, day of
+# month, month, day of week. "*/15" in the minute field means "every 15th
+# minute". There is no timezone field; cron is always UTC.
 on:
   schedule:
     # Every 15 minutes. GitHub's scheduler is best-effort; a late run is why the
     # page shows a Stale indicator past 45 minutes (ADR-0002).
+    #
+    # Beginner note: GitHub's cron is best-effort in practice — runs can be
+    # delayed under load, and a repository with no activity for 60 days has its
+    # schedules disabled.
     - cron: "*/15 * * * *"
+  # A button in the Actions tab, so the job can be run by hand to test a change.
   workflow_dispatch:
 
+# The default token is read-only. The publish step pushes a branch, so it needs
+# write access to the repo's contents.
 permissions:
   contents: write
 
+# Only one Refresh at a time. `cancel-in-progress: false` means a run that
+# overlaps waits its turn rather than killing the one already fetching — two
+# runs racing to force-push the same branch would publish in the wrong order.
 concurrency:
   group: refresh
   cancel-in-progress: false
 
 jobs:
   refresh:
+    # A fresh Ubuntu VM per run; nothing is kept between runs except the repo.
     runs-on: ubuntu-latest
     steps:
+      # A shallow clone of the default branch, which is all the job needs: the
+      # publish step builds its own repository from scratch below.
       - uses: actions/checkout@v5
         with:
+          # Leave the token out of the local git config. The publish step passes
+          # it explicitly on the one command that needs it, so no other command
+          # in the job can push by accident.
           persist-credentials: false
 
+      # Node 22 matches CI's version and the tests' expectations.
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
+      # The fetch itself. A degraded run still exits 0 (ADR-0003); only "no
+      # quotes at all" exits non-zero, and that fails the job visibly.
       - name: Refresh the snapshot
         run: node scripts/refresh.js
 
       # The snapshot lives on an orphan `data` branch; `main` is never touched.
+      #
+      # Beginner notes, since this is the least obvious block in the repo:
+      #   `set -euo pipefail` makes the shell stop at the first failing command
+      #     instead of running on and reporting success.
+      #   An *orphan* branch is a branch with no history at all, created with
+      #     `git checkout --orphan`. Each run therefore replaces the whole branch
+      #     with one commit, so the `data` branch never accumulates 96 commits a
+      #     day and never needs merging.
+      #   `--force` (below) is what allows that replacement to overwrite the
+      #     previous run's branch, which is not a fast-forward.
+      #   `mktemp -d` makes a throwaway directory so this never disturbs the
+      #     checked-out working tree.
       - name: Publish to the data branch
         env:
+          # The per-run token. Injected into the environment rather than written
+          # into a URL, so it stays out of the command line and the logs.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
@@ -39,12 +93,18 @@ jobs:
           mkdir -p "$publish/data"
           cp data/snapshot.json "$publish/data/snapshot.json"
           cd "$publish"
+          # A brand-new empty repository, then a branch with no parent commit.
           git init --quiet
           git checkout --quiet --orphan data
+          # A bot identity, because a commit needs an author. GitHub's own
+          # noreply address for the Actions bot is used so no personal email
+          # ends up in the history.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/snapshot.json
           git commit --quiet --message "Publish snapshot $(date --utc +%Y-%m-%dT%H:%M:%SZ)"
+          # `x-access-token:<token>@github.com` is GitHub's URL form for token
+          # auth. `data:data` is `<local branch>:<remote branch>`.
           git push --force \
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             data:data

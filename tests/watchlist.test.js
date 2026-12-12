@@ -1,9 +1,18 @@
+// watchlist.test.js — the tests for js/watchlist.js, the editing rules.
+//
+// WHAT IT DEFENDS: the two promises the editor makes — a rejected symbol says
+// why, and a duplicate says so instead of silently adding a second row. Several
+// tests also assert the input array was not mutated, which is what lets js/app.js
+// keep the old list until the save has succeeded.
+
 import test from "node:test";
 import assert from "node:assert/strict";
 
 import { addSymbol, removeSymbol, validateSymbol } from "../js/watchlist.js";
 
 // Every Yahoo form the spec names must pass, plus the 12-character boundary.
+// All five characters in the pattern are exercised by a real symbol, which is
+// what stops someone tightening the regex and breaking futures.
 test("valid symbols are accepted, including index, crypto, class and exchange forms", () => {
   for (const symbol of ["^GSPC", "BTC-USD", "BRK-B", "7203.T", "AAPL", "^FTSE", "EURUSD=X", "A".repeat(12)]) {
     const result = validateSymbol(symbol);
@@ -13,6 +22,8 @@ test("valid symbols are accepted, including index, crypto, class and exchange fo
   }
 });
 
+// People type " aapl "; that is the same symbol, and trimming is also what
+// keeps the `$` anchor honest against a trailing newline.
 test("input is trimmed and upper-cased before validation", () => {
   const result = validateSymbol("  brk-b ");
 
@@ -20,6 +31,8 @@ test("input is trimmed and upper-cased before validation", () => {
   assert.equal(result.symbol, "BRK-B");
 });
 
+// Rejection is a message, never a silent drop — a typo that vanished would be
+// indistinguishable from a bug.
 test("junk is rejected and the message names the rule instead of silently dropping", () => {
   const junk = ["", "   ", "AAPL!", "<script>", "TOO-LONG-SYMBOL", "a b", "AAPL;rm", "A".repeat(13)];
 
@@ -32,6 +45,7 @@ test("junk is rejected and the message names the rule instead of silently droppi
   }
 });
 
+// New symbols go to the end, because entry order is display order.
 test("adding a symbol appends it, keeping entry order", () => {
   const result = addSymbol(["^GSPC", "AAPL"], "brk-b");
 
@@ -40,6 +54,8 @@ test("adding a symbol appends it, keeping entry order", () => {
   assert.deepEqual(result.watchlist, ["^GSPC", "AAPL", "BRK-B"]);
 });
 
+// Duplicates are feedback, not failures: the list is unchanged and the message
+// says why.
 test("adding a duplicate is a no-op that names the symbol", () => {
   const before = ["^GSPC", "AAPL"];
   const result = addSymbol(before, "^gspc");
@@ -49,6 +65,7 @@ test("adding a duplicate is a no-op that names the symbol", () => {
   assert.match(result.message, /\^GSPC/);
 });
 
+// The list is unchanged on every rejection path.
 test("an invalid symbol adds nothing", () => {
   const before = ["^GSPC"];
   const result = addSymbol(before, "AAPL!");
@@ -57,6 +74,8 @@ test("an invalid symbol adds nothing", () => {
   assert.deepEqual(result.watchlist, before);
 });
 
+// Purity is load-bearing: app.js keeps the old list in state until the save
+// succeeds, so a shared array would corrupt that.
 test("adding never mutates the watchlist it was given", () => {
   const before = ["^GSPC"];
   addSymbol(before, "AAPL");
@@ -66,10 +85,13 @@ test("adding never mutates the watchlist it was given", () => {
   assert.deepEqual(before, ["^GSPC"]);
 });
 
+// Removal is narrow: neighbours keep their place.
 test("removing drops only that row and keeps the rest in order", () => {
   assert.deepEqual(removeSymbol(["^GSPC", "AAPL", "BTC-USD"], "AAPL"), ["^GSPC", "BTC-USD"]);
 });
 
+// Nothing remembers a removal, so the re-add must not be treated as a
+// duplicate from a stale copy.
 test("a removed symbol can be added again", () => {
   const after = addSymbol(removeSymbol(["^GSPC", "AAPL"], "AAPL"), "aapl");
 
@@ -77,6 +99,7 @@ test("a removed symbol can be added again", () => {
   assert.deepEqual(after.watchlist, ["^GSPC", "AAPL"]);
 });
 
+// Removal is idempotent, so a double click cannot delete a second row.
 test("removing a symbol that is not watched leaves the list unchanged", () => {
   assert.deepEqual(removeSymbol(["^GSPC"], "TSLA"), ["^GSPC"]);
 });

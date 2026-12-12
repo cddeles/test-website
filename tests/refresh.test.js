@@ -1,3 +1,12 @@
+// refresh.test.js — the tests for the refresh job in scripts/refresh.js.
+//
+// WHAT IT DEFENDS: the degrade-don't-fail rule. Every test injects `fetchText`
+// (which replaces curl) and `retryDelayMs: 0` (which removes the backoff waits),
+// so a throttled provider, a 403 host or a dead fallback is a fast offline test.
+// The assertions are on the snapshot the job would publish — which is also why
+// `refresh()` writes no files: the filesystem half is `main()`, and it is the one
+// part not covered here.
+
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -61,6 +70,7 @@ function fakeFetch({ feedFailures = [], quoteStatus = 200, cnbcStatus = 200 } = 
 const fixedNow = () => new Date("2026-12-11T19:20:00Z");
 const fast = { retryDelayMs: 0, now: fixedNow };
 
+// The core degrade rule: one dead Outlet must not cost the other seven.
 test("a run publishes everything it fetched when one Feed fails", async () => {
   const result = await refresh({ ...fast, fetchText: fakeFetch({ feedFailures: ["bbci.co.uk/news/world"] }) });
 
@@ -70,6 +80,8 @@ test("a run publishes everything it fetched when one Feed fails", async () => {
   assert.equal(result.snapshot.headlines.length, 7);
 });
 
+// An all-image-less feed is a real change in that Outlet, and the run should
+// say so rather than publish a feed-shaped nothing.
 test("a Feed whose items all lack images counts as failed, not published blank", async () => {
   const noImages = rss([{}, {}]);
   const fetchText = async (url) => {
@@ -84,6 +96,8 @@ test("a Feed whose items all lack images counts as failed, not published blank",
   assert.ok(result.snapshot.headlines.every((h) => h.outlet !== "Sky News"));
 });
 
+// A refusal is not throttling: the other host is still tried, and the 403 is
+// reported loudly enough to notice in the run log.
 test("a 403 from the first Yahoo host fails over to the second, and is reported", async () => {
   const seen = [];
   const fetchText = async (url) => {
@@ -106,6 +120,8 @@ test("a 403 from the first Yahoo host fails over to the second, and is reported"
   assert.equal(result.quoteFailures.length, 0);
 });
 
+// The fallback providers are the difference between a page with prices and a
+// page with dashes, so their wiring is tested end to end.
 test("quotes fall back to CNBC and CoinGecko when Yahoo refuses", async () => {
   const result = await refresh({ ...fast, fetchText: fakeFetch({ quoteStatus: 403 }) });
 
@@ -117,6 +133,8 @@ test("quotes fall back to CNBC and CoinGecko when Yahoo refuses", async () => {
   assert.equal(result.forbidden.length, 10);
 });
 
+// The one condition that stops publication: keeping the previous snapshot is
+// better than publishing an empty left panel.
 test("a run with no quotes at all refuses to publish", async () => {
   const result = await refresh({ ...fast, fetchText: fakeFetch({ quoteStatus: 503, cnbcStatus: 503 }) });
 
@@ -124,6 +142,8 @@ test("a run with no quotes at all refuses to publish", async () => {
   assert.match(result.reason, /no quotes/);
 });
 
+// The output contract itself: ordering, the per-feed cap, and the same
+// validator the browser applies.
 test("the snapshot is newest-first, capped per feed, and valid by the snapshot contract", async () => {
   const many = rss(Array.from({ length: 20 }, (_, index) => ({ image: "https://example.com/x.jpg" })));
   const fetchText = async (url) => {

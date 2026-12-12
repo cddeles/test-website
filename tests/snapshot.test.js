@@ -1,3 +1,10 @@
+// snapshot.test.js — the tests for js/snapshot.js, the loader.
+//
+// WHAT IT DEFENDS: the fallback chain. Each test injects a fake `fetch` that
+// fails or answers a canned body, so the remote-then-local ordering, the
+// validation gate and the empty state are exercised with no network and no
+// timing. That `loadSnapshot({ fetch })` parameter exists for these tests.
+
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -37,6 +44,8 @@ function fakeFetch(routes) {
   return async (url) => routes[url]();
 }
 
+// Order matters as much as validity: remote is tried first and its source
+// label is what the status line prints.
 test("a reachable remote snapshot is used as-is and reported as the remote source", async () => {
   const result = await loadSnapshot({
     fetch: fakeFetch({
@@ -51,6 +60,8 @@ test("a reachable remote snapshot is used as-is and reported as the remote sourc
   assert.equal(result.stale, false);
 });
 
+// A flaky connection must degrade to older data rather than an empty page,
+// and the status line has to admit which copy it used.
 test("a remote failure falls back to the checked-in snapshot and says so", async () => {
   const result = await loadSnapshot({
     fetch: fakeFetch({
@@ -64,6 +75,8 @@ test("a remote failure falls back to the checked-in snapshot and says so", async
   assert.equal(result.source, "local");
 });
 
+// Same promise, different failure: the CDN being unreachable (not just
+// erroring) must not change the outcome.
 test("an unreachable remote falls back to the checked-in snapshot", async () => {
   const result = await loadSnapshot({
     fetch: fakeFetch({
@@ -77,6 +90,8 @@ test("an unreachable remote falls back to the checked-in snapshot", async () => 
   assert.equal(result.source, "local");
 });
 
+// Validity, not just reachability — a 200 response with a truncated body is the
+// realistic CDN failure.
 test("a remote snapshot that is not valid JSON falls back rather than throwing", async () => {
   const result = await loadSnapshot({
     fetch: fakeFetch({
@@ -90,6 +105,7 @@ test("a remote snapshot that is not valid JSON falls back rather than throwing",
   assert.equal(result.source, "local");
 });
 
+// Parses as JSON but fails the contract: same fallback, no exception.
 test("a remote snapshot with the wrong shape falls back", async () => {
   const result = await loadSnapshot({
     fetch: fakeFetch({
@@ -103,6 +119,7 @@ test("a remote snapshot with the wrong shape falls back", async () => {
   assert.equal(result.source, "local");
 });
 
+// The empty state is data, not an error path — the caller handles one case.
 test("neither source available yields an explicit no-data result, not a throw", async () => {
   const result = await loadSnapshot({
     fetch: fakeFetch({
@@ -115,6 +132,7 @@ test("neither source available yields an explicit no-data result, not a throw", 
   assert.deepEqual(result, { snapshot: null, source: "none", stale: false });
 });
 
+// Two invalid sources must not produce a partially-trusted result.
 test("an invalid remote and an invalid local snapshot also yield no data", async () => {
   const result = await loadSnapshot({
     fetch: fakeFetch({
@@ -127,6 +145,7 @@ test("an invalid remote and an invalid local snapshot also yield no data", async
   assert.deepEqual(result, { snapshot: null, source: "none", stale: false });
 });
 
+// The loader, not just the view model, computes Stale — same boundary rule.
 test("exactly 45 minutes old is not stale", async () => {
   const { stale } = await loadSnapshot({
     fetch: fakeFetch({ [REMOTE_URL]: () => reply(JSON.stringify(SNAPSHOT)) }),
@@ -136,6 +155,7 @@ test("exactly 45 minutes old is not stale", async () => {
   assert.equal(stale, false);
 });
 
+// One minute past the line, and the loaded result says so.
 test("46 minutes old is stale", async () => {
   const { stale } = await loadSnapshot({
     fetch: fakeFetch({ [REMOTE_URL]: () => reply(JSON.stringify(SNAPSHOT)) }),
@@ -145,6 +165,8 @@ test("46 minutes old is stale", async () => {
   assert.equal(stale, true);
 });
 
+// A day-old offline copy must read as Stale, which is the whole point of the
+// flag: the page never claims to be current when it is not.
 test("the fallback snapshot's own age drives the stale flag", async () => {
   const { stale } = await loadSnapshot({
     fetch: fakeFetch({
@@ -157,6 +179,8 @@ test("the fallback snapshot's own age drives the stale flag", async () => {
   assert.equal(stale, true);
 });
 
+// The committed fallback is data the app ships with, so it is held to the same
+// contract as anything fetched.
 test("the checked-in fallback snapshot is a valid snapshot", async () => {
   const text = await readFile(new URL("../data/snapshot.json", import.meta.url), "utf8");
   const parsed = parseSnapshot(text);
@@ -164,6 +188,8 @@ test("the checked-in fallback snapshot is a valid snapshot", async () => {
   assert.equal(parsed.ok, true, parsed.errors?.join("; "));
 });
 
+// The published location is a constant in the module; this pins it so a
+// refactor cannot silently point the page at a dead URL.
 test("the remote URL is the data branch on raw.githubusercontent.com", () => {
   assert.match(REMOTE_URL, /^https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/data\/data\/snapshot\.json$/);
   assert.equal(LOCAL_URL, "data/snapshot.json");

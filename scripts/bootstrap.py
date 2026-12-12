@@ -115,11 +115,15 @@ def main() -> int:
     if readme.exists():
         lines = readme.read_text(encoding="utf-8").splitlines()
         # Only the first line, and only if it is a heading that names something
-        # else — a README already titled correctly is left byte-for-byte alone.
+        # else. A README already titled correctly keeps its heading untouched —
+        # though the clone-URL rewrite just below can still modify the file.
         if lines and lines[0].startswith("# ") and lines[0][2:].strip() != name:
             lines[0] = f"# {name}"
             readme.write_text("\n".join(lines) + "\n", encoding="utf-8")
             step(f"README title: set to {name}")
+        # Both rewrites are nested inside this heading check: a README whose first
+        # line is not an `# ` heading (a badge, a paragraph) gets neither the
+        # title nor the clone URL fixed, silently.
         if lines and lines[0].startswith("# "):
             # keep the clone URL in the README pointed at this repo
             text = readme.read_text(encoding="utf-8")

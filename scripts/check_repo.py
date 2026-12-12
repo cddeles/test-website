@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Repo sanity checks: valid HTML and no broken local links in the docs.
+"""Repo sanity checks: valid HTML, and backticked paths in the docs that resolve.
+
+What is NOT checked, so nobody assumes more cover than there is: markdown links
+(`[text](path)` in parentheses) are not parsed — `LINK_RE` only reads backticked
+spans. Workflows are checked textually, not parsed as YAML: `check_workflows`
+confirms the first non-comment line is `name:` and that each `python3 x.py` names
+a real file, which does not prove the YAML is well-formed.
 
 Stdlib only, so it runs identically locally and in CI:
 
@@ -193,7 +199,11 @@ def check_docs() -> list[str]:
 
 
 def check_workflows() -> list[str]:
-    """Workflows present must reference files that exist and parse as YAML-ish."""
+    """Workflows present must reference scripts that exist, and start with `name:`.
+
+    This is a textual check, not a YAML parse: it catches a deleted script and a
+    missing `name:`, and it does not catch bad indentation.
+    """
     problems: list[str] = []
     wf_dir = ROOT / ".github" / "workflows"
     if not wf_dir.is_dir():

@@ -64,8 +64,11 @@ jobs:
         with:
           node-version: "22"
 
-      # The fetch itself. A degraded run still exits 0 (ADR-0003); only "no
-      # quotes at all" exits non-zero, and that fails the job visibly.
+      # The fetch itself. A degraded run still succeeds (a failing feed or a
+      # throttled quote is logged and left out — ADR-0003). Three things do fail
+      # the job, so a red run is not automatically "the quote provider is down":
+      # no quotes at all, a built snapshot that fails its own validation, and any
+      # unexpected throw.
       - name: Refresh the snapshot
         run: node scripts/refresh.js
 
@@ -84,8 +87,10 @@ jobs:
       #     checked-out working tree.
       - name: Publish to the data branch
         env:
-          # The per-run token. Injected into the environment rather than written
-          # into a URL, so it stays out of the command line and the logs.
+          # The per-run token, read from the environment. It is expanded into the
+          # push URL at run time, so it never appears in this file — and a GitHub
+          # mask keeps it out of the logs it prints. It is still on that one
+          # git command's argument list, which is why nothing else here echoes it.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
@@ -103,8 +108,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/snapshot.json
           git commit --quiet --message "Publish snapshot $(date --utc +%Y-%m-%dT%H:%M:%SZ)"
-          # `x-access-token:<token>@github.com` is GitHub's URL form for token
-          # auth. `data:data` is `<local branch>:<remote branch>`.
+          # The push URL is GitHub's token form: `x-access-token` is the fixed
+          # username, then the token from the environment, then the repository,
+          # which the runner also supplies. `data:data` is
+          # `<local branch>:<remote branch>`.
           git push --force \
             "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             data:data

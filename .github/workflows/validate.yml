@@ -61,6 +61,9 @@ jobs:
           gh --version || echo "gh not installed on runner (bootstrap is local-only)"
         env:
           # `github.token` is the same per-run token as `secrets.GITHUB_TOKEN`,
-          # exposed under the shorter name. It is read-only here because this
-          # workflow declares no `permissions:` block.
+          # exposed under the shorter name. Its scopes come from the repository's
+          # default under Settings → Actions, NOT from this file: omitting a
+          # `permissions:` block inherits that default rather than forcing
+          # read-only. Nothing in this job actually needs the token; it is set so
+          # the steps could use `gh` if they grew to.
           GH_TOKEN: ${{ github.token }}

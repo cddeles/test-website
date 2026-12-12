@@ -44,9 +44,15 @@ const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 // The Feed table: one row per RSS document, naming the Outlet and the Topic it
-// belongs to, because a feed itself declares neither. Adding an Outlet is one
-// line here — but check it answers 200 from a GitHub runner first (see
-// ADR-0003: the Guardian's feeds 403 from both a runner and a home connection).
+// belongs to, because a feed itself declares neither.
+//
+// Adding an Outlet is one line here — but check it answers 200 from a GitHub
+// runner first. The three Guardian rows below are the cautionary case: they
+// answer 403 today, from a runner and from a home connection alike, so they
+// contribute no headlines and every run logs them as failed. They are left in the
+// table deliberately, so the failure stays visible in the run log instead of the
+// Outlet quietly disappearing. (ADR-0003 records the same 403 problem for CNBC's
+// feeds; the Guardian rows are the same failure in this table.)
 const FEEDS = [
   { outlet: "BBC", topic: "business", url: "https://feeds.bbci.co.uk/news/business/rss.xml" },
   { outlet: "Guardian", topic: "business", url: "https://www.theguardian.com/uk/business/rss" },
@@ -61,6 +67,14 @@ const FEEDS = [
 // Every symbol the Refresh fetches, in display order. This is the full universe:
 // the user's Watchlist chooses which of these are shown, and a symbol outside
 // this list shows as "not in this snapshot" until it is added here.
+//
+// Adding one is THREE coordinated edits, not one:
+//   1. this list,
+//   2. CNBC_URL above, whose `symbols=` parameter names the equities it quotes,
+//   3. CNBC_SYMBOLS / COINGECKO_IDS in scripts/parsers.js, which map this app's
+//      spelling onto the fallback provider's.
+// Miss any of them and the symbol still gets a Yahoo quote, so it looks fine —
+// until Yahoo throttles and the fallback silently answers "no usable quote".
 const QUOTES = ["^GSPC", "^IXIC", "^DJI", "AAPL", "BTC-USD"];
 
 // Yahoo runs two interchangeable front ends; a throttled request to one is often
@@ -313,13 +327,21 @@ export async function refresh({ fetchText = curlFetch, now = () => new Date(), r
   // page's left panel would be empty, and the previous snapshot is better than
   // an empty one. Feeds are allowed to all fail; quotes are not.
   if (quotes.quotes.length === 0) {
-    // `...feeds, ...quotes` spreads both halves' failures into one result, so
-    // the caller can log everything that went wrong.
+    // `...feeds, ...quotes` folds the two halves' fields into one result. Watch
+    // out: both halves use the key `failures`, so the later spread wins and
+    // `result.failures` here holds the QUOTE failures only — the feed failures
+    // are dropped, even though `result.headlines` survives. The success path
+    // below avoids the collision by renaming both (`feedFailures`,
+    // `quoteFailures`), so the two paths do not have the same shape.
     return { ok: false, reason: `no quotes fetched (${quotes.failures.join(", ")})`, ...feeds, ...quotes };
   }
 
-  // Restore the display order defined by QUOTES, because the fallback paths and
-  // the two Yahoo hosts can return symbols out of order.
+  // Restore the display order defined by QUOTES. This is defensive rather than
+  // load-bearing: `fetchQuotes` walks `QUOTES` in order and awaits each symbol
+  // before starting the next, so the array already arrives ordered, and the sort
+  // is a no-op today. It is kept so a future concurrent fetch cannot silently
+  // reorder the panel. Note it sorts `quotes.quotes` in place, unlike
+  // `newestFirst` below, which copies first.
   const order = new Map(QUOTES.map((symbol, index) => [symbol, index]));
   const snapshot = {
     // Second precision, no milliseconds: the same instant always serialises to
@@ -359,7 +381,10 @@ async function previousSnapshot(path) {
 // The command-line half: run the job, write the file, and set the exit code.
 async function main() {
   // Minimal argument parsing: find "--out" and take the next word. No library
-  // for one optional flag.
+  // for one optional flag. Two edges worth knowing: the path is resolved against
+  // the repo ROOT rather than the current directory, and `--out` with nothing
+  // after it hands `resolve` an undefined, which throws a TypeError caught only
+  // by the generic handler at the bottom of the file.
   const outIndex = process.argv.indexOf("--out");
   const outPath = resolve(ROOT, outIndex === -1 ? "data/snapshot.json" : process.argv[outIndex + 1]);
 

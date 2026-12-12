@@ -24,6 +24,11 @@ Topic or Density, or a browser that blocks storage altogether degrades to workin
 defaults instead of breaking the page. A blocked storage still round-trips for the
 session, in memory.
 
+## Reading the code
+
+New to the codebase? `docs/reading-the-code.md` gives a reading order through the
+browser half and then the machine half, with what to look for in each file.
+
 ## Run it locally
 
 ES modules and `fetch` do not work from `file://`, so serve the directory over HTTP:
@@ -58,6 +63,7 @@ publish when it has no quotes at all, leaving the previous snapshot in place.
 ├── AGENTS.md                  # agent entry point: tracker + domain doc conventions
 ├── GLOSSARY.md                # the domain language the code and tickets use
 ├── docs/
+│   ├── reading-the-code.md    # suggested reading order: browser half, then machine
 │   ├── adr/                   # architecture decisions (static, snapshot, sources)
 │   └── agents/                # issue tracker and domain-doc conventions
 ├── js/

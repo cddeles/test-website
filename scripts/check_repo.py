@@ -50,7 +50,13 @@ VOID_TAGS = {
 # (`DOC_FILES` is the set of documents to scan; `REQUIRED_FILES` is the set that
 # must exist at all. They are the same list today, and were kept separate because
 # a doc can be optional to scan but required to exist.)
-DOC_FILES = ["README.md", "AGENTS.md", "docs/agents/issue-tracker.md", "docs/agents/domain.md"]
+DOC_FILES = [
+    "README.md",
+    "AGENTS.md",
+    "docs/reading-the-code.md",
+    "docs/agents/issue-tracker.md",
+    "docs/agents/domain.md",
+]
 REQUIRED_FILES = ["README.md", "AGENTS.md", "docs/agents/issue-tracker.md", "docs/agents/domain.md"]
 # Paths that live outside this repo or are example invocations, not real files.
 # Anything starting with one of these is skipped rather than looked for on disk.
@@ -186,10 +192,11 @@ def check_docs() -> list[str]:
             # path; anything with a space or shell metacharacter is not a path.
             if any(c in target for c in " \t*<>|$") or target.endswith(">"):
                 continue
-            # Only file types we plausibly reference by path are checked, so a
-            # backticked `package.json` or `aggregator.preferences` key is left
-            # alone.
-            if Path(target).suffix not in {".md", ".html", ".yml", ".py", ".txt"}:
+            # Only file types we plausibly reference by path are checked. `.js`,
+            # `.css` and `.json` are here because the docs point at real source
+            # files, and a renamed module should fail this check rather than
+            # leaving a dead pointer in the reading guide.
+            if Path(target).suffix not in {".md", ".html", ".yml", ".py", ".txt", ".js", ".css", ".json"}:
                 continue
             if target in OPTIONAL_FILES or target.rstrip("/") in OPTIONAL_FILES:
                 continue
@@ -229,10 +236,31 @@ def check_workflows() -> list[str]:
     return problems
 
 
+def check_reading_order() -> list[str]:
+    """Every js/ and scripts/ module must appear in the reading-order doc.
+
+    The doc is prose, so no check can tell whether a description is true. What it
+    can do is notice a module the doc has never heard of — which is what happens
+    after a rename or an addition, and what makes the guide rot silently.
+    """
+    doc = ROOT / "docs" / "reading-the-code.md"
+    if not doc.exists():
+        return []
+    text = doc.read_text(encoding="utf-8")
+    modules = sorted(
+        [*(ROOT / "js").glob("*.js"), *(ROOT / "scripts").glob("*.js")]
+    )
+    return [
+        f"docs/reading-the-code.md: does not mention `{path.relative_to(ROOT).as_posix()}`"
+        for path in modules
+        if f"`{path.relative_to(ROOT).as_posix()}`" not in text
+    ]
+
+
 def main() -> int:
     # `+` concatenates the four lists, so every check runs even when an earlier
     # one found problems: one run should report everything, not the first thing.
-    problems = check_files() + check_html() + check_docs() + check_workflows()
+    problems = check_files() + check_html() + check_docs() + check_workflows() + check_reading_order()
     if problems:
         print("FAILED:")
         for p in problems:
@@ -241,7 +269,7 @@ def main() -> int:
     html_count = len(iter_html_files())
     print(
         f"OK: {html_count} HTML file(s) parse, docs links resolve, "
-        f"workflows reference existing scripts."
+        f"workflows reference existing scripts, reading order covers every module."
     )
     return 0
 

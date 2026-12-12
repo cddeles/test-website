@@ -2,6 +2,14 @@
 // two panels render. Pure — no DOM, no fetch, and no clock reads beyond `now`.
 
 import { isStale } from "./freshness.js";
+import {
+  DENSITIES,
+  DEFAULT_DENSITY,
+  DEFAULT_TOPIC,
+  TOPICS,
+  isKnownDensity,
+  isKnownTopic,
+} from "./vocab.js";
 
 const money = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
@@ -18,23 +26,12 @@ const NAMES = new Map([
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-// The four Topics, in the order the selector shows them (GLOSSARY). The labels
-// live here rather than in the renderer so the renderer only prints strings.
-const TOPICS = [
-  { slug: "business", label: "Business" },
-  { slug: "world", label: "World" },
-  { slug: "technology", label: "Technology" },
-  { slug: "politics", label: "Politics" },
-];
-
-const DEFAULT_TOPIC = TOPICS[0].slug;
-const TOPIC_SLUGS = new Set(TOPICS.map((topic) => topic.slug));
-
-// A stored topic the selector doesn't know (or none at all) reads as the
-// default. This is a render-time fallback only: healing the stored value is
-// preference hardening (#10), not the selector's job.
+// The four Topics, in the order the selector shows them (GLOSSARY), and the
+// render-time fallback for a stored value the vocabulary doesn't know. The
+// preferences store heals on read (preferences.js); this guard keeps the
+// selector safe for any caller that passes an unhealed object.
 function activeTopic(preferences) {
-  return TOPIC_SLUGS.has(preferences.topic) ? preferences.topic : DEFAULT_TOPIC;
+  return isKnownTopic(preferences.topic) ? preferences.topic : DEFAULT_TOPIC;
 }
 
 // The selector's contents, whether or not a snapshot loaded: the control has no
@@ -47,19 +44,10 @@ export function topicOptions(preferences) {
   };
 }
 
-// The two Density modes (GLOSSARY), comfortable first so the default leads.
-const DENSITIES = [
-  { slug: "comfortable", label: "Comfortable" },
-  { slug: "compact", label: "Compact" },
-];
-
-const DEFAULT_DENSITY = DENSITIES[0].slug;
-const DENSITY_SLUGS = new Set(DENSITIES.map((density) => density.slug));
-
-// Same fallback rule as Topic: unknown reads as the default here, and the
-// stored value is left for #10 to heal.
+// Same fallback rule as Topic: the store heals on read, and this guard keeps
+// the control renderable for an unhealed object.
 function activeDensity(preferences) {
-  return DENSITY_SLUGS.has(preferences.density) ? preferences.density : DEFAULT_DENSITY;
+  return isKnownDensity(preferences.density) ? preferences.density : DEFAULT_DENSITY;
 }
 
 // Density has no data dependency either, so the control renders before a

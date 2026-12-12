@@ -9,6 +9,11 @@ Entry point for agents working in this repo. Read this before exploring.
 Issues and specs live as GitHub issues on this repo's `origin`, driven by the `gh`
 CLI. See `docs/agents/issue-tracker.md`.
 
+### Triage labels
+
+Five canonical state roles, label strings unchanged: `needs-triage`, `needs-info`,
+`ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
 ### Domain docs
 
 Single-context layout: read `GLOSSARY.md` and `docs/adr/` before exploring; proceed

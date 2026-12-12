@@ -50,7 +50,13 @@ VOID_TAGS = {
 # (`DOC_FILES` is the set of documents to scan; `REQUIRED_FILES` is the set that
 # must exist at all. They are the same list today, and were kept separate because
 # a doc can be optional to scan but required to exist.)
-DOC_FILES = ["README.md", "AGENTS.md", "docs/agents/issue-tracker.md", "docs/agents/domain.md"]
+DOC_FILES = [
+    "README.md",
+    "AGENTS.md",
+    "docs/reading-the-code.md",
+    "docs/agents/issue-tracker.md",
+    "docs/agents/domain.md",
+]
 REQUIRED_FILES = ["README.md", "AGENTS.md", "docs/agents/issue-tracker.md", "docs/agents/domain.md"]
 # Paths that live outside this repo or are example invocations, not real files.
 # Anything starting with one of these is skipped rather than looked for on disk.
@@ -186,10 +192,11 @@ def check_docs() -> list[str]:
             # path; anything with a space or shell metacharacter is not a path.
             if any(c in target for c in " \t*<>|$") or target.endswith(">"):
                 continue
-            # Only file types we plausibly reference by path are checked, so a
-            # backticked `package.json` or `aggregator.preferences` key is left
-            # alone.
-            if Path(target).suffix not in {".md", ".html", ".yml", ".py", ".txt"}:
+            # Only file types we plausibly reference by path are checked. `.js`,
+            # `.css` and `.json` are here because the docs point at real source
+            # files, and a renamed module should fail this check rather than
+            # leaving a dead pointer in the reading guide.
+            if Path(target).suffix not in {".md", ".html", ".yml", ".py", ".txt", ".js", ".css", ".json"}:
                 continue
             if target in OPTIONAL_FILES or target.rstrip("/") in OPTIONAL_FILES:
                 continue

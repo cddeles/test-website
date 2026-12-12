@@ -85,7 +85,13 @@
         -->
         <p class="watchlist__feedback" id="watchlist-feedback" role="status" aria-live="polite"></p>
 
-        <!-- Filled by js/render.js: one <li class="quote"> per watchlist entry. -->
+        <!-- Filled by js/render.js: one <li class="quote"> per watchlist entry.
+
+             `aria-live="polite"` makes this a live region, so a screen reader
+             announces the whole list again whenever it is replaced — which is why
+             an edit redraws the list exactly once and nothing redraws it on the
+             one-minute timer. If you ever add a periodic re-render here, every
+             row gets re-announced every minute. -->
         <ul class="quotes" id="quotes" aria-live="polite"></ul>
 
         <!--

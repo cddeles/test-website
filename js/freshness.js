@@ -29,6 +29,10 @@ export const STALE_AFTER_MINUTES = 45;
  *   so a garbage timestamp reads as *fresh*. The snapshot loader rejects an
  *   unparsable `fetchedAt` before it ever gets here, which is what makes that
  *   safe.
+ * - A timestamp in the FUTURE gives a negative age, which is also not greater
+ *   than the threshold — so clock skew reads as fresh rather than stale. That
+ *   is deliberate: the alternative would flag good data as stale whenever a
+ *   publisher's clock ran a few seconds ahead.
  * - `now.getTime() - then.getTime()` is arithmetic on milliseconds. Subtracting
  *   two Dates directly also works (JS coerces them), but it is easy to misread,
  *   so the millisecond count is spelled out.

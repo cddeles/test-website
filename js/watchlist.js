@@ -8,7 +8,10 @@
 // elsewhere, so every rule here can be tested with plain strings and arrays.
 //
 // The pattern is the spec's: upper case, 1–12 characters from A-Z 0-9 . - ^ =
-// which admits every Yahoo form in use (^GSPC, BTC-USD, BRK-B, 7203.T).
+// which admits every Yahoo form in use — ^GSPC (index, caret), BTC-USD (crypto,
+// whole-symbol dash), BRK-B (share class, dash), 7203.T (foreign listing, dot)
+// and ES=F (futures, equals). Every one of those five characters earns its place
+// in the class; deleting any of them rejects a real symbol.
 // Rejection is a message, never a silent drop.
 
 export const MAX_SYMBOL_LENGTH = 12;
@@ -40,6 +43,11 @@ const MAX_ECHO_LENGTH = 20;
  * The `typeof` guard matters because this is called on user input: a number
  * would crash `trim()`. Returning "" instead means "empty", which
  * {@link validateSymbol} reports as its own, friendlier error.
+ *
+ * The `trim()` is also load-bearing for the pattern below: in a regex without
+ * the `m` flag, `$` anchors at the end of the string *or just before a final
+ * newline*, so "AAPL\n" would otherwise pass the test. Trimming here removes
+ * that possibility, so do not drop it while refactoring.
  */
 export function normalizeSymbol(input) {
   return typeof input === "string" ? input.trim().toUpperCase() : "";

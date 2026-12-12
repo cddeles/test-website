@@ -83,10 +83,18 @@ function defaultStorage() {
 }
 
 /**
- * Repair a stored watchlist into one that can be rendered.
+ * Repair a stored watchlist into a list of strings.
  *
  * @param {unknown} value - whatever was stored, or undefined on a first visit
- * @returns {string[]} a list of symbols safe to display
+ * @returns {string[]} the surviving entries, in their original order
+ *
+ * What this does NOT do: validate the symbols. Entries are kept verbatim, so a
+ * stored "aapl" (lower case) or "garbage" survives healing. That is deliberate —
+ * the editor in js/watchlist.js is the only writer, and it validates before
+ * writing. The consequence is visible rather than silent: buildViewModel finds
+ * no Quote for an unknown symbol and renders the row as "not in this snapshot",
+ * and savePreferences re-persists it, so a bad entry is permanent until the
+ * user removes it.
  *
  * A partly readable watchlist keeps its string entries. An explicitly emptied
  * list stays empty — the user meant it — but a list whose entries are all junk

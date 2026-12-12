@@ -39,6 +39,12 @@ const STALE_CHECK_MS = 60 * 1000;
 // The elements this file drives, looked up once. `#` means "id" — ids are unique
 // in a document, which is what makes one lookup per element enough; the render
 // functions are handed these nodes rather than searching for them again.
+//
+// These nine ids are a contract with index.html: every one must exist there with
+// the same spelling. `querySelector` returns null for a missing id and the first
+// render throws, at module evaluation — before any listener is attached — so the
+// whole page comes up blank with a TypeError in the console. If a rename in
+// index.html breaks the page, check this block first.
 const quotesList = document.querySelector("#quotes");
 const quotesEmpty = document.querySelector("#quotes-empty");
 const newsList = document.querySelector("#news");
@@ -130,9 +136,11 @@ function applyWatchlist(watchlist, describeFeedback) {
   if (snapshot) renderQuotesPanel();
 
   const { message, state } = describeFeedback();
-  // A clicked remove button leaves with its row; focus goes somewhere sensible.
-  // Without this, keyboard focus would be lost to the document body — a classic
-  // way to strand a keyboard-only user after a list redraw.
+  // Focus returns to the symbol field on EVERY edit, not just removals. That is
+  // what makes removing a row keyboard-safe: the clicked remove button is
+  // destroyed by the redraw, and focus would otherwise fall back to the document
+  // body — a classic way to strand a keyboard-only user. On an add the field is
+  // already focused, so the call is a no-op there.
   symbolInput.focus();
   showFeedback(`${message}${saveNote(persisted)}`, state);
 }

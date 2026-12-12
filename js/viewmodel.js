@@ -4,10 +4,13 @@
 // WHO CALLS THIS: js/app.js (on start, and on every edit or timer tick) and the
 // unit tests in tests/viewmodel.test.js.
 //
-// WHAT IT TALKS TO: nothing but its arguments. Pure — no DOM, no fetch, and no
-// clock reads beyond `now`. That is deliberate: this is the one place the page's
-// decisions are testable, because given the same snapshot and preferences it
-// always returns the same object.
+// WHAT IT TALKS TO: nothing but its arguments. Pure — no DOM, no fetch. `now` is
+// a parameter rather than a clock read, and although it defaults to `new Date()`
+// so a caller can omit it, that default is the one impure line in the module:
+// pass `now` in a test (and in the app, which does) or the output varies with
+// wall-clock time. This is the one place the page's decisions are testable,
+// because given the same snapshot and preferences it always returns the same
+// object.
 //
 // BEGINNER NOTE — "view model": a plain object holding the text and flags the
 // screen needs, already decided. The renderer's job is then only to put this
@@ -51,6 +54,12 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 // render-time fallback for a stored value the vocabulary doesn't know. The
 // preferences store heals on read (preferences.js); this guard keeps the
 // selector safe for any caller that passes an unhealed object.
+//
+// Slugs are not just button labels: viewmodel.js filters headlines with
+// `headline.topic === topic`, and the Refresh job writes that field from these
+// same four strings (scripts/refresh.js FEEDS → scripts/parsers.js). Renaming a
+// slug therefore empties its panel silently until the snapshot is regenerated,
+// and adding one here does nothing until a Feed is configured for it.
 function activeTopic(preferences) {
   return isKnownTopic(preferences.topic) ? preferences.topic : DEFAULT_TOPIC;
 }
@@ -190,6 +199,10 @@ function quoteDelta(quote) {
   // Guard the division: a previous close of 0 would make the percentage
   // Infinity, and a provider that reports 0 is a bad quote rather than a real one.
   const percent = quote.previousClose === 0 ? 0 : (delta / quote.previousClose) * 100;
+  // Direction is derived from the ROUNDED delta, not the raw numbers. A move of
+  // +0.004 therefore reads "flat", because it rounds to 0.00 — deliberate: the
+  // colour has to agree with the number printed beside it, and "up" next to
+  // "+0.00" would look like a bug.
   const direction = delta > 0 ? "up" : delta < 0 ? "down" : "flat";
 
   return {

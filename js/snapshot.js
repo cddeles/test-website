@@ -41,9 +41,14 @@ export const LOCAL_URL = "data/snapshot.json";
  * BEGINNER NOTE — why this throws instead of returning null: the caller is a
  * loop over fallback sources. A plain `throw` lets "this source failed" and
  * "try the next one" be the same control flow, with no sentinel values to
- * check. `response.ok` is false for 404 and 500 alike, so one check covers
- * every HTTP failure. Fetching the body (`.text()`) and parsing are separate
- * awaits because both are asynchronous.
+ * check.
+ *
+ * BEGINNER NOTE — two `await`s happen here, and they are the two genuinely
+ * asynchronous steps: the request itself (`fetchImpl(url)`) and reading the body
+ * (`response.text()`). Parsing is a plain synchronous call — `parseSnapshot`
+ * returns `{ok, ...}` and does not throw — which is why it is not awaited.
+ * `response.ok` is false for 404 and 500 alike, so one check covers every HTTP
+ * failure.
  */
 async function readSnapshot(fetchImpl, url) {
   // `cache: "no-store"` asks the browser not to reuse a cached copy: a stale
@@ -57,7 +62,7 @@ async function readSnapshot(fetchImpl, url) {
 }
 
 /**
- * Load the newest snapshot that parses, trying the published copy first and the
+ * Load the first snapshot that parses, trying the published copy first and the
  * checked-in copy second.
  *
  * @param {object} [options]
@@ -68,10 +73,15 @@ async function readSnapshot(fetchImpl, url) {
  * @returns {Promise<{snapshot: object|null, source: "remote"|"local"|"none",
  *   stale: boolean}>} `snapshot` is null only when every source failed
  *
- * Resolves { snapshot, source, stale } where source is "remote", "local" or
- * "none". It never throws and never rejects: a failed source is a fallback, so
- * there is no error path for the caller to handle — the empty state is data,
- * not an exception.
+ * Order decides, not freshness: the first source that parses wins, even if the
+ * other copy carries a newer `fetchedAt`. A stale remote snapshot therefore
+ * beats a fresher local one, and the Stale flag reports that rather than the
+ * loader going looking for a better copy. That is deliberate — the published
+ * copy is the real one, and the checked-in file is only an offline fallback.
+ *
+ * It never throws and never rejects: a failed source is a fallback, so there is
+ * no error path for the caller to handle — the empty state is data, not an
+ * exception.
  */
 export async function loadSnapshot({
   fetch: fetchImpl = globalThis.fetch,

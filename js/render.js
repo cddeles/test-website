@@ -10,8 +10,15 @@
 // string and then filling the text slots is far less code than creating seven
 // elements by hand. The strings are constants with no data in them, so nothing
 // user-supplied is ever parsed as HTML; every feed or user value is put in with
-// `textContent`, which treats it as text rather than markup. That split is what
-// keeps this safe.
+// `textContent`, which treats it as text rather than markup. That is what keeps
+// the *text* of a headline safe.
+//
+// Two assignments below are not text and are the only real trust boundary in
+// this file: `link.href` and `image.src`. A URL is not escaped by anything, and
+// parseSnapshot (scripts/parsers.js) only checks that they are non-empty
+// strings — so a `javascript:` link would pass. That is acceptable because the
+// only writer is the Refresh job fetching named public feeds; if feeds ever stop
+// being trusted, a scheme allow-list belongs at those two lines, not here.
 
 // The markup of one quote row. `innerHTML` is only ever given these constants.
 const QUOTE_ROW = `
@@ -166,6 +173,8 @@ export function renderNews(headlines, list) {
       row.innerHTML = NEWS_ROW;
 
       const link = row.querySelector(".news__link");
+      // URL sink #1. Assigned as-is: see the trust-boundary note in the file
+      // header — this is safe only because the refresh job fetches named feeds.
       link.href = headline.link;
       // Open in a new tab so the dashboard never becomes the place you read
       // news. `noopener` stops the opened page from reaching back through
@@ -187,6 +196,7 @@ export function renderNews(headlines, list) {
       } else if (headline.hasImage) {
         const image = document.createElement("img");
         image.className = "news__image";
+        // URL sink #2, same trust boundary as the link above.
         image.src = headline.imageUrl;
         // alt is empty on purpose: the headline beside it already names the
         // story, and a described thumbnail would make the row read twice.

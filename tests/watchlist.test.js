@@ -4,6 +4,10 @@
 // why, and a duplicate says so instead of silently adding a second row. Several
 // tests also assert the input array was not mutated, which is what lets js/app.js
 // keep the old list until the save has succeeded.
+//
+// HOW TO READ ONE: the test name is the rule; the body calls one function with a
+// literal input and asserts on the plain object that comes back. Nothing here
+// touches the DOM or localStorage, which is why the module can be read on its own.
 
 import test from "node:test";
 import assert from "node:assert/strict";

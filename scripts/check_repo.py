@@ -236,10 +236,31 @@ def check_workflows() -> list[str]:
     return problems
 
 
+def check_reading_order() -> list[str]:
+    """Every js/ and scripts/ module must appear in the reading-order doc.
+
+    The doc is prose, so no check can tell whether a description is true. What it
+    can do is notice a module the doc has never heard of — which is what happens
+    after a rename or an addition, and what makes the guide rot silently.
+    """
+    doc = ROOT / "docs" / "reading-the-code.md"
+    if not doc.exists():
+        return []
+    text = doc.read_text(encoding="utf-8")
+    modules = sorted(
+        [*(ROOT / "js").glob("*.js"), *(ROOT / "scripts").glob("*.js")]
+    )
+    return [
+        f"docs/reading-the-code.md: does not mention `{path.relative_to(ROOT).as_posix()}`"
+        for path in modules
+        if f"`{path.relative_to(ROOT).as_posix()}`" not in text
+    ]
+
+
 def main() -> int:
     # `+` concatenates the four lists, so every check runs even when an earlier
     # one found problems: one run should report everything, not the first thing.
-    problems = check_files() + check_html() + check_docs() + check_workflows()
+    problems = check_files() + check_html() + check_docs() + check_workflows() + check_reading_order()
     if problems:
         print("FAILED:")
         for p in problems:
@@ -248,7 +269,7 @@ def main() -> int:
     html_count = len(iter_html_files())
     print(
         f"OK: {html_count} HTML file(s) parse, docs links resolve, "
-        f"workflows reference existing scripts."
+        f"workflows reference existing scripts, reading order covers every module."
     )
     return 0
 

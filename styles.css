@@ -1,3 +1,21 @@
+/*
+  styles.css — every rule the page uses, in one file, grouped by the thing it
+  styles and read top to bottom.
+
+  How to read it: `:root` defines the design tokens (colours, fonts) as CSS
+  variables, so a colour is written once and referenced everywhere as
+  var(--name). Then comes the page shell (.topbar, .panels), then each panel's
+  pieces in the order they appear on screen. The last two blocks are the
+  exceptions: the Compact overrides, and the narrow-viewport layout.
+
+  Nothing here is generated, minified or split — a class name in the HTML leads
+  to one rule, found by searching for it.
+*/
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Every colour and font family the page uses. Change a value
+   here and every rule that references it changes with it.
+   --------------------------------------------------------------------------- */
 :root {
   --bg: #0d1117;
   --panel: #11161d;
@@ -11,9 +29,15 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Reset. The browser gives every element margins and a content-box width by
+   default; these two rules remove both, so padding never widens a box. */
+
 * {
   box-sizing: border-box;
 }
+
+/* The page shell: one full-height scrolling column, inheriting the tokens
+   above. */
 
 body {
   margin: 0;
@@ -24,6 +48,9 @@ body {
   font-size: 15px;
   line-height: 1.45;
 }
+
+/* Top bar: title, Density control and the status line, on one row that wraps
+   when it runs out of width. */
 
 .topbar {
   display: flex;
@@ -55,6 +82,10 @@ body {
   color: #d29922;
 }
 
+/* The two-panel grid. The quote panel is a fixed 22rem column and the news
+   panel takes the rest; `gap: 1px` with a line-coloured background paints the
+   divider without a border that would need to be owned by one side. */
+
 .panels {
   display: grid;
   grid-template-columns: minmax(280px, 22rem) minmax(0, 1fr);
@@ -62,6 +93,9 @@ body {
   background: var(--line);
   min-height: calc(100vh - 3rem);
 }
+
+/* Each panel's frame. `min-width: 0` is what lets the news column shrink
+   instead of pushing the grid wider than the viewport. */
 
 .panel {
   background: var(--bg);
@@ -77,6 +111,9 @@ body {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* The watchlist editor: label, input and Add button on one grid row, with the
+   feedback line underneath. */
 
 .watchlist {
   display: grid;
@@ -146,11 +183,17 @@ body {
 }
 
 .quotes,
+/* The news list itself. Reset to no bullets or padding; the rows below do the
+   spacing. */
+
 .news {
   list-style: none;
   margin: 0;
   padding: 0;
 }
+
+/* A quote row: symbol, price, delta, remove button — four columns that stay
+   aligned down the list. */
 
 .quote {
   display: grid;
@@ -227,6 +270,9 @@ body {
 /* Topic pills sit above the list; the active one is unmistakable rather than
    just tinted, since colour alone would carry the whole state. Density reuses
    the same shape from the topbar. */
+/* The two chooser controls. Both are groups of pills: same shape, different
+   size and meaning. */
+
 .topic-chooser {
   display: flex;
   flex-wrap: wrap;
@@ -286,6 +332,9 @@ body {
   color: var(--bg);
   font-weight: 600;
 }
+
+/* A news row: a thumbnail column and a text column. The link fills the row so
+   the whole thing is clickable. */
 
 .news__item {
   border-bottom: 1px solid var(--line);
@@ -356,6 +405,8 @@ body {
   font-size: 0.72rem;
 }
 
+/* Empty states and the error colour. */
+
 .empty {
   color: var(--muted);
   font-size: 0.85rem;
@@ -367,6 +418,11 @@ body {
 
 /* Compact: the same rows at a tighter rhythm. Media is already dropped by the
    view model, so the news link collapses to one column here. */
+/* ---------------------------------------------------------------------------
+   Compact mode. Set via body[data-density], which js/render.js writes, so these
+   rules never apply unless the user chose Compact.
+   --------------------------------------------------------------------------- */
+
 body[data-density="compact"] .quote {
   padding: 0.22rem 0;
 }
@@ -375,6 +431,10 @@ body[data-density="compact"] .news__link {
   grid-template-columns: minmax(0, 1fr);
   padding: 0.28rem 0;
 }
+
+/* ---------------------------------------------------------------------------
+   Narrow viewport: the two panels stack instead of sitting side by side.
+   --------------------------------------------------------------------------- */
 
 @media (max-width: 720px) {
   .panels {

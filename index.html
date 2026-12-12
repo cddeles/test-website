@@ -1,7 +1,22 @@
 <!DOCTYPE html>
+<!--
+  index.html — the whole page. There is no templating step and no build: the
+  browser parses this file, then loads js/app.js as a module and lets it fill in
+  the empty containers below.
+
+  Reading it: the <header> is the title, the Density control and the status line.
+  Each <section> in <main> is one panel, and each panel has a heading, its own
+  controls, and an empty <ul> that JS fills with <li> rows.
+
+  Two attributes are worth knowing: `role="status"` with `aria-live="polite"`
+  tells a screen reader to announce this element's text when it changes, without
+  interrupting what it is already saying. That is why the status line and the
+  watchlist feedback are <p> tags that JS rewrites in place.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Without this, phones render the page at a fake 980px width and zoom out. -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Market &amp; News</title>
     <link rel="stylesheet" href="styles.css" />
@@ -9,6 +24,13 @@
   <body>
     <header class="topbar">
       <h1>Market &amp; News</h1>
+
+      <!--
+        The Density control: a label, plus an empty div that js/render.js fills
+        with one button per mode. `role="group"` + `aria-labelledby` makes the
+        buttons announce themselves as "Density, Comfortable, pressed" rather
+        than as three unrelated buttons.
+      -->
       <div class="density-control">
         <span class="density-control__label" id="density-label">Density</span>
         <div
@@ -18,14 +40,28 @@
           aria-labelledby="density-label"
         ></div>
       </div>
+
+      <!--
+        The status line. Its initial text is the loading state; js/app.js
+        replaces it with the snapshot's fetch time, whether it came from the live
+        snapshot or the offline copy, and "Stale" when it is past 45 minutes.
+      -->
       <p class="topbar__meta" id="status" role="status" aria-live="polite">
         Loading snapshot…
       </p>
     </header>
 
     <main class="panels">
+      <!-- LEFT PANEL: Markets. -->
       <section class="panel" aria-labelledby="quotes-heading">
         <h2 class="panel__title" id="quotes-heading">Markets</h2>
+
+        <!--
+          The watchlist editor. `novalidate` turns off the browser's own
+          validation bubble: js/watchlist.js decides what a valid symbol is and
+          js/app.js writes the message into #watchlist-feedback instead, so the
+          rules live in one place and the wording is ours.
+        -->
         <form class="watchlist" id="watchlist-form" novalidate>
           <label class="watchlist__label" for="symbol-input">Add a symbol</label>
           <input
@@ -41,19 +77,44 @@
           />
           <button class="watchlist__add" type="submit">Add</button>
         </form>
+
+        <!--
+          `aria-describedby` above points here, so a screen reader reads the
+          rejection message when it reaches the field. `role="status"` announces
+          it the moment it is written.
+        -->
         <p class="watchlist__feedback" id="watchlist-feedback" role="status" aria-live="polite"></p>
+
+        <!-- Filled by js/render.js: one <li class="quote"> per watchlist entry. -->
         <ul class="quotes" id="quotes" aria-live="polite"></ul>
+
+        <!--
+          The empty state. `hidden` in the markup, shown by JS only when there is
+          actually nothing to say — so it never flashes during loading.
+        -->
         <p class="empty" id="quotes-empty" hidden></p>
       </section>
 
+      <!-- RIGHT PANEL: News. -->
       <section class="panel" aria-labelledby="news-heading">
         <h2 class="panel__title" id="news-heading">News</h2>
+
+        <!-- Filled by js/render.js: one button per Topic, the active one pressed. -->
         <nav class="topic-chooser" id="topic-chooser" aria-label="Topics"></nav>
+
+        <!-- Filled by js/render.js: one <li class="news__item"> per Headline. -->
         <ul class="news" id="news" aria-live="polite"></ul>
+
         <p class="empty" id="news-empty" hidden></p>
       </section>
     </main>
 
+    <!--
+      `type="module"` is load-bearing, twice over: it makes the file an ES module
+      (so `import` works), and it is implicitly deferred, so this script runs
+      after the whole document has been parsed. That is what lets js/app.js query
+      for elements at the top level instead of waiting for an event.
+    -->
     <script type="module" src="js/app.js"></script>
   </body>
 </html>

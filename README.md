@@ -12,7 +12,8 @@ step (ADR-0001): open the page and the browser does the rest.
   is persisted under one `aggregator.preferences` key in `localStorage`.
 - **News** — **Headline**s from BBC, Guardian and Sky News feeds, filtered by the
   four **Topic** pills (Business, World, Technology, Politics) and ordered newest
-  first. Each row links to the article and shows its **Outlet** and relative time.
+  first. Each row links to the **Headline**'s URL and shows its **Outlet** and
+  relative time.
 - **Density** — both panels switch between `comfortable` and `compact`; compact
   tightens the quote rows and drops the news images.
 - **Status** — the snapshot's fetch time, whether it came from the live snapshot

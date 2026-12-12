@@ -163,6 +163,31 @@ test("blocked browser storage still round-trips within the session", () => {
   }
 });
 
+test("storage that reads but refuses writes still round-trips in memory", () => {
+  // The Safari private-mode shape: getItem answers, setItem raises a quota
+  // error. The probe must reject it up front rather than strand every save.
+  const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  try {
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: {
+        getItem: () => null,
+        setItem() {
+          throw new Error("QuotaExceededError");
+        },
+        removeItem() {},
+      },
+    });
+
+    const changed = { ...PREFERENCES, watchlist: ["^DJI"], topic: "technology", density: "compact" };
+    assert.equal(savePreferences(changed), true);
+    assert.deepEqual(loadPreferences(), changed);
+  } finally {
+    if (original) Object.defineProperty(globalThis, "localStorage", original);
+    else delete globalThis.localStorage;
+  }
+});
+
 test("the store keeps one key, not one per preference", () => {
   const storage = fakeStorage();
   savePreferences(PREFERENCES, storage);

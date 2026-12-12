@@ -29,13 +29,19 @@ const memoryStorage = {
   removeItem: (key) => memoryStore.delete(key),
 };
 
+// A browser storage can be unlocked enough to read and still refuse writes
+// (quota, some private modes), so probe the write before trusting it. Any
+// refusal — even the property read itself throwing — falls back to memory.
 function defaultStorage() {
   try {
     const storage = globalThis.localStorage;
-    // Reading the property itself can throw when storage is blocked, so touch
-    // it here rather than at the first real call.
-    storage?.getItem(STORAGE_KEY);
-    return storage ?? memoryStorage;
+    if (!storage) return memoryStorage;
+
+    storage.getItem(STORAGE_KEY);
+    const probe = `${STORAGE_KEY}.probe`;
+    storage.setItem(probe, "1");
+    storage.removeItem(probe);
+    return storage;
   } catch {
     return memoryStorage;
   }
@@ -44,20 +50,21 @@ function defaultStorage() {
 // A partly readable watchlist keeps its string entries. An explicitly emptied
 // list stays empty — the user meant it — but a list whose entries are all junk
 // is a corrupt field and falls back whole.
-function asWatchlist(value) {
-  if (!Array.isArray(value)) return [...DEFAULT_PREFERENCES.watchlist];
+function healWatchlist(value) {
+  const fallback = [...DEFAULT_PREFERENCES.watchlist];
+  if (!Array.isArray(value)) return fallback;
 
   const symbols = value.filter((symbol) => typeof symbol === "string");
-  if (value.length > 0 && symbols.length === 0) return [...DEFAULT_PREFERENCES.watchlist];
+  if (value.length > 0 && symbols.length === 0) return fallback;
   return symbols;
 }
 
-function asPreferences(value) {
+function healPreferences(value) {
   const source = value && typeof value === "object" && !Array.isArray(value) ? value : {};
 
   // Per-field recovery: a bad watchlist does not discard a good topic.
   return {
-    watchlist: asWatchlist(source.watchlist),
+    watchlist: healWatchlist(source.watchlist),
     topic: isKnownTopic(source.topic) ? source.topic : DEFAULT_TOPIC,
     density: isKnownDensity(source.density) ? source.density : DEFAULT_DENSITY,
   };
@@ -70,14 +77,14 @@ export function loadPreferences(storage = defaultStorage()) {
   } catch {
     stored = null;
   }
-  return asPreferences(stored);
+  return healPreferences(stored);
 }
 
 // Returns whether the write landed. A refused write costs persistence, not the
 // working session, so callers use the boolean for a message rather than throwing.
 export function savePreferences(preferences, storage = defaultStorage()) {
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(asPreferences(preferences)));
+    storage.setItem(STORAGE_KEY, JSON.stringify(healPreferences(preferences)));
     return true;
   } catch {
     return false;

@@ -34,11 +34,8 @@ test("a BBC feed yields headlines with title, link, outlet, topic, image and an 
   assert.equal(first.publishedAt, "2026-12-11T10:07:51Z");
 });
 
-// Guardian offers each image at three widths (140, 460 and 700) and the parser
-// takes the widest. Caveat worth knowing: this test checks that the URL is
-// Guardian's and that its entities are decoded, and never looks at the width —
-// so a parser returning the 140px copy would still pass. The width rule is
-// untested.
+// Guardian offers each image at multiple widths and the parser must pick the
+// widest regardless of element order in the feed.
 test("a Guardian feed takes the widest media:content image per item", () => {
   const result = parseFeed(fixture("guardian-business.xml"), { outlet: "Guardian", topic: "business" });
 
@@ -49,11 +46,21 @@ test("a Guardian feed takes the widest media:content image per item", () => {
     assert.ok(!headline.imageUrl.includes("&amp;"), "entities in the image URL are decoded");
     assert.equal(headline.outlet, "Guardian");
   }
+
+  const orderedXml = `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>
+    <item><title>Widths</title><link>https://example.com/w</link><pubDate>Fri, 11 Dec 2026 10:00:00 GMT</pubDate>
+      <media:content url="https://i.guim.co.uk/140.jpg" width="140"/>
+      <media:content url="https://i.guim.co.uk/700.jpg" width="700"/>
+      <media:content url="https://i.guim.co.uk/460.jpg" width="460"/>
+    </item>
+  </channel></rss>`;
+  const ordered = parseFeed(orderedXml, { outlet: "Guardian", topic: "business" });
+  assert.equal(ordered.ok, true);
+  assert.equal(ordered.headlines[0].imageUrl, "https://i.guim.co.uk/700.jpg");
 });
 
 // Sky encodes apostrophes as &apos; and quotes as &quot;. Undecoded, the panel
-// prints `&apos;` where a quote mark belongs. This covers the named-entity table
-// only: nothing in the fixtures exercises the numeric `&#…;` branch.
+// prints `&apos;` where a quote mark belongs.
 test("a Sky feed decodes entities in titles and keeps its thumbnail", () => {
   const result = parseFeed(fixture("sky-world.xml"), { outlet: "Sky News", topic: "world" });
 
@@ -65,6 +72,24 @@ test("a Sky feed decodes entities in titles and keeps its thumbnail", () => {
   );
   assert.match(withEntity.imageUrl, /^https:\/\/e3\.365dm\.com\//);
   assert.equal(withEntity.topic, "world");
+});
+
+// Valid numeric entities decode, while out-of-range code points (> 0x10FFFF)
+// are left untouched rather than throwing a RangeError.
+test("numeric entities decode within Unicode range and out-of-range references do not throw", () => {
+  const xml = `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>
+    <item>
+      <title>It&#8217;s &#x2019;ok&#x2019; &#1114112; &#x110000;</title>
+      <link>https://example.com/n</link>
+      <pubDate>Fri, 11 Dec 2026 10:00:00 GMT</pubDate>
+      <media:thumbnail url="https://example.com/n.jpg"/>
+    </item>
+  </channel></rss>`;
+
+  const result = parseFeed(xml, { outlet: "Example", topic: "world" });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.headlines[0].title, "It\u2019s \u2019ok\u2019 &#1114112; &#x110000;");
 });
 
 // The parser is stricter than the snapshot schema here: every configured feed
@@ -155,9 +180,8 @@ test("an empty imageUrl is valid, but a non-string one is not", () => {
   assert.ok(result.errors.some((e) => e.includes("imageUrl")));
 });
 
-// A numeric-looking string is not a number, so the row fails on the `typeof`
-// half of the guard. The `Number.isFinite` half (NaN, Infinity) is untested,
-// because JSON turns both into null before they reach here.
+// Both non-number strings and non-finite numbers (NaN, Infinity) are rejected
+// by the finite-number guard.
 test("a quote without a numeric price is invalid", () => {
   const snapshot = JSON.parse(checkedIn());
   snapshot.quotes[2].price = "49148.59";
@@ -166,6 +190,14 @@ test("a quote without a numeric price is invalid", () => {
 
   assert.equal(result.ok, false);
   assert.ok(result.errors.some((e) => e.includes("price")));
+
+  for (const bad of [Number.NaN, Number.POSITIVE_INFINITY]) {
+    const obj = JSON.parse(checkedIn());
+    obj.quotes[2].price = bad;
+    const nonFinite = parseSnapshot(obj);
+    assert.equal(nonFinite.ok, false);
+    assert.ok(nonFinite.errors.some((e) => e.includes("price")));
+  }
 });
 
 // The array checks exist because the validators iterate; a guard here is what

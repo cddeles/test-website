@@ -4,6 +4,9 @@
 //
 //     node scripts/refresh.js [--out data/snapshot.json]
 //
+// `--out` is resolved relative to the repository root (not the current working
+// directory).
+//
 // WHO CALLS THIS: .github/workflows/refresh.yml, every 15 minutes. You can also
 // run it by hand — that is what the line above is for.
 //
@@ -310,7 +313,7 @@ function newestFirst(headlines) {
  * @param {Function} [options.now] - injectable clock
  * @param {number} [options.retryDelayMs] - 0 makes the tests skip the waits
  * @returns {Promise<object>} `{ok: true, snapshot, feedFailures, quoteFailures,
- *   forbidden}` or `{ok: false, reason, ...}`
+ *   forbidden}` or `{ok: false, reason, feedFailures, quoteFailures, forbidden}`
  *
  * The job minus the filesystem: this function writes nothing, which is what lets
  * a test assert on the snapshot it would have written.
@@ -327,13 +330,13 @@ export async function refresh({ fetchText = curlFetch, now = () => new Date(), r
   // page's left panel would be empty, and the previous snapshot is better than
   // an empty one. Feeds are allowed to all fail; quotes are not.
   if (quotes.quotes.length === 0) {
-    // `...feeds, ...quotes` folds the two halves' fields into one result. Watch
-    // out: both halves use the key `failures`, so the later spread wins and
-    // `result.failures` here holds the QUOTE failures only — the feed failures
-    // are dropped, even though `result.headlines` survives. The success path
-    // below avoids the collision by renaming both (`feedFailures`,
-    // `quoteFailures`), so the two paths do not have the same shape.
-    return { ok: false, reason: `no quotes fetched (${quotes.failures.join(", ")})`, ...feeds, ...quotes };
+    return {
+      ok: false,
+      reason: `no quotes fetched (${quotes.failures.join(", ")})`,
+      feedFailures: feeds.failures,
+      quoteFailures: quotes.failures,
+      forbidden: quotes.forbidden,
+    };
   }
 
   // Restore the display order defined by QUOTES. This is defensive rather than
@@ -355,7 +358,13 @@ export async function refresh({ fetchText = curlFetch, now = () => new Date(), r
   // here becomes "refused to publish", not "published a page that cannot load".
   const validated = parseSnapshot(snapshot);
   if (!validated.ok) {
-    return { ok: false, reason: `built snapshot is invalid: ${validated.errors.join("; ")}`, ...feeds, ...quotes };
+    return {
+      ok: false,
+      reason: `built snapshot is invalid: ${validated.errors.join("; ")}`,
+      feedFailures: feeds.failures,
+      quoteFailures: quotes.failures,
+      forbidden: quotes.forbidden,
+    };
   }
 
   return {
@@ -380,13 +389,19 @@ async function previousSnapshot(path) {
 
 // The command-line half: run the job, write the file, and set the exit code.
 async function main() {
-  // Minimal argument parsing: find "--out" and take the next word. No library
-  // for one optional flag. Two edges worth knowing: the path is resolved against
-  // the repo ROOT rather than the current directory, and `--out` with nothing
-  // after it hands `resolve` an undefined, which throws a TypeError caught only
-  // by the generic handler at the bottom of the file.
+  // Minimal argument parsing: find "--out" and take the next word. The path is
+  // resolved against the repo ROOT rather than the current working directory.
   const outIndex = process.argv.indexOf("--out");
-  const outPath = resolve(ROOT, outIndex === -1 ? "data/snapshot.json" : process.argv[outIndex + 1]);
+  let outArg = "data/snapshot.json";
+  if (outIndex !== -1) {
+    outArg = process.argv[outIndex + 1];
+    if (!outArg || outArg.startsWith("-")) {
+      console.error("Usage: node scripts/refresh.js [--out <path-relative-to-repo-root>]");
+      process.exitCode = 1;
+      return;
+    }
+  }
+  const outPath = resolve(ROOT, outArg);
 
   const result = await refresh();
 
@@ -394,6 +409,7 @@ async function main() {
     // Deliberately does NOT write: leaving the previous snapshot in place is
     // what keeps the page usable through a bad run.
     log(`refresh FAILED: ${result.reason}; keeping the previous snapshot`);
+    if (result.feedFailures.length > 0) log(`degraded: feeds unavailable: ${result.feedFailures.join(", ")}`);
     // A non-zero exit code is how a CI step fails. The job still exits cleanly,
     // it just reports failure.
     process.exitCode = 1;

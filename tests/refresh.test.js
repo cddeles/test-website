@@ -99,10 +99,15 @@ test("a Feed whose items all lack images counts as failed, not published blank",
 });
 
 // A refusal is not throttling: the other host is still tried. Each refusal is
-// recorded in `forbidden`, which is what the run prints — this test asserts the
-// record and the failover, not the printing.
+// recorded in `forbidden` and emitted via loud() (stderr + Actions annotation).
 test("a 403 from the first Yahoo host fails over to the second, and is reported", async () => {
   const seen = [];
+  const stderrLines = [];
+  const stdoutLines = [];
+  const origError = console.error;
+  const origLog = console.log;
+  const origActions = process.env.GITHUB_ACTIONS;
+
   const fetchText = async (url) => {
     if (url.includes("query1.finance.yahoo.com")) {
       seen.push("query1");
@@ -115,12 +120,26 @@ test("a 403 from the first Yahoo host fails over to the second, and is reported"
     return fakeFetch()(url);
   };
 
-  const result = await refresh({ ...fast, fetchText });
+  process.env.GITHUB_ACTIONS = "true";
+  console.error = (...args) => stderrLines.push(args.join(" "));
+  console.log = (...args) => stdoutLines.push(args.join(" "));
+
+  let result;
+  try {
+    result = await refresh({ ...fast, fetchText });
+  } finally {
+    console.error = origError;
+    console.log = origLog;
+    if (origActions === undefined) delete process.env.GITHUB_ACTIONS;
+    else process.env.GITHUB_ACTIONS = origActions;
+  }
 
   assert.equal(result.ok, true);
   assert.equal(seen.includes("query2"), true);
   assert.equal(result.forbidden.length, 5); // one refusal per symbol, query2 still answered
   assert.equal(result.quoteFailures.length, 0);
+  assert.ok(stderrLines.some((line) => line.includes("ERROR") && line.includes("403")));
+  assert.ok(stdoutLines.some((line) => line.startsWith("::error::") && line.includes("403")));
 });
 
 // The fallback providers are the difference between a page with prices and a
@@ -137,12 +156,24 @@ test("quotes fall back to CNBC and CoinGecko when Yahoo refuses", async () => {
 });
 
 // The one condition that stops publication: keeping the previous snapshot is
-// better than publishing an empty left panel.
+// better than publishing an empty left panel. Both feedFailures and
+// quoteFailures remain populated with no colliding `failures` key.
 test("a run with no quotes at all refuses to publish", async () => {
-  const result = await refresh({ ...fast, fetchText: fakeFetch({ quoteStatus: 503, cnbcStatus: 503 }) });
+  const result = await refresh({
+    ...fast,
+    fetchText: fakeFetch({
+      feedFailures: ["bbci.co.uk/news/world"],
+      quoteStatus: 503,
+      cnbcStatus: 503,
+    }),
+  });
 
   assert.equal(result.ok, false);
   assert.match(result.reason, /no quotes/);
+  assert.deepEqual(result.feedFailures, ["BBC world"]);
+  assert.deepEqual(result.quoteFailures, ["^GSPC", "^IXIC", "^DJI", "AAPL", "BTC-USD"]);
+  assert.equal("failures" in result, false);
+  assert.ok(Array.isArray(result.forbidden));
 });
 
 // The output contract itself: ordering, the per-feed cap, and the same

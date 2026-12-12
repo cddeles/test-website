@@ -10,13 +10,10 @@
 // of throwing for every *parse* failure, because a broken feed must not take the
 // whole Refresh down.
 //
-// The one exception, stated here because the header would otherwise be a lie:
-// `decodeEntities` calls `String.fromCodePoint`, which throws a RangeError on a
-// numeric entity above U+10FFFF (`&#1114112;`). A feed carrying one escapes this
-// module as an exception rather than as `{ok: false}`. The only caller,
-// scripts/refresh.js `fetchFeeds`, wraps the call in try/catch, so the run
-// degrades to "that feed failed" — but nothing else in the app may assume these
-// functions cannot throw.
+// That contract holds for numeric character references too: `decodeEntities`
+// guards the Unicode scalar ceiling (0x10FFFF) before calling
+// `String.fromCodePoint`, leaving out-of-range references untouched rather than
+// throwing a RangeError.
 //
 // BEGINNER NOTE — "pure parser": text in, plain object out, no side effects. The
 // `{ ok, ... }` result shape is used instead of throwing so a caller can decide
@@ -47,14 +44,14 @@ function decodeEntities(text) {
       // "#x2019" is hex, "#8217" is decimal. `parseInt` with a radix says which:
       // 16 for hex, 10 for decimal. `fromCodePoint` turns the number back into a
       // character — it handles values above 0xFFFF, which the older
-      // `fromCharCode` cannot. Its limit is 0x10FFFF, and `Number.isFinite` is
-      // NOT that check: `&#1114112;` is finite and still makes this throw a
-      // RangeError (see the file header). A guard would be
-      // `code >= 0 && code <= 0x10ffff`, and it is not there today.
+      // `fromCharCode` cannot. Its valid range is 0 through 0x10FFFF; anything
+      // outside that range is returned unchanged so malformed entities never
+      // throw a RangeError.
       const code = body[1] === "x" || body[1] === "X"
         ? Number.parseInt(body.slice(2), 16)
         : Number.parseInt(body.slice(1), 10);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : match;
+      if (!Number.isFinite(code) || code < 0 || code > 0x10ffff) return match;
+      return String.fromCodePoint(code);
     }
     return ENTITIES[body] ?? match;
   });

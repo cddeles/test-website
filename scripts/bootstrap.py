@@ -113,32 +113,31 @@ def main() -> int:
     name = owner_repo.split("/")[1]
     readme = ROOT / "README.md"
     if readme.exists():
-        lines = readme.read_text(encoding="utf-8").splitlines()
+        text = readme.read_text(encoding="utf-8")
+        lines = text.splitlines()
         # Only the first line, and only if it is a heading that names something
-        # else. A README already titled correctly keeps its heading untouched —
-        # though the clone-URL rewrite just below can still modify the file.
-        if lines and lines[0].startswith("# ") and lines[0][2:].strip() != name:
-            lines[0] = f"# {name}"
-            readme.write_text("\n".join(lines) + "\n", encoding="utf-8")
-            step(f"README title: set to {name}")
-        # Both rewrites are nested inside this heading check: a README whose first
-        # line is not an `# ` heading (a badge, a paragraph) gets neither the
-        # title nor the clone URL fixed, silently.
+        # else. A README already titled correctly keeps its heading untouched.
         if lines and lines[0].startswith("# "):
-            # keep the clone URL in the README pointed at this repo
-            text = readme.read_text(encoding="utf-8")
-            # `re.sub` replaces every match: `[\w.-]+` is the owner and repo
-            # segment, both of which are letters, digits, underscore, dot or dash.
-            fixed = re.sub(
-                r"https://github\.com/[\w.-]+/[\w.-]+\.git",
-                f"https://github.com/{owner_repo}.git",
-                text,
-            )
-            # Only write when something actually changed, so a re-run reports
-            # nothing rather than touching the file.
-            if fixed != text:
-                readme.write_text(fixed, encoding="utf-8")
-                step("README clone URL: set to this repo")
+            if lines[0][2:].strip() != name:
+                lines[0] = f"# {name}"
+                text = "\n".join(lines) + "\n"
+                readme.write_text(text, encoding="utf-8")
+                step(f"README title: set to {name}")
+        else:
+            step("README title: skipped (first line is not a `# ` heading)")
+
+        # Keep the clone URL in the README pointed at this repo regardless of
+        # whether the first line is a heading.
+        fixed = re.sub(
+            r"https://github\.com/[\w.-]+/[\w.-]+\.git",
+            f"https://github.com/{owner_repo}.git",
+            text,
+        )
+        if fixed != text:
+            readme.write_text(fixed, encoding="utf-8")
+            step("README clone URL: set to this repo")
+        else:
+            step("README clone URL: no update needed (already current or no clone URL found)")
 
     # The snapshot loader reads the `data` branch from raw.githubusercontent.com
     # (ADR-0002); a copy still names the template's repo until this runs.
@@ -196,7 +195,7 @@ def main() -> int:
 
     print(
         f"\nbootstrap: ready.\n"
-        f"  Repo {owner_repo} on `{branch}` is wired up: issues, labels, CI.\n"
+        f"  Repo {owner_repo} on `{branch}` is configured (labels, git identity, repo URLs).\n"
         f"  Start with /grilling, or /wayfinder for multi-session work."
     )
     return 0

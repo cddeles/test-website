@@ -1,0 +1,501 @@
+{
+ "fetchedAt": "2026-12-26T08:08:14Z",
+ "quotes": [
+  {
+   "symbol": "^GSPC",
+   "price": 7430.93,
+   "previousClose": 7378.44,
+   "currency": "USD"
+  },
+  {
+   "symbol": "^IXIC",
+   "price": 25187.15,
+   "previousClose": 25028.963,
+   "currency": "USD"
+  },
+  {
+   "symbol": "^DJI",
+   "price": 50539.15,
+   "previousClose": 50106.5,
+   "currency": "USD"
+  },
+  {
+   "symbol": "AAPL",
+   "price": 345.67,
+   "previousClose": 342.43,
+   "currency": "USD"
+  },
+  {
+   "symbol": "BTC-USD",
+   "price": 49168.14,
+   "previousClose": 49857.883,
+   "currency": "USD"
+  }
+ ],
+ "headlines": [
+  {
+   "title": "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3dc4/live/f3b90420-00c6-11f2-a7c2-7d9db0231cd7.jpg",
+   "publishedAt": "2026-12-26T07:32:20Z"
+  },
+  {
+   "title": "Al Jazeera network banned from operating in Pakistan",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6144/live/3b3918f0-00f2-11f2-90a9-3de1c2e05833.jpg",
+   "publishedAt": "2026-12-26T07:05:51Z"
+  },
+  {
+   "title": "At least 14 elderly killed in retirement home fire in southern Brazil",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e610/live/1228ab80-00e6-11f2-9620-f7e23a01e4fb.png",
+   "publishedAt": "2026-12-26T05:23:39Z"
+  },
+  {
+   "title": "Japan's defence minister admits communication failures in soldier's death",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a966/live/7ce3d540-00ea-11f2-9d8f-cb02ac490ddf.jpg",
+   "publishedAt": "2026-12-26T05:10:00Z"
+  },
+  {
+   "title": "Ecuador landslides triggered by heavy rain leave 17 dead",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/ecuador-landslides-triggered-by-heavy-rain-leave-17-dead-13627434",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-ecuador-landslides_7441463.jpg?20261226051912",
+   "publishedAt": "2026-12-26T04:55:00Z"
+  },
+  {
+   "title": "German voice actors who fear being dubbed out of existence by AI",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg",
+   "publishedAt": "2026-12-26T00:15:05Z"
+  },
+  {
+   "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e839/live/d5a194e0-0065-11f2-a06d-cf1182b337bc.png",
+   "publishedAt": "2026-12-25T21:15:05Z"
+  },
+  {
+   "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ca2c/live/a98329b0-0091-11f2-ab96-45b32b02d0a2.jpg",
+   "publishedAt": "2026-12-25T19:26:38Z"
+  },
+  {
+   "title": "Harry Potter fans and critics give their verdicts on new TV show",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cebf/live/81b30830-00f8-11f2-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2026-12-25T17:42:42Z"
+  },
+  {
+   "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/crp331wp7gnlo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d563/live/787cf3c0-005d-11f2-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2026-12-25T16:09:00Z"
+  },
+  {
+   "title": "China warns of global economic chaos over US chip law",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-25T14:01:20Z"
+  },
+  {
+   "title": "China warns of global economic chaos over US chip law",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-25T14:01:20Z"
+  },
+  {
+   "title": "China warns of global economic chaos over US chip law",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-25T14:01:20Z"
+  },
+  {
+   "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cqj33m7vg8exo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4f34/live/43824a60-ffe2-11f1-857b-116d6e26972c.png",
+   "publishedAt": "2026-12-25T00:22:28Z"
+  },
+  {
+   "title": "DR Congo floods kill at least 115 in Kinshasa",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/18ac/live/65202da0-0009-11f2-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2026-12-24T23:14:26Z"
+  },
+  {
+   "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c6f8/live/525d6c80-ffd4-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-24T20:54:43Z"
+  },
+  {
+   "title": "Demand for cash jumps in Canada after cyber-attack warning",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg",
+   "publishedAt": "2026-12-24T19:16:27Z"
+  },
+  {
+   "title": "Ukraine-Russia ceasefire largely holding despite accusations from both sides of frontline violations",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/putin-says-ceasefire-between-russia-and-ukraine-generally-being-observed-13627326",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-ukraine-kyiv_7441342.jpg?20261225142548",
+   "publishedAt": "2026-12-24T18:25:00Z"
+  },
+  {
+   "title": "Sale of Meta smart glasses banned in Netherlands",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-24T16:40:54Z"
+  },
+  {
+   "title": "Sale of Meta smart glasses banned in Netherlands",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-24T16:40:54Z"
+  },
+  {
+   "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d15d/live/365de2f0-ff82-11f1-8061-f1fe7bbd3e63.jpg",
+   "publishedAt": "2026-12-24T15:28:06Z"
+  },
+  {
+   "title": "Thousands gather to mark Christmas Eve in Bethlehem",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/thousands-gather-to-mark-christmas-eve-in-bethlehem-as-region-still-reels-from-violence-and-war-13627306",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-bethlehem-west-bank_7441062.jpg?20261224161235",
+   "publishedAt": "2026-12-24T15:13:00Z"
+  },
+  {
+   "title": "US and China agree to extend trade truce by six months",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
+   "publishedAt": "2026-12-24T14:25:11Z"
+  },
+  {
+   "title": "Giant airship company goes into administration",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/c5n442ll0mgmo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6d17/live/d0ee0ae0-ff94-11f1-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2026-12-24T13:34:28Z"
+  },
+  {
+   "title": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3022/live/8fa60800-ff9c-11f1-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2026-12-24T12:52:12Z"
+  },
+  {
+   "title": "Medal thieves are scum of the earth, MP Carns says",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/c63rrxpgqpnro?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/737e/live/427c0090-ff77-11f1-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2026-12-24T12:32:28Z"
+  },
+  {
+   "title": "Chris Mason: How a chart about disposable income helps explain politics now",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/crz66w6djndjo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3227/live/56e8a890-fee5-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-24T10:01:04Z"
+  },
+  {
+   "title": "Drone restrictions introduced at over 150 UK defence sites",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/c39wwrknqlg8o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/266f/live/cae860f0-ff1c-11f1-83c0-314a3fe5de18.jpg",
+   "publishedAt": "2026-12-24T09:11:03Z"
+  },
+  {
+   "title": "Messi ad agency VCCP to land Goldman as investor",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/messi-ad-agency-vccp-to-land-goldman-as-investor-13627206",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-lionel-messi_7440958.jpg?20261224110459",
+   "publishedAt": "2026-12-24T09:08:00Z"
+  },
+  {
+   "title": "Former defence secretary says he was summoned to appear in a Russian court on terrorism charges",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/sir-ben-wallace-says-he-was-summoned-to-appear-in-a-russian-court-today-on-terrorism-charges-13627177",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-ben-wallace-defence_7440878.jpg?20261224083255",
+   "publishedAt": "2026-12-24T07:18:00Z"
+  },
+  {
+   "title": "£50k reward offered in hunt for ex-minister's stolen medals",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cv5yy3y80l40o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/05e8/live/06c4d430-fee3-11f1-9964-5fae67907ab3.png",
+   "publishedAt": "2026-12-24T06:08:43Z"
+  },
+  {
+   "title": "South Korea's 'divorce of the century' closes as court confirms $700m settlement",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cmn44v8jndqvo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a38e/live/7bffbb50-ff80-11f1-83aa-1be806eb3ef7.png",
+   "publishedAt": "2026-12-24T03:20:17Z"
+  },
+  {
+   "title": "Farage taxes not being investigated by HMRC, Reform UK says",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cm1ddpgq4vn1o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6467/live/dd9a3520-ff30-11f1-98a3-c1a7b2fcc972.jpg",
+   "publishedAt": "2026-12-24T01:50:32Z"
+  },
+  {
+   "title": "Farage to receive state-funded armed security after increase in threats",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cmlyy60kv0vyo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6804/live/0076e660-c8a4-11f1-929c-0b57deb4f9df.jpg",
+   "publishedAt": "2026-12-23T16:53:24Z"
+  },
+  {
+   "title": "Burnham says government did not buckle in Stormont budget negotiations",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/c61wwn10n12eo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8afb/live/90b29b70-feeb-11f1-857b-116d6e26972c.png",
+   "publishedAt": "2026-12-23T16:34:01Z"
+  },
+  {
+   "title": "£125m fund to reopen empty shops and buildings",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cqy889lv3pd8o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7a3d/live/4cd068b0-fed2-11f1-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2026-12-23T15:51:18Z"
+  },
+  {
+   "title": "Church denies backing Reform UK by allowing filming",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cvrll8yn4pl6o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5769/live/36129ba0-fede-11f1-9964-5fae67907ab3.png",
+   "publishedAt": "2026-12-23T15:29:45Z"
+  },
+  {
+   "title": "Pet owners given more information on vet costs as reforms kick in",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f1a9/live/6905c760-feb8-11f1-8616-5ba28c9fafb4.jpg",
+   "publishedAt": "2026-12-23T15:14:00Z"
+  },
+  {
+   "title": "Mother of Henry Nowak's killer refused major deportation appeal",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/crd66qdx25e7o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f63d/live/8fe0dc80-5aa8-11f1-b277-cd187c78657d.jpg",
+   "publishedAt": "2026-12-23T13:38:37Z"
+  },
+  {
+   "title": "Anthropic's internal AI agents could cheat safety controls, report says",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/585e/live/b37ec420-fed3-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-23T12:36:17Z"
+  },
+  {
+   "title": "Anthropic's internal AI agents could cheat safety controls, report says",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/585e/live/b37ec420-fed3-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-23T12:36:17Z"
+  },
+  {
+   "title": "Why new US chip controls will be all but impossible to enforce",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d9c8/live/5b5268f0-feb1-11f1-9254-ef00a0bb8b1e.jpg",
+   "publishedAt": "2026-12-23T09:57:01Z"
+  },
+  {
+   "title": "Why new US chip controls will be all but impossible to enforce",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d9c8/live/5b5268f0-feb1-11f1-9254-ef00a0bb8b1e.jpg",
+   "publishedAt": "2026-12-23T09:57:01Z"
+  },
+  {
+   "title": "Government to quash approval of large solar farm",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cmgeey2y7458o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d662/live/e5a01600-9ed2-11f0-bb60-7394d1f81bcb.jpg",
+   "publishedAt": "2026-12-23T09:39:47Z"
+  },
+  {
+   "title": "UK calls for release of Jimmy Lai after pro-democracy activist 'taken to hospital in Hong Kong'",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/uk-calls-for-release-of-jimmy-lai-after-pro-democracy-activist-taken-to-hospital-in-hong-kong-13626962",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-china-hong-kong-jimmy-lai_7440272.jpg?20261223075658",
+   "publishedAt": "2026-12-23T07:07:00Z"
+  },
+  {
+   "title": "'Dunesday' lifts Hollywood box office past $10bn for first time since pandemic",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cxj004drvqj2o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/880d/live/565da710-fe6b-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-23T03:03:02Z"
+  },
+  {
+   "title": "Why TV prices are beating inflation",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0b75/live/2fda7430-f22a-11f1-a094-5fdc692f3e33.jpg",
+   "publishedAt": "2026-12-23T00:01:37Z"
+  },
+  {
+   "title": "PM 'wrong' to focus on Lords but not set out defence funding, says Badenoch",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cjr44xq451gwo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/644a/live/09823800-fe4a-11f1-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2026-12-22T20:27:10Z"
+  },
+  {
+   "title": "Major Xbox outage resolved after gamers were unable to log in and play games",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5017/live/78493790-fe02-11f1-8035-77e944f4cbcf.jpg",
+   "publishedAt": "2026-12-22T17:21:29Z"
+  },
+  {
+   "title": "Festive 1p supermarket veg sale causes farmer fury",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cmdxxrky7xpeo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/68d7/live/11cf1410-fe18-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-22T15:02:11Z"
+  },
+  {
+   "title": "FTC sues Roblox and its CEO for 'empty promises' over child safety claims",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ceb1/live/a9362ce0-fdf9-11f1-9c21-952c94c219bc.jpg",
+   "publishedAt": "2026-12-22T11:56:42Z"
+  },
+  {
+   "title": "Greenland's PM says he feared Maduro-style US military capture",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/greenlands-pm-says-he-feared-maduro-style-us-military-capture-13626662",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-jens-frederik-nielsen_7439681.jpg?20261222034338",
+   "publishedAt": "2026-12-22T03:14:00Z"
+  },
+  {
+   "title": "US passes bill to ban prediction market bets on death and war",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79de/live/99b92610-fdb2-11f1-be4f-9f71e6ccfbe5.jpg",
+   "publishedAt": "2026-12-22T02:55:57Z"
+  },
+  {
+   "title": "US Congress approves bill to tighten AI export controls amid Nvidia turmoil",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/us-congress-approves-bill-to-tighten-ai-export-controls-amid-nvidia-turmoil-13626660",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-nvidia-ceo-jensen-huang_7429364.jpg?20261210071610",
+   "publishedAt": "2026-12-22T01:29:00Z"
+  },
+  {
+   "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/700d/live/b11da6c0-fd1f-11f1-adc9-23e6e114da34.jpg",
+   "publishedAt": "2026-12-21T22:46:57Z"
+  },
+  {
+   "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c9f0/live/1f4ba820-fd7c-11f1-bba7-8df62552dfa9.jpg",
+   "publishedAt": "2026-12-21T20:46:23Z"
+  },
+  {
+   "title": "Netanyahu says decision to cancel Iran strike has 'dire ramifications' for Israel",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/netanyahu-says-decision-to-cancel-iran-strike-has-dire-ramifications-for-israel-13626564",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-netanyahu-israel_7439459.jpg?20261221170204",
+   "publishedAt": "2026-12-21T16:51:00Z"
+  },
+  {
+   "title": "Russian ​military aircraft suspected ‌of violating ​Finnish airspace",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/russian-military-aircraft-suspected-of-violating-finnish-airspace-13624507",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-finland-stubb_7441336.jpg?20261225132639",
+   "publishedAt": "2026-12-16T15:10:00Z"
+  }
+ ]
+}

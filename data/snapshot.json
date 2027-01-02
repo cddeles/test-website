@@ -1,0 +1,501 @@
+{
+ "fetchedAt": "2027-01-02T09:53:19Z",
+ "quotes": [
+  {
+   "symbol": "^GSPC",
+   "price": 7265.61,
+   "previousClose": 7331.44,
+   "currency": "USD"
+  },
+  {
+   "symbol": "^IXIC",
+   "price": 24493.168,
+   "previousClose": 24729.818,
+   "currency": "USD"
+  },
+  {
+   "symbol": "^DJI",
+   "price": 49520.78,
+   "previousClose": 49962.5,
+   "currency": "USD"
+  },
+  {
+   "symbol": "AAPL",
+   "price": 337.33,
+   "previousClose": 339.98,
+   "currency": "USD"
+  },
+  {
+   "symbol": "BTC-USD",
+   "price": 46973.27,
+   "previousClose": 47337.44,
+   "currency": "USD"
+  }
+ ],
+ "headlines": [
+  {
+   "title": "What we know about US and Israel's latest strikes on Iran",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4ca7/live/02d945b0-0684-11f2-a8b9-5b0bac4d155f.jpg",
+   "publishedAt": "2027-01-02T09:33:32Z"
+  },
+  {
+   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e1ce/live/b1c52810-0638-11f2-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2027-01-02T07:31:51Z"
+  },
+  {
+   "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/360a/live/de52d7c0-0678-11f2-ae2e-3b4238893bcf.jpg",
+   "publishedAt": "2027-01-02T06:53:12Z"
+  },
+  {
+   "title": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e3b6/live/8a893770-0677-11f2-bb9b-e7b0e20627d1.jpg",
+   "publishedAt": "2027-01-02T06:01:22Z"
+  },
+  {
+   "title": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e3b6/live/8a893770-0677-11f2-bb9b-e7b0e20627d1.jpg",
+   "publishedAt": "2027-01-02T06:01:22Z"
+  },
+  {
+   "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f81d/live/ce8722a0-065b-11f2-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2027-01-02T03:28:53Z"
+  },
+  {
+   "title": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0362/live/e5cdcf30-05d5-11f2-8284-810c579fb08b.jpg",
+   "publishedAt": "2027-01-02T02:33:52Z"
+  },
+  {
+   "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/509c/live/02a7fec0-05cf-11f2-8bbd-7fc3ccdec2af.jpg",
+   "publishedAt": "2027-01-01T22:20:53Z"
+  },
+  {
+   "title": "Rose Bowl halted for first time ever as tornado and heavy rain slam Los Angeles",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8c4a/live/a7952830-062a-11f2-9eb8-877b30e7c4ae.jpg",
+   "publishedAt": "2027-01-01T21:48:47Z"
+  },
+  {
+   "title": "Truck explosion in New York City injures eight people",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/ck3008qlzrg3o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6bc9/live/7a0720b0-0604-11f2-9482-1fe8b740ebf2.jpg",
+   "publishedAt": "2027-01-01T20:38:39Z"
+  },
+  {
+   "title": "Celebratory gunfire during Texas new year celebrations leaves one dead and eight hurt",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cre339210x1ko?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d297/live/04098230-05dd-11f2-8a05-a59d269f810f.jpg",
+   "publishedAt": "2027-01-01T19:52:32Z"
+  },
+  {
+   "title": "Nigel Farage marries long-term partner Laure Ferrari",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/c6pww7dl7ldgo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/72a4/live/aa5127d0-0612-11f2-9442-7bcd45367936.jpg",
+   "publishedAt": "2027-01-01T19:33:30Z"
+  },
+  {
+   "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a8be/live/24093e70-0607-11f2-9482-1fe8b740ebf2.jpg",
+   "publishedAt": "2027-01-01T18:18:02Z"
+  },
+  {
+   "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/dae0/live/4cb38f50-05cc-11f2-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2027-01-01T17:37:50Z"
+  },
+  {
+   "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+   "outlet": "BBC",
+   "topic": "world",
+   "link": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d1fd/live/ceec2ad0-05ff-11f2-9482-1fe8b740ebf2.jpg",
+   "publishedAt": "2027-01-01T15:21:46Z"
+  },
+  {
+   "title": "Ukraine and Russia accuse each other of thousands of New Year truce violations",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/ukraine-and-russia-accuse-each-other-of-thousands-of-new-year-truce-violations-13629101",
+   "imageUrl": "https://e3.365dm.com/27/01/1920x1080/skynews-ukraine-russia-drone_7445679.jpg?20270101154117",
+   "publishedAt": "2027-01-01T15:20:00Z"
+  },
+  {
+   "title": "US intelligence did not believe there was imminent threat from Cuban drones before airstrike",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/us-intelligence-did-not-believe-there-was-imminent-threat-from-cuban-drones-before-havana-airstrike-13629086",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-havana-cuba-us-strike_7443058.jpg?20261228133141",
+   "publishedAt": "2027-01-01T14:15:00Z"
+  },
+  {
+   "title": "Energy bills rise for millions as price cap jumps by 26%",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4cd7/live/e81d33e0-05c9-11f2-8bbd-7fc3ccdec2af.jpg",
+   "publishedAt": "2027-01-01T10:43:50Z"
+  },
+  {
+   "title": "Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/donald-trump-reignites-trade-war-by-raising-tariffs-on-canadian-cars-and-auto-parts-13629038",
+   "imageUrl": "https://e3.365dm.com/27/01/1920x1080/skynews-trump-donald-trump_7445511.jpg?20270101074535",
+   "publishedAt": "2027-01-01T07:28:00Z"
+  },
+  {
+   "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f9a0/live/ce48cbe0-0570-11f2-ae76-e99a99eb498d.jpg",
+   "publishedAt": "2027-01-01T04:10:27Z"
+  },
+  {
+   "title": "Trump 'briefed that Cuban drones could target his Florida estate'",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/trump-claims-he-was-briefed-that-cuban-drones-could-target-his-florida-estate-13628984",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-cuba-trumo-trump_7444164.jpg?20261231225638",
+   "publishedAt": "2026-12-31T21:22:00Z"
+  },
+  {
+   "title": "Why has the US banned Chinese cars?",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2663/live/16824510-052d-11f2-99bc-6bc8f8b395ce.jpg",
+   "publishedAt": "2026-12-31T15:16:36Z"
+  },
+  {
+   "title": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cm788e8ppjjxo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ea1e/live/304cac60-0451-11f2-b858-7d969661e661.jpg",
+   "publishedAt": "2026-12-31T14:57:33Z"
+  },
+  {
+   "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cvj66889373do?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9853/live/28b6cd60-0509-11f2-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2026-12-31T12:06:55Z"
+  },
+  {
+   "title": "Household energy bills forecast to fall in spring - but by just 1%",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f288/live/4f7732b0-0549-11f2-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2026-12-31T09:21:59Z"
+  },
+  {
+   "title": "Bet365 boss gets £276m payout but profits fall",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cw8rrgvepl5zo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/82f4/live/80bd9dd0-04ec-11f2-9514-49a7f04c362c.jpg",
+   "publishedAt": "2026-12-31T08:11:04Z"
+  },
+  {
+   "title": "Trump signs legislation to ban Chinese cars from US market",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/99bf/live/746fb2e0-04d1-11f2-955a-b9e0d271b841.jpg",
+   "publishedAt": "2026-12-31T07:20:23Z"
+  },
+  {
+   "title": "Trump signs legislation to ban Chinese cars from US market",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/99bf/live/746fb2e0-04d1-11f2-955a-b9e0d271b841.jpg",
+   "publishedAt": "2026-12-31T07:20:23Z"
+  },
+  {
+   "title": "Iran media broadcasts video that depicts Trump's assassination",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/iran-media-broadcasts-video-that-depicts-trumps-assassination-13628818",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-president-donald-trump_7431809.jpg?20261213043851",
+   "publishedAt": "2026-12-31T04:41:00Z"
+  },
+  {
+   "title": "Microsoft boss reveals his 15 AI predictions for next year",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/critical-infrastructure-will-be-attacked-in-2027-microsoft-ai-exec-warns-13628808",
+   "imageUrl": "https://e3.365dm.com/24/01/1920x1080/skynews-hacker-cyberattack_6439404.jpg?20240131153309",
+   "publishedAt": "2026-12-31T03:14:00Z"
+  },
+  {
+   "title": "New Year ceasefire between Russia and Ukraine takes effect - but violations reported",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/new-year-ceasefire-between-russia-and-ukraine-takes-effect-after-two-sides-exchange-prisoners-of-war-13628815",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-ukrainian-russia-prisoners-of-war_7445040.jpg?20261231122209",
+   "publishedAt": "2026-12-31T02:02:00Z"
+  },
+  {
+   "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7815/live/30af5240-04b3-11f2-af48-c1c84cdebe09.jpg",
+   "publishedAt": "2026-12-31T01:52:39Z"
+  },
+  {
+   "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7815/live/30af5240-04b3-11f2-af48-c1c84cdebe09.jpg",
+   "publishedAt": "2026-12-31T01:52:39Z"
+  },
+  {
+   "title": "Rising costs and fears of blackouts: Inside the battle to keep Britain's lights on",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cwz0kze7zxjmo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/41e2/live/2e0bedd0-fdf3-11f1-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2026-12-31T00:07:05Z"
+  },
+  {
+   "title": "Mother of Henry Nowak's killer launches legal challenge ahead of deportation",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cm2dd4wnnnpko?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d3d2/live/00bb1510-041d-11f2-a84e-25f0ef83c790.jpg",
+   "publishedAt": "2026-12-30T18:35:33Z"
+  },
+  {
+   "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/45e9/live/1750e620-0471-11f2-922a-7dfd0ce134df.jpg",
+   "publishedAt": "2026-12-30T18:02:06Z"
+  },
+  {
+   "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4b1c/live/21cb61b0-046d-11f2-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2026-12-30T16:27:31Z"
+  },
+  {
+   "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9963/live/629e6a60-045f-11f2-bf77-69cfcc2b6d8b.jpg",
+   "publishedAt": "2026-12-30T15:32:19Z"
+  },
+  {
+   "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9963/live/629e6a60-045f-11f2-bf77-69cfcc2b6d8b.jpg",
+   "publishedAt": "2026-12-30T15:32:19Z"
+  },
+  {
+   "title": "Goalkeeper, baby son, mum and nanny die in fatal speedboat accident",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/santos-goalkeeper-diogenes-vinicius-da-silva-missing-after-fatal-boating-accident-13628615",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-diogenes-satos-football_7444289.jpg?20261230112359",
+   "publishedAt": "2026-12-30T11:19:00Z"
+  },
+  {
+   "title": "'If you don't stop drinking, you'll die' - the warning that finally made politician quit",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cm5yy2525z4qo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0a18/live/691c3990-036e-11f2-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2026-12-30T10:54:55Z"
+  },
+  {
+   "title": "Google says cutting-edge AI code stolen in Christmas hack",
+   "outlet": "BBC",
+   "topic": "business",
+   "link": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4778/live/9740ef40-03f6-11f2-b436-6f12950215c0.jpg",
+   "publishedAt": "2026-12-30T10:47:35Z"
+  },
+  {
+   "title": "Google says cutting-edge AI code stolen in Christmas hack",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4778/live/9740ef40-03f6-11f2-b436-6f12950215c0.jpg",
+   "publishedAt": "2026-12-30T10:47:35Z"
+  },
+  {
+   "title": "New UK-funded French task force to target small boat crossings from remote spots",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7c4b/live/d0079ef0-0428-11f2-9be4-255d8ae9759a.jpg",
+   "publishedAt": "2026-12-30T08:27:38Z"
+  },
+  {
+   "title": "Resident suspected of causing deliberate blast in fatal building collapse",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/resident-suspected-of-causing-deliberate-blast-in-german-building-collapse-killing-at-least-eight-people-13628576",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-germany-explosion_7444210.jpg?20261230070734",
+   "publishedAt": "2026-12-30T07:04:00Z"
+  },
+  {
+   "title": "Homes evacuated on Hawaii as fast-moving fire threatens neighbourhoods",
+   "outlet": "Sky News",
+   "topic": "world",
+   "link": "https://news.sky.com/story/homes-evacuated-on-hawaiis-big-island-as-fast-moving-brush-fire-threatens-neighbourhoods-13628563",
+   "imageUrl": "https://e3.365dm.com/26/12/1920x1080/skynews-fire-hawaii_7444175.jpg?20261230031559",
+   "publishedAt": "2026-12-30T03:35:00Z"
+  },
+  {
+   "title": "Newly released government files show concerns over George Best's funeral funding",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cry88nx8y7nqo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8364/live/e9d30680-ff00-11f1-9fa6-cf13276c3d88.jpg",
+   "publishedAt": "2026-12-30T01:20:21Z"
+  },
+  {
+   "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/20f2/live/386033c0-0381-11f2-b462-6bbda1ac84cb.jpg",
+   "publishedAt": "2026-12-29T15:51:58Z"
+  },
+  {
+   "title": "Special educational needs reform rollout 'patchy', minister says",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cqn00l7z008zo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/173c/live/5ebe2340-fe1a-11f1-8a12-ff4890b186c7.jpg",
+   "publishedAt": "2026-12-29T03:11:34Z"
+  },
+  {
+   "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c733/live/7da8e1b0-0355-11f2-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-29T01:44:59Z"
+  },
+  {
+   "title": "Public sector workers can't afford pay cuts, TUC leader warns",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/c9n77mk86jr7o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b16d/live/7e8f4170-b100-11f1-a451-6b1ff10ed362.jpg",
+   "publishedAt": "2026-12-28T04:29:56Z"
+  },
+  {
+   "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c1ff/live/6ce91760-026e-11f2-a70b-6d17543dc6e0.jpg",
+   "publishedAt": "2026-12-28T03:37:58Z"
+  },
+  {
+   "title": "Indian courts have more than 50 million pending cases - can AI help?",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5028/live/08dc2880-ec79-11f1-b727-2d378a913087.jpg",
+   "publishedAt": "2026-12-28T00:20:31Z"
+  },
+  {
+   "title": "England faces more water restrictions this summer unless heavy rain falls",
+   "outlet": "BBC",
+   "topic": "politics",
+   "link": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5fac/live/301151e0-01b0-11f2-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2026-12-27T05:08:33Z"
+  },
+  {
+   "title": "German voice actors who fear being dubbed out of existence by AI",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg",
+   "publishedAt": "2026-12-26T00:15:05Z"
+  },
+  {
+   "title": "China warns of global economic chaos over US chip law",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-25T14:01:20Z"
+  },
+  {
+   "title": "Sale of Meta smart glasses banned in Netherlands",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
+   "publishedAt": "2026-12-24T16:40:54Z"
+  },
+  {
+   "title": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
+   "outlet": "BBC",
+   "topic": "technology",
+   "link": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+   "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3022/live/8fa60800-ff9c-11f1-83aa-1be806eb3ef7.jpg",
+   "publishedAt": "2026-12-24T12:52:12Z"
+  }
+ ]
+}
